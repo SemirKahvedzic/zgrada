@@ -95,13 +95,28 @@ Projekat sadrži `netlify.toml` koji uključuje zvanični **`@netlify/plugin-nex
 `INQUIRY_FROM`, `NEXT_PUBLIC_SITE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`,
 `ADMIN_SESSION_SECRET`. Nakon dodavanja → **Trigger deploy**.
 
-> ⚠️ **Važno za serverless (Netlify):** fajl-sistem je samo-za-čitanje, a `/tmp`
-> je privremen i ne dijeli se između instanci. Zato:
-> - **Email je trajni zapis svakog upita** → obavezno podesi SMTP varijable.
-> - Lista upita u **admin panelu nije pouzdano trajna** na Netlify-u (može biti
->   prazna ili djelimična). Za trajnu bazu upita + admin pregled koristi host sa
->   trajnim diskom (VPS/Render/Railway) ili spoji bazu (Postgres/Prisma) —
->   sloj za zamjenu je u `lib/server/`.
+> ✅ **Trajnost na Netlify rješava Neon (Postgres).** Postavi `DATABASE_URL` (vidi
+> dolje) i upiti + izmjene stanova se trajno čuvaju u bazi — admin panel ih čita
+> normalno. Bez `DATABASE_URL`, aplikacija pada na lokalne JSON fajlove (samo za
+> lokalni razvoj; na Netlify-u nije trajno).
+
+## Baza podataka — Neon (Postgres)
+
+Za trajno čuvanje upita i izmjena stanova koristi se **Neon** (serverless Postgres),
+preko `@neondatabase/serverless` (HTTP driver, idealan za Netlify funkcije).
+
+**Postavljanje:**
+1. Na [neon.tech](https://neon.tech) kreiraj projekt i kopiraj **pooled** connection string.
+2. Dodaj ga kao `DATABASE_URL` u `.env.local` (lokalno) i u Netlify Environment variables.
+3. Inicijaliziraj šemu (kreira tabele `inquiries` i `apartment_overrides`):
+   ```bash
+   npm run db:init
+   ```
+   Šema se i automatski kreira pri prvom upitu (idempotentno, `CREATE TABLE IF NOT EXISTS`).
+
+Tabele:
+- `inquiries` — svaki poslani kontakt upit (ime, telefon, email, stan, poruka, IP, vrijeme).
+- `apartment_overrides` — status i cijena stanova izmijenjeni iz admin panela.
 
 ## Perzistencija podataka
 

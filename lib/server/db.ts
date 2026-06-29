@@ -1,0 +1,59 @@
+import 'server-only';
+import { neon, NeonQueryFunction } from '@neondatabase/serverless';
+
+/**
+ * Neon serverless Postgres client.
+ * When DATABASE_URL is set, the app persists inquiries and apartment overrides
+ * to Postgres. When it is absent (e.g. local dev without a DB), callers fall
+ * back to the JSON file store.
+ */
+
+let _sql: NeonQueryFunction<false, false> | null = null;
+
+export function getSql(): NeonQueryFunction<false, false> | null {
+  if (!process.env.DATABASE_URL) return null;
+  if (!_sql) _sql = neon(process.env.DATABASE_URL);
+  return _sql;
+}
+
+export const hasDb = () => !!process.env.DATABASE_URL;
+
+let schemaPromise: Promise<void> | null = null;
+
+/** Idempotent schema bootstrap, run once per cold start. */
+export function ensureSchema(): Promise<void> {
+  const sql = getSql();
+  if (!sql) return Promise.resolve();
+  if (!schemaPromise) {
+    schemaPromise = (async () => {
+      await sql`
+        CREATE TABLE IF NOT EXISTS inquiries (
+          id              text PRIMARY KEY,
+          first_name      text NOT NULL,
+          last_name       text NOT NULL,
+          phone           text NOT NULL,
+          email           text NOT NULL,
+          apartment       text,
+          apartment_label text,
+          message         text,
+          ip              text,
+          user_agent      text,
+          created_at      timestamptz NOT NULL DEFAULT now()
+        )
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS apartment_overrides (
+          id          text PRIMARY KEY,
+          status      text,
+          price       integer,
+          updated_at  timestamptz NOT NULL DEFAULT now()
+        )
+      `;
+    })().catch((err) => {
+      // reset so a later request can retry the bootstrap
+      schemaPromise = null;
+      throw err;
+    });
+  }
+  return schemaPromise;
+}
