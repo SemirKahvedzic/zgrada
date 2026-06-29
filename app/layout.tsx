@@ -44,14 +44,14 @@ export const metadata: Metadata = {
     title,
     description,
     images: [
-      { url: '/images/exterior-corner.jpg', width: 1600, height: 900, alt: 'ELLE Residence' },
+      { url: '/og.jpg', width: 1200, height: 630, alt: 'ELLE Residence' },
     ],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/images/exterior-corner.jpg'],
+    images: ['/og.jpg'],
   },
   robots: {
     index: true,
@@ -76,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="bs" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preload" as="image" href="/images/exterior-corner.jpg" />
+        <link rel="preload" as="image" href="/images/exterior-corner.webp" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"

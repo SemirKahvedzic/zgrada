@@ -31,7 +31,7 @@ export function buildJsonLd() {
           'Luksuzni stanovi u novoizgrađenoj stambenoj zgradi u Doglodima, Sarajevo. Stanovi od 57,49 m² do 63,14 m².',
         url,
         numberOfAccommodationUnits: site.units.total,
-        image: [`${url}/images/exterior-corner.jpg`, `${url}/images/exterior-front.jpg`],
+        image: [`${url}/images/exterior-corner.webp`, `${url}/images/exterior-front.webp`],
         address: {
           '@type': 'PostalAddress',
           streetAddress: site.address.street,

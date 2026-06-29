@@ -28,7 +28,9 @@ export function FloatingActions() {
         target="_blank"
         rel="noreferrer"
         aria-label={t.common.whatsapp}
-        className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-card transition hover:scale-105 md:bottom-8 md:right-8"
+        className={`fixed right-4 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-card transition-all duration-300 hover:scale-105 lg:bottom-8 lg:right-8 ${
+          show ? 'bottom-[5.5rem]' : 'bottom-5'
+        }`}
       >
         <Icon name="whatsapp" size={28} />
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-30" />

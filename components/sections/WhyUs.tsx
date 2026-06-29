@@ -14,7 +14,7 @@ export function WhyUs() {
   return (
     <section className="relative scroll-mt-24 overflow-hidden py-24 text-cream sm:py-32">
       <Image
-        src="/images/exterior-parking.jpg"
+        src="/images/exterior-parking.webp"
         alt=""
         fill
         sizes="100vw"

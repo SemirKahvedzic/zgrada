@@ -33,7 +33,7 @@ export function Hero() {
       {/* Parallax background */}
       <motion.div style={{ y, scale }} className="absolute inset-0 will-change-transform">
         <Image
-          src="/images/exterior-corner.jpg"
+          src="/images/exterior-corner.webp"
           alt="ELLE Residence — luksuzna stambena zgrada u Doglodima, Sarajevo"
           fill
           priority

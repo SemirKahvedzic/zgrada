@@ -51,9 +51,10 @@ export function Modal({ open, onClose, children, size = 'max-w-2xl', label }: Mo
             <button
               onClick={onClose}
               aria-label="Close"
-              className="surface absolute right-4 top-4 z-20 grid h-10 w-10 place-items-center rounded-full border transition hover:bg-gold hover:text-ink"
+              type="button"
+              className="absolute right-3 top-3 z-50 grid h-11 w-11 place-items-center rounded-full bg-ink/55 text-cream backdrop-blur-md transition hover:bg-gold hover:text-ink sm:right-4 sm:top-4"
             >
-              <Icon name="close" size={18} />
+              <Icon name="close" size={20} />
             </button>
             {children}
           </motion.div>

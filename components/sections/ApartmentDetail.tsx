@@ -70,23 +70,6 @@ export function ApartmentDetail({
           <StatusBadge status={a.status} />
         </div>
 
-        {/* Tab switch */}
-        <div className="surface absolute right-4 top-4 flex gap-0.5 rounded-full border p-0.5 text-xs font-medium shadow-soft">
-          <button
-            onClick={() => setView('photos')}
-            className={`rounded-full px-3 py-1.5 transition ${view === 'photos' ? 'bg-gold text-ink' : 'text-muted hover:text-current'}`}
-          >
-            {t.apartments.tabPhotos}
-          </button>
-          <button
-            onClick={() => setView('plan')}
-            className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 transition ${view === 'plan' ? 'bg-gold text-ink' : 'text-muted hover:text-current'}`}
-          >
-            <Icon name="ruler" size={13} />
-            {t.apartments.floorplan}
-          </button>
-        </div>
-
         {view === 'photos' && a.images.length > 1 && (
           <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
             {a.images.map((src, i) => (
@@ -102,6 +85,25 @@ export function ApartmentDetail({
       </div>
 
       <div className="p-6 sm:p-8">
+        {/* View switch: photos / floor plan */}
+        <div className="mb-5 inline-flex gap-0.5 rounded-full border border-hair p-0.5 text-xs font-medium">
+          <button
+            type="button"
+            onClick={() => setView('photos')}
+            className={`rounded-full px-4 py-2 transition ${view === 'photos' ? 'bg-gold text-ink' : 'text-muted hover:text-current'}`}
+          >
+            {t.apartments.tabPhotos}
+          </button>
+          <button
+            type="button"
+            onClick={() => setView('plan')}
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 transition ${view === 'plan' ? 'bg-gold text-ink' : 'text-muted hover:text-current'}`}
+          >
+            <Icon name="ruler" size={14} />
+            {t.apartments.floorplan}
+          </button>
+        </div>
+
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="eyebrow">{t.apartments.number} {a.number} · {t.apartments.number} tip {a.type}</p>
