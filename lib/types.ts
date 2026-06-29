@@ -28,8 +28,9 @@ export interface Apartment {
   price?: number; // EUR, optional
   status: ApartmentStatus;
   images: string[];
-  floorplan: string; // image
-  brochure?: string; // PDF
+  floorplan: string; // floorplan preview image
+  plan: string; // per-apartment architectural plan (PDF, tlocrt)
+  brochure?: string; // full building project (PDF)
 }
 
 export interface GalleryImage {

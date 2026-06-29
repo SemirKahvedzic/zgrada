@@ -17,7 +17,7 @@ export function Footer() {
         <div className="flex flex-col gap-5">
           <Logo />
           <p className="max-w-xs text-sm leading-relaxed text-muted">{t.footer.tagline}</p>
-          <a href="/brochure/elle-residence-brosura.pdf" className="btn-ghost w-fit px-5 py-2.5 text-xs" download>
+          <a href={site.projectPdf} className="btn-ghost w-fit px-5 py-2.5 text-xs" download>
             <Icon name="download" size={15} />
             {t.footer.brochure}
           </a>

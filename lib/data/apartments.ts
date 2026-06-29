@@ -34,7 +34,8 @@ export const apartments: Apartment[] = [
     status: 'sold',
     images: galleryA,
     floorplan: '/images/floorplans.jpg',
-    brochure: '/brochure/elle-residence-brosura.pdf',
+    plan: '/plans/stan-1.pdf',
+    brochure: '/plans/elle-residence-projekat.pdf',
   },
   {
     id: 'stan-2',
@@ -53,7 +54,8 @@ export const apartments: Apartment[] = [
     status: 'reserved',
     images: galleryA,
     floorplan: '/images/floorplans.jpg',
-    brochure: '/brochure/elle-residence-brosura.pdf',
+    plan: '/plans/stan-2.pdf',
+    brochure: '/plans/elle-residence-projekat.pdf',
   },
   {
     id: 'stan-3',
@@ -72,7 +74,8 @@ export const apartments: Apartment[] = [
     status: 'available',
     images: galleryB,
     floorplan: '/images/floorplans.jpg',
-    brochure: '/brochure/elle-residence-brosura.pdf',
+    plan: '/plans/stan-3.pdf',
+    brochure: '/plans/elle-residence-projekat.pdf',
   },
   {
     id: 'stan-4',
@@ -91,7 +94,8 @@ export const apartments: Apartment[] = [
     status: 'available',
     images: galleryB,
     floorplan: '/images/floorplans.jpg',
-    brochure: '/brochure/elle-residence-brosura.pdf',
+    plan: '/plans/stan-4.pdf',
+    brochure: '/plans/elle-residence-projekat.pdf',
   },
   {
     id: 'stan-5',
@@ -110,7 +114,8 @@ export const apartments: Apartment[] = [
     status: 'reserved',
     images: galleryB,
     floorplan: '/images/floorplans.jpg',
-    brochure: '/brochure/elle-residence-brosura.pdf',
+    plan: '/plans/stan-5.pdf',
+    brochure: '/plans/elle-residence-projekat.pdf',
   },
   {
     id: 'stan-6',
@@ -129,7 +134,8 @@ export const apartments: Apartment[] = [
     status: 'available',
     images: galleryB,
     floorplan: '/images/floorplans.jpg',
-    brochure: '/brochure/elle-residence-brosura.pdf',
+    plan: '/plans/stan-6.pdf',
+    brochure: '/plans/elle-residence-projekat.pdf',
   },
   {
     id: 'stan-7',
@@ -148,7 +154,8 @@ export const apartments: Apartment[] = [
     status: 'available',
     images: galleryB,
     floorplan: '/images/floorplans.jpg',
-    brochure: '/brochure/elle-residence-brosura.pdf',
+    plan: '/plans/stan-7.pdf',
+    brochure: '/plans/elle-residence-projekat.pdf',
   },
   {
     id: 'stan-8',
@@ -167,7 +174,8 @@ export const apartments: Apartment[] = [
     status: 'available',
     images: galleryB,
     floorplan: '/images/floorplans.jpg',
-    brochure: '/brochure/elle-residence-brosura.pdf',
+    plan: '/plans/stan-8.pdf',
+    brochure: '/plans/elle-residence-projekat.pdf',
   },
 ];
 

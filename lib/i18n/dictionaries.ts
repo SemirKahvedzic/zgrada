@@ -85,7 +85,8 @@ export const bs = {
     parking: 'Parking',
     storage: 'Podrum',
     floorplan: 'Tlocrt',
-    downloadPlan: 'Preuzmi tlocrt (PDF)',
+    downloadPlan: 'Preuzmi tlocrt stana (PDF)',
+    buildingProject: 'Projekat cijele zgrade (PDF)',
     description:
       'Funkcionalan raspored sa dnevnim boravkom, kuhinjom i prostranom spavaćom sobom. Veliki balkon i velike staklene površine osiguravaju obilje prirodnog svjetla.',
     orientations: {
@@ -179,7 +180,7 @@ export const bs = {
     terms: 'Uslovi korištenja',
     rights: 'Sva prava zadržana.',
     builtBy: 'Projekat agencije',
-    brochure: 'Preuzmi brošuru (PDF)',
+    brochure: 'Preuzmi projekat zgrade (PDF)',
   },
   common: {
     callNow: 'Pozovi',
@@ -235,7 +236,7 @@ export const en: Dict = {
     number: 'Apartment', area: 'Area', rooms: 'Layout', floor: 'Floor', orientation: 'Orientation',
     price: 'Price', priceOnRequest: 'On request', ground: 'Ground floor', details: 'Details',
     viewDetails: 'View details', interested: "I'm interested", bathrooms: 'Bathrooms', terraces: 'Terraces',
-    parking: 'Parking', storage: 'Storage', floorplan: 'Floor plan', downloadPlan: 'Download plan (PDF)',
+    parking: 'Parking', storage: 'Storage', floorplan: 'Floor plan', downloadPlan: 'Download apartment plan (PDF)', buildingProject: 'Full building project (PDF)',
     description: 'A functional layout with living room, kitchen and a spacious bedroom. A large balcony and generous glazing flood the space with natural light.',
     orientations: { east: 'East', west: 'West', north: 'North', south: 'South', 'east-west': 'East–West', 'north-south': 'North–South' },
   },
@@ -291,7 +292,7 @@ export const en: Dict = {
   footer: {
     tagline: 'Modern living in the heart of a quiet neighbourhood.',
     explore: 'Explore', contact: 'Contact', legal: 'Legal', privacy: 'Privacy policy', terms: 'Terms of use',
-    rights: 'All rights reserved.', builtBy: 'A project by', brochure: 'Download brochure (PDF)',
+    rights: 'All rights reserved.', builtBy: 'A project by', brochure: 'Download building project (PDF)',
   },
   common: {
     callNow: 'Call', whatsapp: 'WhatsApp', share: 'Share', shareCopied: 'Link copied!', favorite: 'Save',
@@ -336,7 +337,7 @@ export const de: Dict = {
     number: 'Wohnung', area: 'Fläche', rooms: 'Aufteilung', floor: 'Etage', orientation: 'Ausrichtung',
     price: 'Preis', priceOnRequest: 'Auf Anfrage', ground: 'Erdgeschoss', details: 'Details',
     viewDetails: 'Details ansehen', interested: 'Ich bin interessiert', bathrooms: 'Bäder', terraces: 'Terrassen',
-    parking: 'Parken', storage: 'Keller', floorplan: 'Grundriss', downloadPlan: 'Grundriss laden (PDF)',
+    parking: 'Parken', storage: 'Keller', floorplan: 'Grundriss', downloadPlan: 'Wohnungsgrundriss laden (PDF)', buildingProject: 'Gesamtes Bauprojekt (PDF)',
     description: 'Funktionaler Grundriss mit Wohnzimmer, Küche und geräumigem Schlafzimmer. Ein großer Balkon und großzügige Verglasung sorgen für viel Tageslicht.',
     orientations: { east: 'Ost', west: 'West', north: 'Nord', south: 'Süd', 'east-west': 'Ost–West', 'north-south': 'Nord–Süd' },
   },
@@ -392,7 +393,7 @@ export const de: Dict = {
   footer: {
     tagline: 'Modernes Wohnen im Herzen eines ruhigen Viertels.',
     explore: 'Entdecken', contact: 'Kontakt', legal: 'Rechtliches', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen',
-    rights: 'Alle Rechte vorbehalten.', builtBy: 'Ein Projekt von', brochure: 'Broschüre laden (PDF)',
+    rights: 'Alle Rechte vorbehalten.', builtBy: 'Ein Projekt von', brochure: 'Bauprojekt herunterladen (PDF)',
   },
   common: {
     callNow: 'Anrufen', whatsapp: 'WhatsApp', share: 'Teilen', shareCopied: 'Link kopiert!', favorite: 'Merken',

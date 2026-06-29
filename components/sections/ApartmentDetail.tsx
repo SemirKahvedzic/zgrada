@@ -94,7 +94,7 @@ export function ApartmentDetail({
         {/* Floorplan + actions */}
         <div className="mt-6 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
           <a
-            href={a.brochure ?? a.floorplan}
+            href={a.plan}
             target="_blank"
             rel="noreferrer"
             download
@@ -115,6 +115,19 @@ export function ApartmentDetail({
             <Icon name="arrow-right" size={16} />
           </button>
         </div>
+
+        {a.brochure && (
+          <a
+            href={a.brochure}
+            target="_blank"
+            rel="noreferrer"
+            download
+            className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-gold"
+          >
+            <Icon name="layers" size={15} />
+            {t.apartments.buildingProject}
+          </a>
+        )}
       </div>
     </Modal>
   );

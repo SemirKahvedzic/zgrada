@@ -24,6 +24,9 @@ export const site = {
     instagram: 'https://instagram.com/ontime.ba',
   },
   units: { total: 8, fromArea: 57.49, toArea: 63.14 },
+  // Architectural project (studio konArh d.o.o., Juli 2025)
+  projectPdf: '/plans/elle-residence-projekat.pdf',
+  buildingOverviewPdf: '/plans/zgrada-pregled.pdf',
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
     'https://www.ontime.ba',
