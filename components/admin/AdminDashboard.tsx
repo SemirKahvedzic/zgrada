@@ -1,0 +1,214 @@
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Apartment, ApartmentStatus } from '@/lib/types';
+import type { Inquiry } from '@/lib/server/store';
+import { Icon } from '@/components/ui/Icon';
+
+type Tab = 'inquiries' | 'apartments';
+
+const statusOptions: { value: ApartmentStatus; label: string; color: string }[] = [
+  { value: 'available', label: 'Dostupan', color: 'text-emerald-600' },
+  { value: 'reserved', label: 'Rezervisan', color: 'text-amber-600' },
+  { value: 'sold', label: 'Prodat', color: 'text-red-600' },
+];
+
+export function AdminDashboard({
+  initialInquiries,
+  initialApartments,
+}: {
+  initialInquiries: Inquiry[];
+  initialApartments: Apartment[];
+}) {
+  const router = useRouter();
+  const [tab, setTab] = useState<Tab>('inquiries');
+  const [inquiries] = useState(initialInquiries);
+  const [apartments, setApartments] = useState(initialApartments);
+  const [savingId, setSavingId] = useState<string | null>(null);
+  const [savedId, setSavedId] = useState<string | null>(null);
+
+  const logout = async () => {
+    await fetch('/api/admin/logout', { method: 'POST' });
+    router.replace('/admin/login');
+    router.refresh();
+  };
+
+  const updateApartment = async (id: string, patch: { status?: ApartmentStatus; price?: number | null }) => {
+    setApartments((prev) => prev.map((a) => (a.id === id ? { ...a, ...patch, price: patch.price === null ? undefined : patch.price ?? a.price } : a)));
+    setSavingId(id);
+    try {
+      await fetch('/api/admin/apartments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, ...patch }),
+      });
+      setSavedId(id);
+      setTimeout(() => setSavedId(null), 1500);
+    } finally {
+      setSavingId(null);
+    }
+  };
+
+  const stats = [
+    { label: 'Ukupno upita', value: inquiries.length },
+    { label: 'Dostupno', value: apartments.filter((a) => a.status === 'available').length },
+    { label: 'Rezervisano', value: apartments.filter((a) => a.status === 'reserved').length },
+    { label: 'Prodato', value: apartments.filter((a) => a.status === 'sold').length },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[var(--bg)]">
+      {/* Top bar */}
+      <header className="sticky top-0 z-10 border-b border-hair bg-[var(--bg)]/90 backdrop-blur-xl">
+        <div className="container-x flex items-center justify-between py-4">
+          <div className="flex items-baseline gap-2">
+            <span className="font-display text-2xl font-semibold tracking-[0.2em] text-gold">ELLE</span>
+            <span className="text-xs uppercase tracking-[0.3em] text-muted">Admin</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <a href="/" target="_blank" className="btn-ghost border-mute px-4 py-2 text-xs">
+              <Icon name="globe" size={15} /> Stranica
+            </a>
+            <button onClick={logout} className="btn-ghost border-mute px-4 py-2 text-xs">
+              <Icon name="logout" size={15} /> Odjava
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="container-x py-8">
+        {/* Stats */}
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="surface rounded-2xl border p-5">
+              <p className="font-display text-3xl font-semibold text-gold">{s.value}</p>
+              <p className="mt-1 text-xs uppercase tracking-wider text-muted">{s.label}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Tabs */}
+        <div className="mt-8 flex items-center gap-2">
+          <button
+            onClick={() => setTab('inquiries')}
+            className={`rounded-full px-5 py-2 text-sm font-medium transition ${tab === 'inquiries' ? 'bg-gold text-ink' : 'surface border border-hair'}`}
+          >
+            Upiti ({inquiries.length})
+          </button>
+          <button
+            onClick={() => setTab('apartments')}
+            className={`rounded-full px-5 py-2 text-sm font-medium transition ${tab === 'apartments' ? 'bg-gold text-ink' : 'surface border border-hair'}`}
+          >
+            Stanovi ({apartments.length})
+          </button>
+        </div>
+
+        {tab === 'inquiries' ? (
+          <section className="mt-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-display text-xl font-semibold">Pristigli upiti</h2>
+              <div className="flex gap-2">
+                <a href="/api/admin/export?format=csv" className="btn-ghost border-mute px-4 py-2 text-xs">
+                  <Icon name="download" size={15} /> CSV
+                </a>
+                <a href="/api/admin/export?format=xls" className="btn-primary px-4 py-2 text-xs">
+                  <Icon name="table" size={15} /> Excel
+                </a>
+              </div>
+            </div>
+
+            {inquiries.length === 0 ? (
+              <div className="surface rounded-2xl border p-12 text-center text-muted">
+                <Icon name="mail" size={32} className="mx-auto text-gold" />
+                <p className="mt-3">Još nema pristiglih upita.</p>
+              </div>
+            ) : (
+              <div className="surface overflow-x-auto rounded-2xl border">
+                <table className="w-full min-w-[800px] text-sm">
+                  <thead>
+                    <tr className="border-b border-hair text-left text-xs uppercase tracking-wider text-muted">
+                      <th className="p-4 font-medium">Datum</th>
+                      <th className="p-4 font-medium">Ime</th>
+                      <th className="p-4 font-medium">Kontakt</th>
+                      <th className="p-4 font-medium">Stan</th>
+                      <th className="p-4 font-medium">Poruka</th>
+                      <th className="p-4 font-medium">IP</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {inquiries.map((q) => (
+                      <tr key={q.id} className="border-b border-hair align-top">
+                        <td className="whitespace-nowrap p-4 text-muted">
+                          {new Date(q.createdAt).toLocaleString('bs-BA', { dateStyle: 'short', timeStyle: 'short' })}
+                        </td>
+                        <td className="p-4 font-medium">{q.firstName} {q.lastName}</td>
+                        <td className="p-4">
+                          <a href={`tel:${q.phone}`} className="block text-gold hover:underline">{q.phone}</a>
+                          <a href={`mailto:${q.email}`} className="block text-muted hover:underline">{q.email}</a>
+                        </td>
+                        <td className="p-4 text-muted">{q.apartmentLabel || '—'}</td>
+                        <td className="max-w-xs p-4 text-muted">{q.message || '—'}</td>
+                        <td className="whitespace-nowrap p-4 text-xs text-muted">{q.ip}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        ) : (
+          <section className="mt-6">
+            <h2 className="mb-4 font-display text-xl font-semibold">Upravljanje stanovima</h2>
+            <div className="grid gap-3">
+              {apartments.map((a) => (
+                <div key={a.id} className="surface flex flex-wrap items-center gap-4 rounded-2xl border p-4">
+                  <div className="min-w-[120px]">
+                    <p className="font-display text-lg font-semibold">Stan {a.number}</p>
+                    <p className="text-xs text-muted">Tip {a.type} · {a.area} m² · {a.floor === 0 ? 'Prizemlje' : `${a.floor}. sprat`}</p>
+                  </div>
+
+                  <label className="flex items-center gap-2 text-sm">
+                    <span className="text-muted">Status:</span>
+                    <select
+                      value={a.status}
+                      onChange={(e) => updateApartment(a.id, { status: e.target.value as ApartmentStatus })}
+                      className="rounded-lg border border-mute bg-transparent px-3 py-2 text-sm focus:border-gold focus:outline-none"
+                    >
+                      {statusOptions.map((o) => (
+                        <option key={o.value} value={o.value}>{o.label}</option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="flex items-center gap-2 text-sm">
+                    <span className="text-muted">Cijena (€):</span>
+                    <input
+                      type="number"
+                      defaultValue={a.price ?? ''}
+                      onBlur={(e) => {
+                        const v = e.target.value;
+                        updateApartment(a.id, { price: v === '' ? null : Number(v) });
+                      }}
+                      className="w-32 rounded-lg border border-mute bg-transparent px-3 py-2 text-sm focus:border-gold focus:outline-none"
+                      placeholder="Na upit"
+                    />
+                  </label>
+
+                  <span className="ml-auto text-xs">
+                    {savingId === a.id && <span className="text-muted">Spremam…</span>}
+                    {savedId === a.id && <span className="inline-flex items-center gap-1 text-emerald-600"><Icon name="check" size={14} /> Spremljeno</span>}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-xs text-muted">
+              Promjene se odmah primjenjuju na javnu stranicu. Za dodavanje slika, novih stanova i izmjenu tekstova
+              pogledajte dokumentaciju (README) — podaci se nalaze u <code>lib/data/</code>.
+            </p>
+          </section>
+        )}
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,129 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useI18n } from '@/lib/i18n/context';
+import { Logo } from './Logo';
+import { LangThemeControls } from './LangThemeControls';
+import { Icon } from '@/components/ui/Icon';
+
+const sections = ['home', 'about', 'apartments', 'gallery', 'location', 'contact'] as const;
+
+export function Navbar() {
+  const { t } = useI18n();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  const links = sections.map((s) => ({ id: s, label: t.nav[s] }));
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? 'border-b border-hair bg-[var(--bg)]/80 py-3 text-[var(--fg)] backdrop-blur-xl'
+          : 'py-5 text-cream'
+      }`}
+    >
+      <nav className="container-x flex items-center justify-between gap-4">
+        <Logo />
+
+        <div className="hidden items-center gap-8 lg:flex">
+          {links.map((l) => (
+            <a
+              key={l.id}
+              href={`#${l.id}`}
+              className="link-underline text-sm font-medium opacity-80 transition hover:opacity-100"
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="hidden items-center gap-3 lg:flex">
+          <LangThemeControls />
+          <a href="#contact" className="btn-primary px-5 py-2.5 text-xs">
+            {t.nav.cta}
+          </a>
+        </div>
+
+        {/* Mobile */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <LangThemeControls compact />
+          <button
+            onClick={() => setOpen(true)}
+            aria-label={t.common.menu}
+            className="grid h-10 w-10 place-items-center rounded-full border border-hair"
+          >
+            <Icon name="menu" size={20} />
+          </button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="fixed inset-0 z-[60] lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
+            <motion.div
+              className="absolute right-0 top-0 flex h-full w-[82%] max-w-sm flex-col gap-2 bg-[var(--bg)] p-6 text-[var(--fg)] shadow-card"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+            >
+              <div className="mb-6 flex items-center justify-between">
+                <Logo />
+                <button
+                  onClick={() => setOpen(false)}
+                  aria-label={t.common.close}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-hair"
+                >
+                  <Icon name="close" size={20} />
+                </button>
+              </div>
+              {links.map((l, i) => (
+                <motion.a
+                  key={l.id}
+                  href={`#${l.id}`}
+                  onClick={() => setOpen(false)}
+                  className="border-b border-hair py-4 font-display text-2xl font-medium"
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.06 * i }}
+                >
+                  {l.label}
+                </motion.a>
+              ))}
+              <a
+                href="#contact"
+                onClick={() => setOpen(false)}
+                className="btn-primary mt-6 w-full"
+              >
+                {t.nav.cta}
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

@@ -1,0 +1,30 @@
+export const site = {
+  brand: 'ELLE',
+  brandSuffix: 'RESIDENCE',
+  agency: 'ON TIME',
+  agencyTagline: 'Agencija za nekretnine',
+  phone: '+387 61 758 287',
+  phoneHref: 'tel:+38761758287',
+  whatsapp: '38761758287',
+  email: 'info@ontime.ba',
+  website: 'www.ontime.ba',
+  address: {
+    street: 'Doglodi',
+    city: 'Sarajevo',
+    region: 'Istočno Sarajevo',
+    country: 'Bosna i Hercegovina',
+  },
+  // Doglodi, Sarajevo approx coordinates
+  geo: { lat: 43.8205, lng: 18.2837 },
+  mapsEmbed:
+    'https://www.google.com/maps?q=Doglodi,Sarajevo&hl=bs&z=14&output=embed',
+  mapsLink: 'https://www.google.com/maps/search/?api=1&query=Doglodi%2CSarajevo',
+  social: {
+    facebook: 'https://facebook.com/ontime.ba',
+    instagram: 'https://instagram.com/ontime.ba',
+  },
+  units: { total: 8, fromArea: 57.49, toArea: 63.14 },
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
+    'https://www.ontime.ba',
+} as const;
