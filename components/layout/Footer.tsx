@@ -72,7 +72,11 @@ export function Footer() {
       <div className="border-t border-hair">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-muted sm:flex-row">
           <p>© {year} {site.brand} {site.brandSuffix}. {t.footer.rights}</p>
-          <p>{t.footer.builtBy} <span className="font-semibold text-current">{site.agency}</span></p>
+          <p>
+            {t.footer.investor}: <span className="font-semibold text-current">{site.investor}</span>
+            <span className="mx-2 opacity-40">·</span>
+            {t.footer.builtBy} <span className="font-semibold text-current">{site.agency}</span>
+          </p>
         </div>
       </div>
     </footer>

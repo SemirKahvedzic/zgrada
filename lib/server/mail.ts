@@ -75,7 +75,7 @@ export async function sendInquiryEmail(inq: Inquiry): Promise<{ sent: boolean; r
 
   await tx.sendMail({
     from: process.env.INQUIRY_FROM || 'ELLE Residence <noreply@ontime.ba>',
-    to: process.env.INQUIRY_TO || 'info@ontime.ba',
+    to: process.env.INQUIRY_TO || 'sabotic_111@hotmail.com',
     replyTo: inq.email,
     subject: 'Nova zainteresovana osoba za kupovinu stana',
     html,
