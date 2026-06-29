@@ -12,7 +12,11 @@ let _sql: NeonQueryFunction<false, false> | null = null;
 
 export function getSql(): NeonQueryFunction<false, false> | null {
   if (!process.env.DATABASE_URL) return null;
-  if (!_sql) _sql = neon(process.env.DATABASE_URL);
+  if (!_sql) {
+    // fetchOptions cache:'no-store' prevents Next.js from caching DB reads,
+    // so admin changes are reflected immediately on the public site.
+    _sql = neon(process.env.DATABASE_URL, { fetchOptions: { cache: 'no-store' } });
+  }
   return _sql;
 }
 
@@ -46,6 +50,7 @@ export function ensureSchema(): Promise<void> {
           id          text PRIMARY KEY,
           status      text,
           price       integer,
+          price_km    integer,
           area        double precision,
           floor       integer,
           type        text,
@@ -53,6 +58,7 @@ export function ensureSchema(): Promise<void> {
         )
       `;
       // Add columns to pre-existing tables (idempotent).
+      await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS price_km integer`;
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS area double precision`;
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS floor integer`;
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS type text`;

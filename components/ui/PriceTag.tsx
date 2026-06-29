@@ -1,0 +1,37 @@
+/**
+ * Shows EUR and/or KM price.
+ * - both present  → primary + secondary line
+ * - one present   → just that one
+ * - none present  → renders nothing (null)
+ */
+export function PriceTag({
+  eur,
+  km,
+  variant = 'card',
+  className = '',
+}: {
+  eur?: number;
+  km?: number;
+  variant?: 'card' | 'detail';
+  className?: string;
+}) {
+  const hasEur = typeof eur === 'number' && !Number.isNaN(eur);
+  const hasKm = typeof km === 'number' && !Number.isNaN(km);
+  if (!hasEur && !hasKm) return null;
+
+  const fmt = (n: number) => new Intl.NumberFormat('de-DE').format(n);
+  const primary = hasEur ? `${fmt(eur as number)} €` : `${fmt(km as number)} KM`;
+  const secondary = hasEur && hasKm ? `${fmt(km as number)} KM` : null;
+
+  const primaryCls =
+    variant === 'detail'
+      ? 'font-display text-2xl font-semibold text-gold'
+      : 'font-display text-lg font-semibold';
+
+  return (
+    <span className={`inline-flex flex-col leading-tight ${className}`}>
+      <span className={primaryCls}>{primary}</span>
+      {secondary && <span className="text-xs font-medium text-muted">{secondary}</span>}
+    </span>
+  );
+}

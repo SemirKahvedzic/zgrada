@@ -36,13 +36,14 @@ export function AdminDashboard({
 
   const updateApartment = async (
     id: string,
-    patch: { status?: ApartmentStatus; price?: number | null; area?: number; floor?: number; type?: 'A' | 'B' }
+    patch: { status?: ApartmentStatus; price?: number | null; priceKm?: number | null; area?: number; floor?: number; type?: 'A' | 'B' }
   ) => {
     setApartments((prev) =>
       prev.map((a) => {
         if (a.id !== id) return a;
         const next = { ...a, ...patch } as typeof a;
         if (patch.price === null) next.price = undefined;
+        if (patch.priceKm === null) next.priceKm = undefined;
         return next;
       })
     );
@@ -237,13 +238,29 @@ export function AdminDashboard({
                     <span className="text-muted">Cijena (€):</span>
                     <input
                       type="number"
+                      key={`eur-${a.id}-${a.price ?? ''}`}
                       defaultValue={a.price ?? ''}
                       onBlur={(e) => {
                         const v = e.target.value;
                         updateApartment(a.id, { price: v === '' ? null : Number(v) });
                       }}
-                      className="w-32 rounded-lg border border-mute bg-transparent px-3 py-2 text-sm focus:border-gold focus:outline-none"
-                      placeholder="Na upit"
+                      className="w-28 rounded-lg border border-mute bg-transparent px-3 py-2 text-sm focus:border-gold focus:outline-none"
+                      placeholder="—"
+                    />
+                  </label>
+
+                  <label className="flex items-center gap-2 text-sm">
+                    <span className="text-muted">Cijena (KM):</span>
+                    <input
+                      type="number"
+                      key={`km-${a.id}-${a.priceKm ?? ''}`}
+                      defaultValue={a.priceKm ?? ''}
+                      onBlur={(e) => {
+                        const v = e.target.value;
+                        updateApartment(a.id, { priceKm: v === '' ? null : Number(v) });
+                      }}
+                      className="w-28 rounded-lg border border-mute bg-transparent px-3 py-2 text-sm focus:border-gold focus:outline-none"
+                      placeholder="—"
                     />
                   </label>
 

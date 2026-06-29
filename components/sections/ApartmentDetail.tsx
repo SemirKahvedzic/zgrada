@@ -6,6 +6,7 @@ import { useI18n } from '@/lib/i18n/context';
 import { Apartment } from '@/lib/types';
 import { Modal } from '@/components/ui/Modal';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { PriceTag } from '@/components/ui/PriceTag';
 import { Icon, IconName } from '@/components/ui/Icon';
 import { requestApartmentInquiry } from '@/lib/events';
 
@@ -109,12 +110,12 @@ export function ApartmentDetail({
             <p className="eyebrow">{t.apartments.number} {a.number} · {t.apartments.number} tip {a.type}</p>
             <h3 className="mt-1 font-display text-3xl font-semibold">{a.area} m²</h3>
           </div>
-          <p className="text-right">
-            <span className="block text-xs uppercase tracking-wider text-muted">{t.apartments.price}</span>
-            <span className="font-display text-2xl font-semibold text-gold">
-              {a.price ? `${a.price.toLocaleString('de-DE')} €` : t.apartments.priceOnRequest}
-            </span>
-          </p>
+          {(typeof a.price === 'number' || typeof a.priceKm === 'number') && (
+            <p className="text-right">
+              <span className="block text-xs uppercase tracking-wider text-muted">{t.apartments.price}</span>
+              <PriceTag eur={a.price} km={a.priceKm} variant="detail" />
+            </p>
+          )}
         </div>
 
         <p className="mt-5 leading-relaxed text-muted">{t.apartments.description}</p>

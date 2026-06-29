@@ -26,6 +26,7 @@ export interface Apartment {
   storage: boolean; // podrum / ostava
   orientation: Orientation;
   price?: number; // EUR, optional
+  priceKm?: number; // BAM/KM, optional
   status: ApartmentStatus;
   images: string[];
   floorplan: string; // floorplan preview image

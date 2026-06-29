@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
   if (!isAuthenticated()) {
     return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 });
   }
-  const { id, status, price, area, floor, type } = await req.json().catch(() => ({}));
+  const { id, status, price, priceKm, area, floor, type } = await req.json().catch(() => ({}));
   if (!id) return NextResponse.json({ ok: false, error: 'missing-id' }, { status: 400 });
 
   const override: ApartmentOverride = {};
@@ -33,6 +33,9 @@ export async function POST(req: NextRequest) {
   }
   if (price !== undefined) {
     override.price = price === null || price === '' ? null : Number(price);
+  }
+  if (priceKm !== undefined) {
+    override.priceKm = priceKm === null || priceKm === '' ? null : Number(priceKm);
   }
   if (area !== undefined && area !== '' && area !== null) {
     const n = Number(area);

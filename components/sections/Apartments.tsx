@@ -9,6 +9,7 @@ import { Apartment, ApartmentStatus } from '@/lib/types';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal, StaggerGroup, itemVariants } from '@/components/ui/Reveal';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { PriceTag } from '@/components/ui/PriceTag';
 import { Icon } from '@/components/ui/Icon';
 import { ApartmentDetail } from './ApartmentDetail';
 
@@ -117,9 +118,7 @@ export function Apartments() {
                 </dl>
 
                 <div className="mt-5 flex items-center justify-between border-t border-hair pt-4">
-                  <span className="font-display text-lg font-semibold">
-                    {a.price ? `${a.price.toLocaleString('de-DE')} €` : t.apartments.priceOnRequest}
-                  </span>
+                  <span><PriceTag eur={a.price} km={a.priceKm} variant="card" /></span>
                   <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold transition group-hover:gap-2.5">
                     {t.apartments.details}
                     <Icon name="arrow-right" size={16} />
