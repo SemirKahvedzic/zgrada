@@ -100,6 +100,26 @@ Projekat sadrži `netlify.toml` koji uključuje zvanični **`@netlify/plugin-nex
 > normalno. Bez `DATABASE_URL`, aplikacija pada na lokalne JSON fajlove (samo za
 > lokalni razvoj; na Netlify-u nije trajno).
 
+## Deploy na Vercel
+
+Aplikacija radi na Vercelu bez izmjena koda — Vercel automatski prepoznaje Next.js
+(`netlify.toml` se na Vercelu ignoriše, ne smeta). Koraci:
+
+1. **Import** repozitorija na [vercel.com](https://vercel.com) (New Project → odaberi GitHub repo).
+2. Framework Preset: **Next.js** (auto). Build command i output ostaju zadani — ništa ne mijenjati.
+3. **Environment Variables** (Project Settings → Environment Variables) — iste kao za Netlify:
+   `DATABASE_URL`, `NEXT_PUBLIC_SITE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`,
+   `ADMIN_SESSION_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`,
+   `SMTP_PASS`, `INQUIRY_TO`, `INQUIRY_FROM`.
+4. **Deploy.** Baza (Neon) je ista — tabele već postoje.
+
+> ℹ️ **Limit uploada:** Vercel serverless funkcije imaju limit od ~4.5 MB na tijelo
+> zahtjeva, pa je maksimalna veličina slike za upload **4 MB** (vrijedi i za Netlify).
+> Za veće slike koristi web-optimizovane verzije (preporuka ≤1920px).
+
+> 💡 Vercel ima i zvaničnu **Neon** integraciju (Storage → Neon) koja može sama
+> postaviti `DATABASE_URL`; ili jednostavno zalijepi postojeći connection string.
+
 ## Baza podataka — Neon (Postgres)
 
 Za trajno čuvanje upita i izmjena stanova koristi se **Neon** (serverless Postgres),

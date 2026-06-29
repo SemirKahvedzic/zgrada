@@ -2,7 +2,7 @@ import 'server-only';
 import { imageSize } from 'image-size';
 import { getSql, ensureSchema } from './db';
 
-const MAX_BYTES = 6 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024; // 4 MB (stays under Vercel's 4.5 MB body limit)
 const ALLOWED_MIME = ['image/jpeg', 'image/png', 'image/webp'];
 
 function genId(): string {

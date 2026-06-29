@@ -34,8 +34,8 @@ export function ApartmentImageManager({ apartmentId }: { apartmentId: string }) 
     setError('');
     const file = fileRef.current?.files?.[0];
     if (!file) return;
-    if (file.size > 6 * 1024 * 1024) {
-      setError('Slika je prevelika (maks. 6 MB).');
+    if (file.size > 4 * 1024 * 1024) {
+      setError('Slika je prevelika (maks. 4 MB).');
       return;
     }
     setUploading(true);
@@ -46,7 +46,7 @@ export function ApartmentImageManager({ apartmentId }: { apartmentId: string }) 
       const res = await fetch('/api/admin/apartment-images', { method: 'POST', body: fd }).then((r) => r.json());
       if (!res?.ok) {
         setError(
-          res?.error === 'too-large' ? 'Slika je prevelika (maks. 6 MB).'
+          res?.error === 'too-large' ? 'Slika je prevelika (maks. 4 MB).'
           : res?.error === 'invalid-type' ? 'Dozvoljeni formati: JPG, PNG, WEBP.'
           : res?.error === 'no-db' ? 'Baza nije konfigurisana.'
           : 'Greška pri uploadu.'

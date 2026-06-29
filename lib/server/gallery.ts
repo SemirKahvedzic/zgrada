@@ -13,7 +13,7 @@ export const GALLERY_CATEGORIES = [
 ] as const;
 export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
 
-const MAX_BYTES = 6 * 1024 * 1024; // 6 MB
+const MAX_BYTES = 4 * 1024 * 1024; // 4 MB (stays under Vercel's 4.5 MB body limit)
 const ALLOWED_MIME = ['image/jpeg', 'image/png', 'image/webp'];
 
 function genId(): string {

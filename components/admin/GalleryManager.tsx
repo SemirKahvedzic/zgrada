@@ -52,8 +52,8 @@ export function GalleryManager() {
       setError('Odaberite sliku.');
       return;
     }
-    if (file.size > 6 * 1024 * 1024) {
-      setError('Slika je prevelika (maks. 6 MB). Smanjite je prije uploada.');
+    if (file.size > 4 * 1024 * 1024) {
+      setError('Slika je prevelika (maks. 4 MB). Smanjite je prije uploada.');
       return;
     }
     setUploading(true);
@@ -65,7 +65,7 @@ export function GalleryManager() {
       const res = await fetch('/api/admin/gallery', { method: 'POST', body: fd }).then((r) => r.json());
       if (!res?.ok) {
         setError(
-          res?.error === 'too-large' ? 'Slika je prevelika (maks. 6 MB).'
+          res?.error === 'too-large' ? 'Slika je prevelika (maks. 4 MB).'
           : res?.error === 'invalid-type' ? 'Dozvoljeni formati: JPG, PNG, WEBP.'
           : res?.error === 'no-db' ? 'Baza nije konfigurisana (DATABASE_URL).'
           : 'Greška pri uploadu.'
@@ -95,7 +95,7 @@ export function GalleryManager() {
       {/* Upload form */}
       <form onSubmit={upload} className="surface mb-6 flex flex-wrap items-end gap-4 rounded-2xl border p-4">
         <label className="flex flex-col gap-1 text-sm">
-          <span className="text-muted">Slika (JPG/PNG/WEBP, maks. 6 MB)</span>
+          <span className="text-muted">Slika (JPG/PNG/WEBP, maks. 4 MB)</span>
           <input
             ref={fileRef}
             type="file"
