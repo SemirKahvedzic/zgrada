@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useI18n } from '@/lib/i18n/context';
 import { Apartment } from '@/lib/types';
@@ -20,6 +20,12 @@ export function ApartmentDetail({
 }) {
   const { t } = useI18n();
   const [active, setActive] = useState(0);
+  const [view, setView] = useState<'photos' | 'plan'>('photos');
+
+  useEffect(() => {
+    setActive(0);
+    setView('photos');
+  }, [apartment?.id]);
 
   if (!apartment) return null;
   const a = apartment;
@@ -38,19 +44,50 @@ export function ApartmentDetail({
 
   return (
     <Modal open={open} onClose={onClose} size="max-w-4xl" label={`${t.apartments.number} ${a.number}`}>
-      {/* Gallery */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-3xl bg-ink">
-        <Image
-          src={a.images[active]}
-          alt={`${t.apartments.number} ${a.number}`}
-          fill
-          sizes="(max-width: 768px) 100vw, 56rem"
-          className="object-cover"
-        />
+      {/* Media: photos / floor plan */}
+      <div className={`relative aspect-[16/10] w-full overflow-hidden rounded-t-3xl ${view === 'plan' ? 'bg-white' : 'bg-ink'}`}>
+        {view === 'photos' ? (
+          <Image
+            src={a.images[active]}
+            alt={`${t.apartments.number} ${a.number}`}
+            fill
+            sizes="(max-width: 768px) 100vw, 56rem"
+            className="object-cover"
+          />
+        ) : (
+          <a href={a.plan} target="_blank" rel="noreferrer" className="group block h-full w-full" title={t.apartments.downloadPlan}>
+            <Image
+              src={a.planImage}
+              alt={`${t.apartments.floorplan} — ${t.apartments.number} ${a.number}`}
+              fill
+              sizes="(max-width: 768px) 100vw, 56rem"
+              className="object-contain p-3 transition group-hover:scale-[1.02]"
+            />
+          </a>
+        )}
+
         <div className="absolute left-4 top-4">
           <StatusBadge status={a.status} />
         </div>
-        {a.images.length > 1 && (
+
+        {/* Tab switch */}
+        <div className="surface absolute right-4 top-4 flex gap-0.5 rounded-full border p-0.5 text-xs font-medium shadow-soft">
+          <button
+            onClick={() => setView('photos')}
+            className={`rounded-full px-3 py-1.5 transition ${view === 'photos' ? 'bg-gold text-ink' : 'text-muted hover:text-current'}`}
+          >
+            {t.apartments.tabPhotos}
+          </button>
+          <button
+            onClick={() => setView('plan')}
+            className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 transition ${view === 'plan' ? 'bg-gold text-ink' : 'text-muted hover:text-current'}`}
+          >
+            <Icon name="ruler" size={13} />
+            {t.apartments.floorplan}
+          </button>
+        </div>
+
+        {view === 'photos' && a.images.length > 1 && (
           <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
             {a.images.map((src, i) => (
               <button
