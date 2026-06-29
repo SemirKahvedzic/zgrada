@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useI18n } from '@/lib/i18n/context';
+import { site } from '@/lib/data/site';
 import { Logo } from './Logo';
 import { LangThemeControls } from './LangThemeControls';
 import { Icon } from '@/components/ui/Icon';
@@ -83,43 +84,60 @@ export function Navbar() {
           >
             <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
             <motion.div
-              className="absolute right-0 top-0 flex h-full w-[82%] max-w-sm flex-col gap-2 bg-[var(--bg)] p-6 text-[var(--fg)] shadow-card"
+              className="absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col bg-[var(--bg)] text-[var(--fg)] shadow-card"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 30, stiffness: 300 }}
             >
-              <div className="mb-6 flex items-center justify-between">
+              {/* Header */}
+              <div className="flex items-center justify-between border-b border-hair px-6 py-5">
                 <Logo />
                 <button
                   onClick={() => setOpen(false)}
                   aria-label={t.common.close}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-hair"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-hair transition hover:bg-gold hover:text-ink"
                 >
-                  <Icon name="close" size={20} />
+                  <Icon name="close" size={18} />
                 </button>
               </div>
-              {links.map((l, i) => (
-                <motion.a
-                  key={l.id}
-                  href={`#${l.id}`}
-                  onClick={() => setOpen(false)}
-                  className="border-b border-hair py-4 font-display text-2xl font-medium"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.06 * i }}
+
+              {/* Links */}
+              <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-6">
+                {links.map((l, i) => (
+                  <motion.a
+                    key={l.id}
+                    href={`#${l.id}`}
+                    onClick={() => setOpen(false)}
+                    className="group flex items-center justify-between rounded-xl px-4 py-3 text-lg font-medium transition hover:bg-faint"
+                    initial={{ opacity: 0, x: 16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.05 * i + 0.05 }}
+                  >
+                    {l.label}
+                    <Icon
+                      name="arrow-right"
+                      size={16}
+                      className="-translate-x-1 text-gold opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100"
+                    />
+                  </motion.a>
+                ))}
+              </nav>
+
+              {/* Footer: language/theme, phone, CTA */}
+              <div className="space-y-4 border-t border-hair px-6 py-5">
+                <LangThemeControls />
+                <a
+                  href={site.phoneHref}
+                  className="flex items-center gap-2 text-sm font-medium text-muted transition hover:text-gold"
                 >
-                  {l.label}
-                </motion.a>
-              ))}
-              <a
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className="btn-primary mt-6 w-full"
-              >
-                {t.nav.cta}
-                <Icon name="arrow-right" size={16} />
-              </a>
+                  <Icon name="phone" size={15} /> {site.phone}
+                </a>
+                <a href="#contact" onClick={() => setOpen(false)} className="btn-primary w-full">
+                  {t.nav.cta}
+                  <Icon name="arrow-right" size={16} />
+                </a>
+              </div>
             </motion.div>
           </motion.div>
         )}
