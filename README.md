@@ -85,37 +85,25 @@ Uredi `lib/data/apartments.ts` (stanovi) i `lib/data/gallery.ts` (galerija), dod
 slike u `public/images/`. Statusi i cijene se mogu mijenjati i kroz admin panel
 (spremaju se u `data/overrides.json`).
 
-## Deploy na Netlify
-
-Projekat sadrži `netlify.toml` koji uključuje zvanični **`@netlify/plugin-nextjs`**
-(bez njega Netlify vraća 404 jer aplikacija koristi SSR + API rute, nije statički export).
-
-**Obavezno postaviti Environment varijable u Netlify** (Site settings → Environment variables):
-`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `INQUIRY_TO`,
-`INQUIRY_FROM`, `NEXT_PUBLIC_SITE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`,
-`ADMIN_SESSION_SECRET`. Nakon dodavanja → **Trigger deploy**.
-
-> ✅ **Trajnost na Netlify rješava Neon (Postgres).** Postavi `DATABASE_URL` (vidi
-> dolje) i upiti + izmjene stanova se trajno čuvaju u bazi — admin panel ih čita
-> normalno. Bez `DATABASE_URL`, aplikacija pada na lokalne JSON fajlove (samo za
-> lokalni razvoj; na Netlify-u nije trajno).
-
 ## Deploy na Vercel
 
-Aplikacija radi na Vercelu bez izmjena koda — Vercel automatski prepoznaje Next.js
-(`netlify.toml` se na Vercelu ignoriše, ne smeta). Koraci:
+Aplikacija je hostovana na **Vercelu** (`vercel.json` pina framework na Next.js). Koraci:
 
 1. **Import** repozitorija na [vercel.com](https://vercel.com) (New Project → odaberi GitHub repo).
-2. Framework Preset: **Next.js** (auto). Build command i output ostaju zadani — ništa ne mijenjati.
-3. **Environment Variables** (Project Settings → Environment Variables) — iste kao za Netlify:
+2. Framework Preset: **Next.js** (auto). Build command i Output Directory ostaju **zadani** — ne overrideati.
+3. **Environment Variables** (Project Settings → Environment Variables):
    `DATABASE_URL`, `NEXT_PUBLIC_SITE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`,
    `ADMIN_SESSION_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`,
    `SMTP_PASS`, `INQUIRY_TO`, `INQUIRY_FROM`.
-4. **Deploy.** Baza (Neon) je ista — tabele već postoje.
+4. **Deploy.** Svaki push na `main` automatski deploya.
+
+> ✅ **Trajnost rješava Neon (Postgres).** Postavi `DATABASE_URL` i upiti + izmjene
+> stanova + slike se trajno čuvaju u bazi. Bez `DATABASE_URL`, aplikacija pada na
+> lokalne JSON fajlove (samo za lokalni razvoj).
 
 > ℹ️ **Limit uploada:** Vercel serverless funkcije imaju limit od ~4.5 MB na tijelo
-> zahtjeva, pa je maksimalna veličina slike za upload **4 MB** (vrijedi i za Netlify).
-> Za veće slike koristi web-optimizovane verzije (preporuka ≤1920px).
+> zahtjeva, pa je maksimalna veličina slike za upload **4 MB**. Za veće slike koristi
+> web-optimizovane verzije (preporuka ≤1920px).
 
 > 💡 Vercel ima i zvaničnu **Neon** integraciju (Storage → Neon) koja može sama
 > postaviti `DATABASE_URL`; ili jednostavno zalijepi postojeći connection string.
@@ -123,11 +111,11 @@ Aplikacija radi na Vercelu bez izmjena koda — Vercel automatski prepoznaje Nex
 ## Baza podataka — Neon (Postgres)
 
 Za trajno čuvanje upita i izmjena stanova koristi se **Neon** (serverless Postgres),
-preko `@neondatabase/serverless` (HTTP driver, idealan za Netlify funkcije).
+preko `@neondatabase/serverless` (HTTP driver, idealan za serverless funkcije).
 
 **Postavljanje:**
 1. Na [neon.tech](https://neon.tech) kreiraj projekt i kopiraj **pooled** connection string.
-2. Dodaj ga kao `DATABASE_URL` u `.env.local` (lokalno) i u Netlify Environment variables.
+2. Dodaj ga kao `DATABASE_URL` u `.env.local` (lokalno) i u Vercel Environment variables.
 3. Inicijaliziraj šemu (kreira tabele `inquiries` i `apartment_overrides`):
    ```bash
    npm run db:init
