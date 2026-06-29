@@ -3,7 +3,7 @@ import { SVGProps } from 'react';
 export type IconName =
   | 'building' | 'leaf' | 'pin' | 'sparkle' | 'car' | 'elevator' | 'shield' | 'tree'
   | 'school' | 'kindergarten' | 'market' | 'pharmacy' | 'hospital' | 'bus' | 'center' | 'airport'
-  | 'arrow-right' | 'arrow-down' | 'phone' | 'whatsapp' | 'menu' | 'close' | 'sun' | 'moon'
+  | 'arrow-right' | 'arrow-down' | 'phone' | 'whatsapp' | 'viber' | 'menu' | 'close' | 'sun' | 'moon'
   | 'share' | 'heart' | 'heart-filled' | 'check' | 'chevron-down' | 'play' | 'download'
   | 'facebook' | 'instagram' | 'map-pin' | 'mail' | 'bed' | 'bath' | 'ruler' | 'compass'
   | 'layers' | 'box' | 'globe' | 'plus' | 'logout' | 'edit' | 'trash' | 'image' | 'table';
@@ -29,6 +29,7 @@ const paths: Record<IconName, JSX.Element> = {
   'arrow-down': <><path d="M12 5v14M6 13l6 6 6-6" /></>,
   phone: <><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.5a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z" /></>,
   whatsapp: <><path d="M3 21l1.65-4.8A8.5 8.5 0 1 1 7.8 19.3L3 21Z" /><path d="M8.5 8.5c0 4 3 7 7 7 .7 0 1.3-.6 1.3-1l-.1-1.4c0-.3-.3-.5-.6-.4l-1.6.5-1.7-1.7.5-1.6c.1-.3-.1-.6-.4-.6L11 8.7c-.4 0-1 .6-1 1.3" /></>,
+  viber: <><path d="M12 2.5c-5 0-8.5 3.2-8.5 7.4 0 2.3 1.1 4.4 3 5.8.2 1.1.1 2.4-.6 3.8 1.7-.4 3-1 4-1.7.7.1 1.4.2 2.1.2 5 0 8.5-3.2 8.5-7.4S17 2.5 12 2.5Z" /><path d="M9.4 7.6c1.1-.3 2.3.1 3.1 1M9.2 9.9c1 2 2.7 3.2 4.7 3.4" /></>,
   menu: <><path d="M3 6h18M3 12h18M3 18h18" /></>,
   close: <><path d="M18 6 6 18M6 6l12 12" /></>,
   sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M5 5l1.5 1.5M17.5 17.5 19 19M2 12h2M20 12h2M5 19l1.5-1.5M17.5 6.5 19 5" /></>,

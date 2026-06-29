@@ -7,6 +7,7 @@ export const site = {
   phone: '+387 61 290 182',
   phoneHref: 'tel:+38761290182',
   whatsapp: '38761290182',
+  viber: '+38761290182',
   email: 'sabotic_111@hotmail.com',
   website: 'www.ontime.ba',
   address: {
