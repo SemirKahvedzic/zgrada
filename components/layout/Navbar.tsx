@@ -32,6 +32,7 @@ export function Navbar() {
   const links = sections.map((s) => ({ id: s, label: t.nav[s] }));
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
@@ -73,6 +74,7 @@ export function Navbar() {
           </button>
         </div>
       </nav>
+    </header>
 
       <AnimatePresence>
         {open && (
@@ -84,7 +86,7 @@ export function Navbar() {
           >
             <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
             <motion.div
-              className="absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col bg-[var(--bg)] text-[var(--fg)] shadow-card"
+              className="absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col bg-cream text-ink shadow-card dark:bg-ink dark:text-cream"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -142,6 +144,6 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

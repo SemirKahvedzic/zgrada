@@ -42,7 +42,7 @@ export function FloatingActions() {
           aria-label={t.common.whatsapp}
           className="relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-card transition hover:scale-105"
         >
-          <Icon name="whatsapp" size={28} />
+          <Icon name="viber" size={28} />
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-30" />
         </a>
       </div>
