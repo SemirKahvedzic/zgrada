@@ -9,7 +9,6 @@ import { Location } from '@/components/sections/Location';
 import { WhyUs } from '@/components/sections/WhyUs';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { FAQ } from '@/components/sections/FAQ';
-import { ComingSoon } from '@/components/sections/ComingSoon';
 import { Contact } from '@/components/sections/Contact';
 
 export default function HomePage() {
@@ -25,7 +24,6 @@ export default function HomePage() {
         <Location />
         <Testimonials />
         <FAQ />
-        <ComingSoon />
         <Contact />
       </main>
       <Footer />

@@ -181,7 +181,7 @@ export const bs = {
     terms: 'Uslovi korištenja',
     rights: 'Sva prava zadržana.',
     investor: 'Investitor',
-    builtBy: 'Projekat agencije',
+    builtBy: 'Projekat:',
     brochure: 'Preuzmi projekat zgrade (PDF)',
   },
   common: {
