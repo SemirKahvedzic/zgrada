@@ -54,11 +54,6 @@ export function Footer() {
                 <Icon name="map-pin" size={15} /> {site.address.street}, {site.address.city}
               </a>
             </li>
-            <li>
-              <a href={`https://${site.website}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 transition hover:text-current">
-                <Icon name="globe" size={15} /> {site.website}
-              </a>
-            </li>
           </ul>
         </div>
       </div>
