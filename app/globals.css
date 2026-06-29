@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
   --bg: #f6f3ec;
   --bg-soft: #fbfaf6;
   --fg: #16140f;
@@ -14,6 +15,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --bg: #100f0c;
   --bg-soft: #16140f;
   --fg: #f4f1ea;
@@ -49,6 +51,13 @@
   h1, h2, h3, h4 {
     @apply font-display;
     letter-spacing: -0.01em;
+  }
+
+  /* Native <select> dropdown options — keep readable in dark mode */
+  select option,
+  select optgroup {
+    background-color: var(--card);
+    color: var(--fg);
   }
 }
 
