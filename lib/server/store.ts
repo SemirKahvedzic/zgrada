@@ -16,7 +16,9 @@ export interface Inquiry {
   createdAt: string; // ISO
 }
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+// On serverless hosts (e.g. Netlify) the project dir is read-only; ELLE_DATA_DIR
+// points to a writable location (e.g. /tmp/elle-data). Falls back to ./data.
+const DATA_DIR = process.env.ELLE_DATA_DIR || path.join(process.cwd(), 'data');
 const FILE = path.join(DATA_DIR, 'inquiries.json');
 
 async function ensure() {

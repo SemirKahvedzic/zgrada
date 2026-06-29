@@ -9,7 +9,7 @@ export interface ApartmentOverride {
   price?: number | null;
 }
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+const DATA_DIR = process.env.ELLE_DATA_DIR || path.join(process.cwd(), 'data');
 const FILE = path.join(DATA_DIR, 'overrides.json');
 
 async function readOverrides(): Promise<Record<string, ApartmentOverride>> {

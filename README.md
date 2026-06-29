@@ -85,6 +85,24 @@ Uredi `lib/data/apartments.ts` (stanovi) i `lib/data/gallery.ts` (galerija), dod
 slike u `public/images/`. Statusi i cijene se mogu mijenjati i kroz admin panel
 (spremaju se u `data/overrides.json`).
 
+## Deploy na Netlify
+
+Projekat sadrži `netlify.toml` koji uključuje zvanični **`@netlify/plugin-nextjs`**
+(bez njega Netlify vraća 404 jer aplikacija koristi SSR + API rute, nije statički export).
+
+**Obavezno postaviti Environment varijable u Netlify** (Site settings → Environment variables):
+`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `INQUIRY_TO`,
+`INQUIRY_FROM`, `NEXT_PUBLIC_SITE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`,
+`ADMIN_SESSION_SECRET`. Nakon dodavanja → **Trigger deploy**.
+
+> ⚠️ **Važno za serverless (Netlify):** fajl-sistem je samo-za-čitanje, a `/tmp`
+> je privremen i ne dijeli se između instanci. Zato:
+> - **Email je trajni zapis svakog upita** → obavezno podesi SMTP varijable.
+> - Lista upita u **admin panelu nije pouzdano trajna** na Netlify-u (može biti
+>   prazna ili djelimična). Za trajnu bazu upita + admin pregled koristi host sa
+>   trajnim diskom (VPS/Render/Railway) ili spoji bazu (Postgres/Prisma) —
+>   sloj za zamjenu je u `lib/server/`.
+
 ## Perzistencija podataka
 
 Upiti se spremaju u `data/inquiries.json`, a izmjene stanova u `data/overrides.json`

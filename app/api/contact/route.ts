@@ -42,7 +42,15 @@ export async function POST(req: NextRequest) {
       createdAt: new Date().toISOString(),
     };
 
-    await addInquiry(inquiry);
+    // Persistence is best-effort: on read-only/serverless filesystems this may
+    // fail, but the inquiry must still be emailed and the form must succeed.
+    let stored = false;
+    try {
+      await addInquiry(inquiry);
+      stored = true;
+    } catch (err) {
+      console.error('[ELLE] Inquiry persistence failed (non-fatal):', err);
+    }
 
     let emailResult = { sent: false } as { sent: boolean; reason?: string };
     try {
@@ -51,7 +59,7 @@ export async function POST(req: NextRequest) {
       console.error('[ELLE] Email send failed:', err);
     }
 
-    return NextResponse.json({ ok: true, emailSent: emailResult.sent });
+    return NextResponse.json({ ok: true, emailSent: emailResult.sent, stored });
   } catch (err) {
     console.error('[ELLE] Contact route error:', err);
     return NextResponse.json({ ok: false, error: 'server-error' }, { status: 500 });
