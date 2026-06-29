@@ -63,6 +63,20 @@ await sql`
   )
 `;
 
+await sql`
+  CREATE TABLE IF NOT EXISTS apartment_images (
+    id            text PRIMARY KEY,
+    apartment_id  text NOT NULL,
+    data          text NOT NULL,
+    mime          text NOT NULL,
+    width         integer NOT NULL,
+    height        integer NOT NULL,
+    sort_order    integer NOT NULL DEFAULT 0,
+    created_at    timestamptz NOT NULL DEFAULT now()
+  )
+`;
+await sql`CREATE INDEX IF NOT EXISTS apartment_images_apartment_idx ON apartment_images (apartment_id)`;
+
 // Seed the gallery with the existing images (once), so they are manageable in admin.
 const galleryCount = await sql`SELECT count(*)::int AS n FROM gallery_images`;
 if (galleryCount[0].n === 0) {

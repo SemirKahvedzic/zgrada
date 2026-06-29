@@ -60,6 +60,7 @@ export const bs = {
       common: 'Zajednički prostori',
     },
     open: 'Otvori',
+    seeMore: 'Prikaži više',
   },
   apartments: {
     eyebrow: 'Stanovi',
@@ -230,6 +231,7 @@ export const en: Dict = {
     lead: 'Exterior, interior, renders and views — explore every detail of ELLE Residence.',
     filters: { all: 'All', exterior: 'Exterior', interior: 'Interior', render: 'Renders', view: 'Views', garage: 'Parking', common: 'Common areas' },
     open: 'Open',
+    seeMore: 'See more',
   },
   apartments: {
     eyebrow: 'Apartments', title: 'Find your apartment.',
@@ -331,6 +333,7 @@ export const de: Dict = {
     lead: 'Außen, innen, Renderings und Ausblicke — entdecken Sie jedes Detail von ELLE Residence.',
     filters: { all: 'Alle', exterior: 'Außen', interior: 'Innen', render: 'Renderings', view: 'Ausblicke', garage: 'Parken', common: 'Gemeinschaft' },
     open: 'Öffnen',
+    seeMore: 'Mehr anzeigen',
   },
   apartments: {
     eyebrow: 'Wohnungen', title: 'Finden Sie Ihre Wohnung.',

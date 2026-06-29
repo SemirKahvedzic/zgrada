@@ -75,6 +75,19 @@ export function ensureSchema(): Promise<void> {
           created_at  timestamptz NOT NULL DEFAULT now()
         )
       `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS apartment_images (
+          id            text PRIMARY KEY,
+          apartment_id  text NOT NULL,
+          data          text NOT NULL,
+          mime          text NOT NULL,
+          width         integer NOT NULL,
+          height        integer NOT NULL,
+          sort_order    integer NOT NULL DEFAULT 0,
+          created_at    timestamptz NOT NULL DEFAULT now()
+        )
+      `;
+      await sql`CREATE INDEX IF NOT EXISTS apartment_images_apartment_idx ON apartment_images (apartment_id)`;
     })().catch((err) => {
       // reset so a later request can retry the bootstrap
       schemaPromise = null;

@@ -4,6 +4,7 @@ import path from 'path';
 import { apartments as baseApartments } from '@/lib/data/apartments';
 import { Apartment, ApartmentStatus } from '@/lib/types';
 import { getSql, ensureSchema } from './db';
+import { getApartmentImagesMap } from './apartmentImages';
 
 export interface ApartmentOverride {
   status?: ApartmentStatus;
@@ -73,7 +74,12 @@ export async function getMergedApartments(): Promise<Apartment[]> {
       floor: r.floor ?? undefined,
       type: r.type ?? undefined,
     }]));
-    return baseApartments.map((a) => applyOverride(a, map.get(a.id)));
+    const imagesMap = await getApartmentImagesMap();
+    return baseApartments.map((a) => {
+      const merged = applyOverride(a, map.get(a.id));
+      const imgs = imagesMap.get(a.id);
+      return imgs && imgs.length ? { ...merged, images: imgs } : merged;
+    });
   }
   const overrides = await readFileOverrides();
   return baseApartments.map((a) => applyOverride(a, overrides[a.id]));

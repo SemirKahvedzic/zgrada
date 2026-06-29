@@ -6,6 +6,7 @@ import { Apartment, ApartmentStatus } from '@/lib/types';
 import type { Inquiry } from '@/lib/server/store';
 import { Icon } from '@/components/ui/Icon';
 import { GalleryManager } from './GalleryManager';
+import { ApartmentImageManager } from './ApartmentImageManager';
 
 type Tab = 'inquiries' | 'apartments' | 'gallery';
 
@@ -24,10 +25,17 @@ export function AdminDashboard({
 }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('inquiries');
-  const [inquiries] = useState(initialInquiries);
+  const [inquiries, setInquiries] = useState(initialInquiries);
+
+  const deleteInquiry = async (id: string) => {
+    if (!confirm('Obrisati ovaj upit?')) return;
+    setInquiries((prev) => prev.filter((q) => q.id !== id));
+    await fetch(`/api/admin/inquiries?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+  };
   const [apartments, setApartments] = useState(initialApartments);
   const [savingId, setSavingId] = useState<string | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
+  const [imagesFor, setImagesFor] = useState<string | null>(null);
 
   const logout = async () => {
     await fetch('/api/admin/logout', { method: 'POST' });
@@ -152,6 +160,7 @@ export function AdminDashboard({
                       <th className="p-4 font-medium">Stan</th>
                       <th className="p-4 font-medium">Poruka</th>
                       <th className="p-4 font-medium">IP</th>
+                      <th className="p-4 font-medium"></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -168,6 +177,15 @@ export function AdminDashboard({
                         <td className="p-4 text-muted">{q.apartmentLabel || '—'}</td>
                         <td className="max-w-xs p-4 text-muted">{q.message || '—'}</td>
                         <td className="whitespace-nowrap p-4 text-xs text-muted">{q.ip}</td>
+                        <td className="p-4">
+                          <button
+                            onClick={() => deleteInquiry(q.id)}
+                            aria-label="Obriši upit"
+                            className="grid h-8 w-8 place-items-center rounded-full bg-red-500/12 text-red-600 transition hover:bg-red-500 hover:text-white"
+                          >
+                            <Icon name="trash" size={15} />
+                          </button>
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -275,6 +293,16 @@ export function AdminDashboard({
                     {savingId === a.id && <span className="text-muted">Spremam…</span>}
                     {savedId === a.id && <span className="inline-flex items-center gap-1 text-emerald-600"><Icon name="check" size={14} /> Spremljeno</span>}
                   </span>
+
+                  <button
+                    onClick={() => setImagesFor((cur) => (cur === a.id ? null : a.id))}
+                    className={`inline-flex items-center gap-1.5 rounded-lg border border-mute px-3 py-2 text-sm transition hover:border-gold ${imagesFor === a.id ? 'bg-gold text-ink' : ''}`}
+                  >
+                    <Icon name="image" size={15} /> Slike
+                    <Icon name="chevron-down" size={14} className={imagesFor === a.id ? 'rotate-180 transition' : 'transition'} />
+                  </button>
+
+                  {imagesFor === a.id && <ApartmentImageManager apartmentId={a.id} />}
                 </div>
               ))}
             </div>

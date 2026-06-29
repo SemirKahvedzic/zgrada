@@ -89,3 +89,14 @@ export async function addInquiry(inq: Inquiry): Promise<void> {
   all.unshift(inq);
   await fs.writeFile(FILE, JSON.stringify(all, null, 2), 'utf8');
 }
+
+export async function deleteInquiry(id: string): Promise<void> {
+  const sql = getSql();
+  if (sql) {
+    await ensureSchema();
+    await sql`DELETE FROM inquiries WHERE id = ${id}`;
+    return;
+  }
+  const all = await readFileInquiries();
+  await fs.writeFile(FILE, JSON.stringify(all.filter((i) => i.id !== id), null, 2), 'utf8');
+}

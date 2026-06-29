@@ -34,10 +34,20 @@ export function Gallery() {
     };
   }, []);
 
+  const PAGE = 10;
+  const [visible, setVisible] = useState(PAGE);
+
   const images = useMemo(
     () => (filter === 'all' ? all : all.filter((i) => i.category === filter)),
     [filter, all]
   );
+
+  // Reset paging when the filter (or dataset) changes.
+  useEffect(() => {
+    setVisible(PAGE);
+  }, [filter, all]);
+
+  const shown = useMemo(() => images.slice(0, visible), [images, visible]);
 
   const close = useCallback(() => setIndex(null), []);
   const next = useCallback(() => setIndex((i) => (i === null ? i : (i + 1) % images.length)), [images.length]);
@@ -84,7 +94,7 @@ export function Gallery() {
         </Reveal>
 
         <div className="masonry mt-10">
-          {images.map((img, i) => (
+          {shown.map((img, i) => (
             <motion.button
               key={img.src + i}
               layout
@@ -116,6 +126,15 @@ export function Gallery() {
             </motion.button>
           ))}
         </div>
+
+        {images.length > visible && (
+          <div className="mt-10 flex justify-center">
+            <button onClick={() => setVisible((v) => v + PAGE)} className="btn-ghost border-mute text-sm">
+              {t.gallery.seeMore}
+              <Icon name="chevron-down" size={16} />
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Lightbox */}
