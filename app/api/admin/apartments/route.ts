@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isAuthenticated } from '@/lib/server/auth';
-import { getMergedApartments, setOverride } from '@/lib/server/overrides';
+import { getMergedApartments, setOverride, ApartmentOverride } from '@/lib/server/overrides';
 import { ApartmentStatus } from '@/lib/types';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const STATUSES: ApartmentStatus[] = ['available', 'reserved', 'sold'];
+const TYPES = ['A', 'B'] as const;
 
 export async function GET() {
   if (!isAuthenticated()) {
@@ -20,10 +21,10 @@ export async function POST(req: NextRequest) {
   if (!isAuthenticated()) {
     return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 });
   }
-  const { id, status, price } = await req.json().catch(() => ({}));
+  const { id, status, price, area, floor, type } = await req.json().catch(() => ({}));
   if (!id) return NextResponse.json({ ok: false, error: 'missing-id' }, { status: 400 });
 
-  const override: { status?: ApartmentStatus; price?: number | null } = {};
+  const override: ApartmentOverride = {};
   if (status !== undefined) {
     if (!STATUSES.includes(status)) {
       return NextResponse.json({ ok: false, error: 'invalid-status' }, { status: 400 });
@@ -32,6 +33,26 @@ export async function POST(req: NextRequest) {
   }
   if (price !== undefined) {
     override.price = price === null || price === '' ? null : Number(price);
+  }
+  if (area !== undefined && area !== '' && area !== null) {
+    const n = Number(area);
+    if (!Number.isFinite(n) || n <= 0 || n > 1000) {
+      return NextResponse.json({ ok: false, error: 'invalid-area' }, { status: 400 });
+    }
+    override.area = Math.round(n * 100) / 100;
+  }
+  if (floor !== undefined && floor !== '' && floor !== null) {
+    const n = Number(floor);
+    if (!Number.isInteger(n) || n < 0 || n > 30) {
+      return NextResponse.json({ ok: false, error: 'invalid-floor' }, { status: 400 });
+    }
+    override.floor = n;
+  }
+  if (type !== undefined) {
+    if (!TYPES.includes(type)) {
+      return NextResponse.json({ ok: false, error: 'invalid-type' }, { status: 400 });
+    }
+    override.type = type;
   }
 
   try {

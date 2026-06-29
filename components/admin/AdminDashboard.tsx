@@ -34,8 +34,18 @@ export function AdminDashboard({
     router.refresh();
   };
 
-  const updateApartment = async (id: string, patch: { status?: ApartmentStatus; price?: number | null }) => {
-    setApartments((prev) => prev.map((a) => (a.id === id ? { ...a, ...patch, price: patch.price === null ? undefined : patch.price ?? a.price } : a)));
+  const updateApartment = async (
+    id: string,
+    patch: { status?: ApartmentStatus; price?: number | null; area?: number; floor?: number; type?: 'A' | 'B' }
+  ) => {
+    setApartments((prev) =>
+      prev.map((a) => {
+        if (a.id !== id) return a;
+        const next = { ...a, ...patch } as typeof a;
+        if (patch.price === null) next.price = undefined;
+        return next;
+      })
+    );
     setSavingId(id);
     try {
       await fetch('/api/admin/apartments', {
@@ -178,6 +188,48 @@ export function AdminDashboard({
                       {statusOptions.map((o) => (
                         <option key={o.value} value={o.value}>{o.label}</option>
                       ))}
+                    </select>
+                  </label>
+
+                  <label className="flex items-center gap-2 text-sm">
+                    <span className="text-muted">Tip:</span>
+                    <select
+                      value={a.type}
+                      onChange={(e) => updateApartment(a.id, { type: e.target.value as 'A' | 'B' })}
+                      className="rounded-lg border border-mute bg-transparent px-3 py-2 text-sm focus:border-gold focus:outline-none"
+                    >
+                      <option value="A">A</option>
+                      <option value="B">B</option>
+                    </select>
+                  </label>
+
+                  <label className="flex items-center gap-2 text-sm">
+                    <span className="text-muted">Kvadratura (m²):</span>
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="1"
+                      key={`area-${a.id}-${a.area}`}
+                      defaultValue={a.area}
+                      onBlur={(e) => {
+                        const v = e.target.value;
+                        if (v !== '' && Number(v) !== a.area) updateApartment(a.id, { area: Number(v) });
+                      }}
+                      className="w-24 rounded-lg border border-mute bg-transparent px-3 py-2 text-sm focus:border-gold focus:outline-none"
+                    />
+                  </label>
+
+                  <label className="flex items-center gap-2 text-sm">
+                    <span className="text-muted">Sprat:</span>
+                    <select
+                      value={a.floor}
+                      onChange={(e) => updateApartment(a.id, { floor: Number(e.target.value) })}
+                      className="rounded-lg border border-mute bg-transparent px-3 py-2 text-sm focus:border-gold focus:outline-none"
+                    >
+                      <option value={0}>Prizemlje</option>
+                      <option value={1}>1. sprat</option>
+                      <option value={2}>2. sprat</option>
+                      <option value={3}>3. sprat (potkrovlje)</option>
                     </select>
                   </label>
 

@@ -46,9 +46,16 @@ export function ensureSchema(): Promise<void> {
           id          text PRIMARY KEY,
           status      text,
           price       integer,
+          area        double precision,
+          floor       integer,
+          type        text,
           updated_at  timestamptz NOT NULL DEFAULT now()
         )
       `;
+      // Add columns to pre-existing tables (idempotent).
+      await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS area double precision`;
+      await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS floor integer`;
+      await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS type text`;
     })().catch((err) => {
       // reset so a later request can retry the bootstrap
       schemaPromise = null;
