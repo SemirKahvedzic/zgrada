@@ -21,14 +21,8 @@ export function Footer() {
             <Icon name="download" size={15} />
             {t.footer.brochure}
           </a>
-          <div className="mt-2 flex gap-3">
-            <a href={site.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-hair transition hover:bg-gold hover:text-ink">
-              <Icon name="facebook" size={18} />
-            </a>
-            <a href={site.social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-hair transition hover:bg-gold hover:text-ink">
-              <Icon name="instagram" size={18} />
-            </a>
-          </div>
+          {/* Social icons hidden until the pages are live.
+              Restore by re-adding the Facebook/Instagram links (site.social.*). */}
         </div>
 
         <div>
