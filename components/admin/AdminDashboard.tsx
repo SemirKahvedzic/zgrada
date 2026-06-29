@@ -5,8 +5,9 @@ import { useRouter } from 'next/navigation';
 import { Apartment, ApartmentStatus } from '@/lib/types';
 import type { Inquiry } from '@/lib/server/store';
 import { Icon } from '@/components/ui/Icon';
+import { GalleryManager } from './GalleryManager';
 
-type Tab = 'inquiries' | 'apartments';
+type Tab = 'inquiries' | 'apartments' | 'gallery';
 
 const statusOptions: { value: ApartmentStatus; label: string; color: string }[] = [
   { value: 'available', label: 'Dostupan', color: 'text-emerald-600' },
@@ -100,7 +101,7 @@ export function AdminDashboard({
         </div>
 
         {/* Tabs */}
-        <div className="mt-8 flex items-center gap-2">
+        <div className="mt-8 flex flex-wrap items-center gap-2">
           <button
             onClick={() => setTab('inquiries')}
             className={`rounded-full px-5 py-2 text-sm font-medium transition ${tab === 'inquiries' ? 'bg-gold text-ink' : 'surface border border-hair'}`}
@@ -112,6 +113,12 @@ export function AdminDashboard({
             className={`rounded-full px-5 py-2 text-sm font-medium transition ${tab === 'apartments' ? 'bg-gold text-ink' : 'surface border border-hair'}`}
           >
             Stanovi ({apartments.length})
+          </button>
+          <button
+            onClick={() => setTab('gallery')}
+            className={`rounded-full px-5 py-2 text-sm font-medium transition ${tab === 'gallery' ? 'bg-gold text-ink' : 'surface border border-hair'}`}
+          >
+            Galerija
           </button>
         </div>
 
@@ -168,7 +175,7 @@ export function AdminDashboard({
               </div>
             )}
           </section>
-        ) : (
+        ) : tab === 'apartments' ? (
           <section className="mt-6">
             <h2 className="mb-4 font-display text-xl font-semibold">Upravljanje stanovima</h2>
             <div className="grid gap-3">
@@ -272,10 +279,12 @@ export function AdminDashboard({
               ))}
             </div>
             <p className="mt-4 text-xs text-muted">
-              Promjene se odmah primjenjuju na javnu stranicu. Za dodavanje slika, novih stanova i izmjenu tekstova
-              pogledajte dokumentaciju (README) — podaci se nalaze u <code>lib/data/</code>.
+              Promjene se odmah primjenjuju na javnu stranicu. Slike galerije se dodaju/brišu u kartici
+              „Galerija". Za dodavanje potpuno novih stanova pogledajte <code>lib/data/apartments.ts</code>.
             </p>
           </section>
+        ) : (
+          <GalleryManager />
         )}
       </main>
     </div>

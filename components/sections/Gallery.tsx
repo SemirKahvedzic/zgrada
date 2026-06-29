@@ -16,10 +16,27 @@ export function Gallery() {
   const { t } = useI18n();
   const [filter, setFilter] = useState<(typeof categories)[number]>('all');
   const [index, setIndex] = useState<number | null>(null);
+  const [all, setAll] = useState<GalleryImage[]>(galleryImages);
+
+  // Load gallery managed from the admin panel (static data as instant fallback).
+  useEffect(() => {
+    let active = true;
+    fetch('/api/gallery')
+      .then((r) => r.json())
+      .then((res) => {
+        if (active && res?.ok && Array.isArray(res.images) && res.images.length) {
+          setAll(res.images);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const images = useMemo(
-    () => (filter === 'all' ? galleryImages : galleryImages.filter((i) => i.category === filter)),
-    [filter]
+    () => (filter === 'all' ? all : all.filter((i) => i.category === filter)),
+    [filter, all]
   );
 
   const close = useCallback(() => setIndex(null), []);

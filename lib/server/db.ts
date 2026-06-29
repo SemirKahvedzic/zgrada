@@ -62,6 +62,19 @@ export function ensureSchema(): Promise<void> {
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS area double precision`;
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS floor integer`;
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS type text`;
+      await sql`
+        CREATE TABLE IF NOT EXISTS gallery_images (
+          id          text PRIMARY KEY,
+          data        text NOT NULL,        -- base64-encoded image bytes
+          mime        text NOT NULL,
+          width       integer NOT NULL,
+          height      integer NOT NULL,
+          category    text NOT NULL DEFAULT 'exterior',
+          alt         text NOT NULL DEFAULT '',
+          sort_order  integer NOT NULL DEFAULT 0,
+          created_at  timestamptz NOT NULL DEFAULT now()
+        )
+      `;
     })().catch((err) => {
       // reset so a later request can retry the bootstrap
       schemaPromise = null;
