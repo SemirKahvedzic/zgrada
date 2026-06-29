@@ -1,3 +1,14 @@
+/** Ensure the site URL always has a protocol (so `new URL()` never throws,
+ *  even if NEXT_PUBLIC_SITE_URL is set as a bare domain like "x.vercel.app"). */
+function normalizeUrl(raw?: string): string {
+  const fallback = 'https://www.ontime.ba';
+  if (!raw) return fallback;
+  let s = raw.trim().replace(/\/+$/, '');
+  if (!s) return fallback;
+  if (!/^https?:\/\//i.test(s)) s = `https://${s}`;
+  return s;
+}
+
 export const site = {
   brand: 'ELLE',
   brandSuffix: 'RESIDENCE',
@@ -29,7 +40,5 @@ export const site = {
   // Architectural project (studio konArh d.o.o., Juli 2025)
   projectPdf: '/plans/elle-residence-projekat.pdf',
   buildingOverviewPdf: '/plans/zgrada-pregled.pdf',
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
-    'https://www.ontime.ba',
+  url: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL),
 } as const;
