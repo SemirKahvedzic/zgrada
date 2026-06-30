@@ -25,10 +25,45 @@ function verify(token: string): boolean {
   }
 }
 
+function safeEqual(a: string, b: string): boolean {
+  const ab = Buffer.from(a);
+  const bb = Buffer.from(b);
+  if (ab.length !== bb.length) return false;
+  try {
+    return crypto.timingSafeEqual(ab, bb);
+  } catch {
+    return false;
+  }
+}
+
+// Parses ADMIN_USERS in the form "user1:pass1,user2:pass2" into pairs.
+// Falls back to the single ADMIN_USERNAME/ADMIN_PASSWORD pair (default admin/admin).
+function adminUsers(): Array<{ username: string; password: string }> {
+  const list = (process.env.ADMIN_USERS || '')
+    .split(',')
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+    .map((entry) => {
+      const idx = entry.indexOf(':');
+      if (idx === -1) return null;
+      return { username: entry.slice(0, idx), password: entry.slice(idx + 1) };
+    })
+    .filter((u): u is { username: string; password: string } => !!u && !!u.username);
+
+  if (list.length > 0) return list;
+
+  return [
+    {
+      username: process.env.ADMIN_USERNAME || 'admin',
+      password: process.env.ADMIN_PASSWORD || 'admin',
+    },
+  ];
+}
+
 export function checkCredentials(username: string, password: string): boolean {
-  const u = process.env.ADMIN_USERNAME || 'admin';
-  const p = process.env.ADMIN_PASSWORD || 'admin';
-  return username === u && password === p;
+  return adminUsers().some(
+    (u) => safeEqual(username, u.username) && safeEqual(password, u.password),
+  );
 }
 
 export function createSessionToken(): string {
