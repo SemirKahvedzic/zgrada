@@ -70,7 +70,7 @@ export function Footer() {
               rel="noreferrer"
               className="link-underline font-semibold text-current transition hover:text-gold"
             >
-              Semir Kahvedzic
+              Semir Kahvedžić
             </a>
           </p>
         </div>
