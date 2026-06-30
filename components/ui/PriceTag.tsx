@@ -1,6 +1,6 @@
 /**
- * Shows EUR and/or KM price.
- * - both present  → primary + secondary line
+ * Shows KM and/or EUR price (KM is the primary currency).
+ * - both present  → KM primary + EUR secondary line
  * - one present   → just that one
  * - none present  → renders nothing (null)
  */
@@ -20,8 +20,8 @@ export function PriceTag({
   if (!hasEur && !hasKm) return null;
 
   const fmt = (n: number) => new Intl.NumberFormat('de-DE').format(n);
-  const primary = hasEur ? `${fmt(eur as number)} €` : `${fmt(km as number)} KM`;
-  const secondary = hasEur && hasKm ? `${fmt(km as number)} KM` : null;
+  const primary = hasKm ? `${fmt(km as number)} KM` : `${fmt(eur as number)} €`;
+  const secondary = hasKm && hasEur ? `${fmt(eur as number)} €` : null;
 
   const primaryCls =
     variant === 'detail'

@@ -52,6 +52,7 @@ export function ensureSchema(): Promise<void> {
           price           integer,
           price_km        integer,
           price_per_m2_km double precision,
+          price_km_manual integer,
           area            double precision,
           floor           integer,
           type            text,
@@ -61,6 +62,7 @@ export function ensureSchema(): Promise<void> {
       // Add columns to pre-existing tables (idempotent).
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS price_km integer`;
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS price_per_m2_km double precision`;
+      await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS price_km_manual integer`;
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS area double precision`;
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS floor integer`;
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS type text`;

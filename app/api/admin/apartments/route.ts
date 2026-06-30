@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
   if (!isAuthenticated()) {
     return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 });
   }
-  const { id, status, pricePerM2Km, price, priceKm, area, floor, type } = await req.json().catch(() => ({}));
+  const { id, status, pricePerM2Km, priceKmManual, price, priceKm, area, floor, type } = await req.json().catch(() => ({}));
   if (!id) return NextResponse.json({ ok: false, error: 'missing-id' }, { status: 400 });
 
   const override: ApartmentOverride = {};
@@ -34,6 +34,17 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: false, error: 'invalid-price-per-m2' }, { status: 400 });
       }
       override.pricePerM2Km = Math.round(n * 100) / 100;
+    }
+  }
+  if (priceKmManual !== undefined) {
+    if (priceKmManual === null || priceKmManual === '') {
+      override.priceKmManual = null;
+    } else {
+      const n = Number(priceKmManual);
+      if (!Number.isFinite(n) || n <= 0 || n > 100000000) {
+        return NextResponse.json({ ok: false, error: 'invalid-price' }, { status: 400 });
+      }
+      override.priceKmManual = Math.round(n);
     }
   }
   if (status !== undefined) {

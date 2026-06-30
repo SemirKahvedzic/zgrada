@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Apartment, ApartmentStatus } from '@/lib/types';
 import type { Inquiry } from '@/lib/server/store';
-import { priceFromPerM2Km } from '@/lib/pricing';
+import { priceFromPerM2Km, KM_PER_EUR } from '@/lib/pricing';
 import { Icon } from '@/components/ui/Icon';
 
 const fmt = (n: number) => new Intl.NumberFormat('de-DE').format(n);
@@ -48,7 +48,7 @@ export function AdminDashboard({
 
   const updateApartment = async (
     id: string,
-    patch: { status?: ApartmentStatus; pricePerM2Km?: number | null; price?: number | null; priceKm?: number | null; area?: number; floor?: number; type?: 'A' | 'B' }
+    patch: { status?: ApartmentStatus; pricePerM2Km?: number | null; priceKmManual?: number | null; price?: number | null; priceKm?: number | null; area?: number; floor?: number; type?: 'A' | 'B' }
   ) => {
     setApartments((prev) =>
       prev.map((a) => {
@@ -56,7 +56,7 @@ export function AdminDashboard({
         const next = { ...a, ...patch } as typeof a;
         if (patch.price === null) next.price = undefined;
         if (patch.priceKm === null) next.priceKm = undefined;
-        // Recompute the total (incl. PDV) whenever price/m² or area changes.
+        // price/m² change → reset any manual total and recompute the auto total.
         if (patch.pricePerM2Km === null) {
           next.pricePerM2Km = undefined;
           next.priceKm = undefined;
@@ -64,10 +64,21 @@ export function AdminDashboard({
         } else if (patch.pricePerM2Km !== undefined) {
           next.pricePerM2Km = patch.pricePerM2Km;
         }
-        if (typeof next.pricePerM2Km === 'number' && next.pricePerM2Km > 0) {
+        if ((patch.pricePerM2Km !== undefined || patch.area !== undefined) && typeof next.pricePerM2Km === 'number' && next.pricePerM2Km > 0) {
           const { km, eur } = priceFromPerM2Km(next.pricePerM2Km, next.area);
           next.priceKm = km;
           next.price = eur;
+        }
+        // Manual KM total wins; EUR is derived from it.
+        if (patch.priceKmManual === null) {
+          if (typeof next.pricePerM2Km === 'number' && next.pricePerM2Km > 0) {
+            const { km, eur } = priceFromPerM2Km(next.pricePerM2Km, next.area);
+            next.priceKm = km;
+            next.price = eur;
+          }
+        } else if (patch.priceKmManual !== undefined) {
+          next.priceKm = patch.priceKmManual;
+          next.price = Math.round(patch.priceKmManual / KM_PER_EUR);
         }
         return next;
       })
@@ -292,17 +303,25 @@ export function AdminDashboard({
                     />
                   </label>
 
-                  <div className="text-sm">
-                    <span className="text-muted">Ukupno: </span>
-                    {typeof a.priceKm === 'number' ? (
-                      <span className="font-semibold">
-                        {fmt(a.priceKm)} KM
-                        {typeof a.price === 'number' && <span className="text-muted"> · ≈ {fmt(a.price)} €</span>}
-                      </span>
-                    ) : (
-                      <span className="text-muted">—</span>
-                    )}
-                  </div>
+                  <label className="flex items-center gap-2 text-sm">
+                    <span className="text-muted">Ukupno (KM):</span>
+                    <input
+                      type="number"
+                      step="1"
+                      min="0"
+                      key={`tot-${a.id}-${a.priceKm ?? ''}`}
+                      defaultValue={a.priceKm ?? ''}
+                      onBlur={(e) => {
+                        const v = e.target.value;
+                        if (v === '' || Number(v) !== a.priceKm) {
+                          updateApartment(a.id, { priceKmManual: v === '' ? null : Number(v) });
+                        }
+                      }}
+                      className="w-32 rounded-lg border border-mute bg-transparent px-3 py-2 text-sm focus:border-gold focus:outline-none"
+                      placeholder="auto"
+                    />
+                    {typeof a.price === 'number' && <span className="text-muted">≈ {fmt(a.price)} €</span>}
+                  </label>
 
                   <span className="ml-auto text-xs">
                     {savingId === a.id && <span className="text-muted">Spremam…</span>}
@@ -323,7 +342,8 @@ export function AdminDashboard({
             </div>
             <p className="mt-4 text-xs text-muted">
               Cijena se računa iz <strong>cijene po m² (KM, sa PDV-om)</strong>: ukupno = cijena/m² × kvadratura.
-              Polje ostavi prazno da se cijena ne prikazuje. Promjene se odmah primjenjuju na javnu stranicu. Slike
+              Polje „Ukupno (KM)" možeš ručno prepraviti/zaokružiti — tada upisana vrijednost ima prednost (€ se
+              preračunava automatski). Obriši ga da se vrati na automatski izračun. Prazna cijena/m² = cijena se ne prikazuje. Promjene se odmah primjenjuju na javnu stranicu. Slike
               galerije se dodaju/brišu u kartici „Galerija". Za dodavanje potpuno novih stanova pogledajte
               <code> lib/data/apartments.ts</code>.
             </p>
