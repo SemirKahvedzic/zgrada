@@ -62,6 +62,17 @@ export function Footer() {
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-muted sm:flex-row">
           <p>© {year} {site.brand} {site.brandSuffix}. {t.footer.rights}</p>
           <p>{t.footer.builtBy} <span className="font-semibold text-current">{site.investor}</span></p>
+          <p>
+            Developed by:{' '}
+            <a
+              href="https://portfoliosemir.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="link-underline font-semibold text-current transition hover:text-gold"
+            >
+              Semir Kahvedzic
+            </a>
+          </p>
         </div>
       </div>
     </footer>
