@@ -26,7 +26,7 @@ export function PriceTag({
   const primaryCls =
     variant === 'detail'
       ? 'font-display text-2xl font-semibold text-gold'
-      : 'font-display text-lg font-semibold';
+      : 'font-display text-2xl font-semibold';
 
   return (
     <span className={`inline-flex flex-col leading-tight ${className}`}>
