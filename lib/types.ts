@@ -25,7 +25,7 @@ export interface Apartment {
   parking: boolean;
   storage: boolean; // podrum / ostava
   orientation: Orientation;
-  pricePerM2Km?: number; // KM/m², net (without PDV) — drives the total when set
+  pricePerM2Km?: number; // KM/m², PDV-inclusive — drives the total when set
   price?: number; // EUR total (incl. PDV), optional
   priceKm?: number; // BAM/KM total (incl. PDV), optional
   status: ApartmentStatus;

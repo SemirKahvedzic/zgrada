@@ -58,8 +58,8 @@ function applyOverride(a: Apartment, o?: StoredOverride): Apartment {
     type: o.type ?? a.type,
   };
 
-  // Price/m² (net KM) drives the total when set; otherwise fall back to the
-  // manually-entered EUR/KM totals (override → base).
+  // Price/m² (PDV-inclusive KM) drives the total when set; otherwise fall back
+  // to the manually-entered EUR/KM totals (override → base).
   const perM2 = o.pricePerM2Km === null ? undefined : o.pricePerM2Km ?? a.pricePerM2Km;
   if (typeof perM2 === 'number' && perM2 > 0) {
     const { km, eur } = priceFromPerM2Km(perM2, area);
@@ -130,7 +130,7 @@ export async function setOverride(id: string, override: ApartmentOverride): Prom
         : prev
         ? prev.price_km
         : base.priceKm ?? null;
-    // price/m² (net KM): explicit value wins (null = cleared); else keep prior.
+    // price/m² (PDV-inclusive KM): explicit value wins (null = cleared); else keep prior.
     const pricePerM2Km =
       override.pricePerM2Km !== undefined
         ? override.pricePerM2Km === null

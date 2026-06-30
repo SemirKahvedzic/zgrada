@@ -276,7 +276,7 @@ export function AdminDashboard({
                   </label>
 
                   <label className="flex items-center gap-2 text-sm">
-                    <span className="text-muted">Cijena/m² (KM, bez PDV):</span>
+                    <span className="text-muted">Cijena/m² (KM, sa PDV):</span>
                     <input
                       type="number"
                       step="0.01"
@@ -293,7 +293,7 @@ export function AdminDashboard({
                   </label>
 
                   <div className="text-sm">
-                    <span className="text-muted">Ukupno (sa PDV 17%): </span>
+                    <span className="text-muted">Ukupno: </span>
                     {typeof a.priceKm === 'number' ? (
                       <span className="font-semibold">
                         {fmt(a.priceKm)} KM
@@ -322,7 +322,7 @@ export function AdminDashboard({
               ))}
             </div>
             <p className="mt-4 text-xs text-muted">
-              Cijena se računa iz <strong>cijene po m² (KM, bez PDV-a)</strong>: ukupno = cijena/m² × kvadratura + 17% PDV.
+              Cijena se računa iz <strong>cijene po m² (KM, sa PDV-om)</strong>: ukupno = cijena/m² × kvadratura.
               Polje ostavi prazno da se cijena ne prikazuje. Promjene se odmah primjenjuju na javnu stranicu. Slike
               galerije se dodaju/brišu u kartici „Galerija". Za dodavanje potpuno novih stanova pogledajte
               <code> lib/data/apartments.ts</code>.
