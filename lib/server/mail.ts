@@ -39,7 +39,7 @@ export function inquiryEmailHtml(inq: Inquiry, dateStr: string, timeStr: string)
           <a href="tel:${inq.phone}" style="display:inline-block;background:${GOLD};color:${INK};text-decoration:none;font-weight:bold;padding:12px 28px;border-radius:999px;font-size:14px;">Pozovi ${inq.firstName}</a>
         </div>
       </div>
-      <p style="text-align:center;color:#aaa;font-size:11px;margin-top:16px;">ELLE Residence · ON TIME agencija za nekretnine · Doglodi, Sarajevo</p>
+      <p style="text-align:center;color:#aaa;font-size:11px;margin-top:16px;">ELLE Residence · Doglodi, Sarajevo</p>
     </div>
   </body></html>`;
 }
@@ -74,7 +74,7 @@ export async function sendInquiryEmail(inq: Inquiry): Promise<{ sent: boolean; r
   }
 
   await tx.sendMail({
-    from: process.env.INQUIRY_FROM || 'ELLE Residence <noreply@ontime.ba>',
+    from: process.env.INQUIRY_FROM || 'ELLE Residence <noreply@example.com>',
     to: process.env.INQUIRY_TO || 'sabotic_111@hotmail.com',
     replyTo: inq.email,
     subject: 'Nova zainteresovana osoba za kupovinu stana',

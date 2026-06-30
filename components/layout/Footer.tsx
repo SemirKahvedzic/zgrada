@@ -21,8 +21,8 @@ export function Footer() {
             <Icon name="download" size={15} />
             {t.footer.brochure}
           </a>
-          {/* Social icons hidden until the pages are live.
-              Restore by re-adding the Facebook/Instagram links (site.social.*). */}
+          {/* Social icons will be added once the new pages are live —
+              add the links to site.social and render them here. */}
         </div>
 
         <div>

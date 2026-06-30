@@ -21,7 +21,6 @@ export function buildJsonLd() {
           addressRegion: site.address.region,
           addressCountry: 'BA',
         },
-        sameAs: [site.social.facebook, site.social.instagram],
       },
       {
         '@type': 'ApartmentComplex',

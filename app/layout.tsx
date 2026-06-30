@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   description,
   keywords: [
     'stanovi Sarajevo', 'novogradnja Sarajevo', 'ELLE Residence', 'Doglodi stanovi',
-    'prodaja stanova', 'luksuzni stanovi', 'nekretnine Sarajevo', 'ON TIME nekretnine',
+    'prodaja stanova', 'luksuzni stanovi', 'nekretnine Sarajevo',
   ],
   authors: [{ name: site.agency }],
   alternates: { canonical: '/' },

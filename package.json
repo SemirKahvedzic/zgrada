@@ -2,7 +2,7 @@
   "name": "elle-residence",
   "version": "1.0.0",
   "private": true,
-  "description": "ELLE Residence — luxury apartments landing site by ON TIME",
+  "description": "ELLE Residence — luxury apartments landing site",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -1,7 +1,7 @@
 # ELLE Residence — web stranica za prodaju stanova
 
 Moderna, luksuzna i brza web stranica za prodaju stanova u stambenoj zgradi
-**ELLE Residence** (Doglodi, Sarajevo), izrađena za agenciju **ON TIME**.
+**ELLE Residence** (Doglodi, Sarajevo).
 
 Dizajn inspirisan Apple / Tesla estetikom: puno bijelog prostora, velike
 fotografije, elegantna tipografija (Cormorant Garamond + Inter), zlatno-grafitna
@@ -38,7 +38,7 @@ npm run start
 | Varijabla | Opis |
 |---|---|
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | SMTP server za slanje emaila |
-| `INQUIRY_TO` | Email na koji stižu upiti (npr. `info@ontime.ba`) |
+| `INQUIRY_TO` | Email na koji stižu upiti (npr. `info@example.com`) |
 | `INQUIRY_FROM` | Pošiljalac u emailu |
 | `NEXT_PUBLIC_SITE_URL` | Javni URL (za SEO/canonical/sitemap) |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Pristup admin panelu |
@@ -145,4 +145,4 @@ npx lighthouse http://localhost:3000 --view
 
 ---
 
-© 2026 ELLE Residence · ON TIME agencija za nekretnine · Doglodi, Sarajevo
+© 2026 ELLE Residence · Doglodi, Sarajevo
