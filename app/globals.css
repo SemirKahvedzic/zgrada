@@ -31,6 +31,7 @@
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
     -webkit-text-size-adjust: 100%;
+    overflow-x: hidden; /* guard against accidental horizontal scroll on mobile */
   }
 
   body {
@@ -41,6 +42,9 @@
     text-rendering: optimizeLegibility;
     transition: background-color 0.4s ease, color 0.4s ease;
     overflow-x: hidden; /* guard against accidental horizontal scroll on mobile */
+    width: 100%;
+    max-width: 100%;
+    position: relative;
   }
 
   ::selection {

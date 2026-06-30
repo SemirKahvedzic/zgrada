@@ -64,7 +64,9 @@ export function Navbar() {
 
         {/* Mobile */}
         <div className="flex items-center gap-2 lg:hidden">
-          <LangThemeControls compact />
+          <a href="#contact" className="btn-primary px-4 py-2 text-xs">
+            {t.nav.cta}
+          </a>
           <button
             onClick={() => setOpen(true)}
             aria-label={t.common.menu}

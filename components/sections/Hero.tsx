@@ -29,7 +29,7 @@ export function Hero() {
   ];
 
   return (
-    <section id="home" ref={ref} className="relative h-[100svh] min-h-[640px] w-full overflow-hidden">
+    <section id="home" ref={ref} className="relative h-[100svh] min-h-[560px] w-full overflow-hidden sm:min-h-[640px]">
       {/* Parallax background */}
       <motion.div style={{ y, scale }} className="absolute inset-0 will-change-transform">
         <Image
@@ -50,13 +50,13 @@ export function Hero() {
       {/* Content */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="container-x relative z-10 flex h-full flex-col justify-center pb-28 pt-24 text-cream"
+        className="container-x relative z-10 flex h-full flex-col justify-center pb-20 pt-24 text-cream sm:pb-28"
       >
         <motion.span
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-cream/25 bg-cream/5 px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] backdrop-blur-sm"
+          className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-cream/25 bg-cream/5 px-3.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] backdrop-blur-sm sm:mb-6 sm:px-4 sm:py-2 sm:text-xs"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-gold" />
           {t.hero.badge}
@@ -66,7 +66,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="max-w-4xl font-display text-4xl font-semibold leading-[1.05] text-balance sm:text-6xl lg:text-7xl"
+          className="max-w-4xl font-display text-[2rem] font-semibold leading-[1.08] text-balance sm:text-6xl sm:leading-[1.05] lg:text-7xl"
         >
           {t.hero.title}
         </motion.h1>
@@ -75,7 +75,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.25 }}
-          className="mt-6 max-w-xl text-lg text-cream/85 sm:text-xl"
+          className="mt-4 max-w-xl text-base text-cream/85 sm:mt-6 sm:text-xl"
         >
           {t.hero.subtitle}
         </motion.p>
@@ -84,7 +84,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+          className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center"
         >
           <a href="#contact" className="btn-primary text-sm">
             {t.hero.ctaPrimary}
@@ -100,12 +100,12 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.55 }}
-          className="mt-14 flex max-w-lg gap-8 border-t border-cream/15 pt-7"
+          className="mt-9 flex max-w-lg gap-5 border-t border-cream/15 pt-6 sm:mt-14 sm:gap-8 sm:pt-7"
         >
           {stats.map((s) => (
-            <div key={s.label}>
-              <dt className="font-display text-2xl font-semibold text-gold sm:text-3xl">{s.value}</dt>
-              <dd className="mt-1 text-xs uppercase tracking-wider text-cream/70">{s.label}</dd>
+            <div key={s.label} className="min-w-0">
+              <dt className="font-display text-xl font-semibold text-gold sm:text-3xl">{s.value}</dt>
+              <dd className="mt-1 text-[0.7rem] uppercase tracking-wider text-cream/70 sm:text-xs">{s.label}</dd>
             </div>
           ))}
         </motion.dl>
