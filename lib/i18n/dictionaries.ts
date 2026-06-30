@@ -10,6 +10,9 @@ export const localeNames: Record<Locale, string> = {
 type Dict = typeof bs;
 
 export const bs = {
+  meta: {
+    title: 'ELLE Residence — Luksuzni stanovi u Doglodima, Sarajevo',
+  },
   nav: {
     home: 'Početna',
     about: 'O projektu',
@@ -200,6 +203,7 @@ export const bs = {
 };
 
 export const en: Dict = {
+  meta: { title: 'ELLE Residence — Luxury apartments in Doglodi, Sarajevo' },
   nav: { home: 'Home', about: 'Project', apartments: 'Apartments', gallery: 'Gallery', location: 'Location', contact: 'Contact', cta: 'Request offer' },
   hero: {
     badge: 'New apartment collection · Doglodi, Sarajevo',
@@ -305,6 +309,7 @@ export const en: Dict = {
 };
 
 export const de: Dict = {
+  meta: { title: 'ELLE Residence — Luxuswohnungen in Doglodi, Sarajevo' },
   nav: { home: 'Start', about: 'Projekt', apartments: 'Wohnungen', gallery: 'Galerie', location: 'Lage', contact: 'Kontakt', cta: 'Angebot anfragen' },
   hero: {
     badge: 'Neue Wohnungskollektion · Doglodi, Sarajevo',

@@ -45,6 +45,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.lang = locale;
+      document.title = getDictionary(locale).meta.title;
     }
   }, [locale]);
 
