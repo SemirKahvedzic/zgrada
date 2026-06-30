@@ -32,6 +32,13 @@ export function ApartmentDetail({
   const a = apartment;
 
   const floorLabel = a.floor === 0 ? t.apartments.ground : `${a.floor}.`;
+  const fmt = (n: number) => new Intl.NumberFormat('de-DE').format(n);
+  const perM2Km =
+    typeof a.pricePerM2Km === 'number'
+      ? a.pricePerM2Km
+      : typeof a.priceKm === 'number' && a.area > 0
+      ? a.priceKm / a.area
+      : undefined;
   const specs: { icon: IconName; label: string; value: string }[] = [
     { icon: 'ruler', label: t.apartments.area, value: `${a.area} m²` },
     { icon: 'bed', label: t.apartments.rooms, value: a.rooms },
@@ -39,7 +46,7 @@ export function ApartmentDetail({
     { icon: 'layers', label: t.apartments.floor, value: floorLabel },
     { icon: 'compass', label: t.apartments.orientation, value: t.apartments.orientations[a.orientation] },
     { icon: 'sparkle', label: t.apartments.terraces, value: String(a.terraces) },
-    { icon: 'car', label: t.apartments.parking, value: a.parking ? '✓' : '—' },
+    { icon: 'car', label: t.apartments.parking, value: t.apartments.parkingByArrangement },
   ];
 
   return (
@@ -109,6 +116,11 @@ export function ApartmentDetail({
           <div>
             <p className="eyebrow">{t.apartments.number} {a.number} · {t.apartments.number} tip {a.type}</p>
             <h3 className="mt-1 font-display text-3xl font-semibold">{a.area} m²</h3>
+            {typeof perM2Km === 'number' && (
+              <p className="mt-1 text-sm text-muted">
+                {t.apartments.pricePerM2}: <span className="font-medium text-current">{fmt(Math.round(perM2Km))} KM/m²</span>
+              </p>
+            )}
           </div>
           {(typeof a.price === 'number' || typeof a.priceKm === 'number') && (
             <p className="text-right">
