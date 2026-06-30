@@ -53,6 +53,7 @@ export function ApartmentDetail({
             fill
             sizes="(max-width: 768px) 100vw, 56rem"
             className="object-cover"
+            unoptimized={a.images[active]?.startsWith('/api/')}
           />
         ) : (
           <a href={a.plan} target="_blank" rel="noreferrer" className="group block h-full w-full" title={t.apartments.downloadPlan}>

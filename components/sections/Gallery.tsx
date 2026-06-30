@@ -114,6 +114,7 @@ export function Gallery() {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="w-full object-cover transition duration-700 group-hover:scale-105"
                 loading="lazy"
+                unoptimized={img.src.startsWith('/api/')}
               />
               <div className="absolute inset-0 flex items-end bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100">
                 <div className="flex w-full items-center justify-between p-4 text-cream">
@@ -171,6 +172,7 @@ export function Gallery() {
                 height={active.height}
                 className="mx-auto max-h-[85vh] w-auto rounded-xl object-contain"
                 priority
+                unoptimized={active.src.startsWith('/api/')}
               />
               <p className="mt-3 text-center text-sm text-cream/80">{active.alt}</p>
             </motion.div>

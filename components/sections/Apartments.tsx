@@ -87,6 +87,7 @@ export function Apartments() {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition duration-700 group-hover:scale-105"
                   loading="lazy"
+                  unoptimized={a.images[0]?.startsWith('/api/')}
                 />
                 <div className="absolute left-3 top-3"><StatusBadge status={a.status} /></div>
                 <div className="absolute right-3 top-3 rounded-full bg-ink/70 px-3 py-1 text-xs font-semibold text-cream backdrop-blur-sm">
