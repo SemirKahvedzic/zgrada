@@ -28,7 +28,7 @@ const empty: FormState = {
 type Errors = Partial<Record<keyof FormState, string>>;
 
 export function Contact() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [form, setForm] = useState<FormState>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -71,6 +71,7 @@ export function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
+          locale,
           apartmentLabel: apt ? `Stan ${apt.number} (${apt.area} m²)` : t.contact.apartmentAny,
         }),
       });

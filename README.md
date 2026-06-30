@@ -14,7 +14,7 @@ konverziju posjetilaca u zainteresovane kupce.
 - **TailwindCSS 3** (dark/light, semantički tokeni)
 - **Framer Motion** (parallax, reveal, stagger, lightbox)
 - **next/image** (AVIF/WebP, lazy loading, preload hero slike)
-- **nodemailer** (email notifikacije)
+- **Resend** (transakcijski email: notifikacija + auto-odgovor)
 - SEO: metadata, Open Graph, Twitter Cards, JSON-LD (schema.org), sitemap, robots, manifest
 - i18n: **Bosanski / Engleski / Njemački** (bez vanjske biblioteke)
 
@@ -37,15 +37,17 @@ npm run start
 
 | Varijabla | Opis |
 |---|---|
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | SMTP server za slanje emaila |
-| `INQUIRY_TO` | Email na koji stižu upiti (npr. `info@example.com`) |
-| `INQUIRY_FROM` | Pošiljalac u emailu |
-| `NEXT_PUBLIC_SITE_URL` | Javni URL (za SEO/canonical/sitemap) |
+| `RESEND_API_KEY` | API ključ za [Resend](https://resend.com) (slanje emaila) |
+| `EMAIL_FROM` | Pošiljalac, npr. `ELLE Residence <info@elle-residence.com>` (domena mora biti verifikovana u Resendu) |
+| `INQUIRY_TO` | Mailbox na koji stižu upiti (npr. `info@elle-residence.com`) |
+| `NEXT_PUBLIC_SITE_URL` | Javni URL (za SEO/canonical/sitemap), npr. `https://www.elle-residence.com` |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Pristup admin panelu |
 | `ADMIN_SESSION_SECRET` | Tajni ključ za potpis sesije (dug, nasumičan string) |
 
-> Bez SMTP konfiguracije upiti se **i dalje spremaju** (vidljivi u admin panelu),
-> ali email se ne šalje — u konzoli se ispiše upozorenje.
+> Bez `RESEND_API_KEY` upiti se **i dalje spremaju** (vidljivi u admin panelu),
+> ali email se ne šalje — u konzoli se ispiše upozorenje. Na svaki upit šalju se
+> **dva** emaila: notifikacija agenciji (`INQUIRY_TO`) i automatski odgovor
+> zainteresovanoj osobi na njenom jeziku (BS/EN/DE).
 
 ## Sekcije stranice
 
@@ -93,8 +95,7 @@ Aplikacija je hostovana na **Vercelu** (`vercel.json` pina framework na Next.js)
 2. Framework Preset: **Next.js** (auto). Build command i Output Directory ostaju **zadani** — ne overrideati.
 3. **Environment Variables** (Project Settings → Environment Variables):
    `DATABASE_URL`, `NEXT_PUBLIC_SITE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`,
-   `ADMIN_SESSION_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`,
-   `SMTP_PASS`, `INQUIRY_TO`, `INQUIRY_FROM`.
+   `ADMIN_SESSION_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `INQUIRY_TO`.
 4. **Deploy.** Svaki push na `main` automatski deploya.
 
 > ✅ **Trajnost rješava Neon (Postgres).** Postavi `DATABASE_URL` i upiti + izmjene

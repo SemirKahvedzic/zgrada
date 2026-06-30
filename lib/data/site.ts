@@ -21,7 +21,7 @@ export const site = {
   phoneHref: 'tel:+38761290182',
   whatsapp: '38761290182',
   viber: '+38761290182',
-  email: 'sabotic_111@hotmail.com',
+  email: 'info@elle-residence.com',
   address: {
     street: 'Doglodi',
     city: 'Sarajevo',

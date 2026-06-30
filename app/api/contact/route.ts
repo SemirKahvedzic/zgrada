@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { addInquiry, Inquiry } from '@/lib/server/store';
-import { sendInquiryEmail } from '@/lib/server/mail';
+import { sendInquiryEmails } from '@/lib/server/mail';
+import type { Locale } from '@/lib/types';
+
+const LOCALES: Locale[] = ['bs', 'en', 'de'];
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -18,7 +21,8 @@ function genId(): string {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { firstName, lastName, phone, email, apartment, apartmentLabel, message, consent } = body ?? {};
+    const { firstName, lastName, phone, email, apartment, apartmentLabel, message, consent, locale } = body ?? {};
+    const lang: Locale = LOCALES.includes(locale) ? locale : 'bs';
 
     // Server-side validation
     if (!firstName || !lastName || !phone || !email || !consent) {
@@ -52,14 +56,21 @@ export async function POST(req: NextRequest) {
       console.error('[ELLE] Inquiry persistence failed (non-fatal):', err);
     }
 
-    let emailResult = { sent: false } as { sent: boolean; reason?: string };
+    let emailResult = { agencyNotified: false, customerNotified: false } as Awaited<
+      ReturnType<typeof sendInquiryEmails>
+    >;
     try {
-      emailResult = await sendInquiryEmail(inquiry);
+      emailResult = await sendInquiryEmails(inquiry, lang);
     } catch (err) {
       console.error('[ELLE] Email send failed:', err);
     }
 
-    return NextResponse.json({ ok: true, emailSent: emailResult.sent, stored });
+    return NextResponse.json({
+      ok: true,
+      emailSent: emailResult.agencyNotified,
+      customerNotified: emailResult.customerNotified,
+      stored,
+    });
   } catch (err) {
     console.error('[ELLE] Contact route error:', err);
     return NextResponse.json({ ok: false, error: 'server-error' }, { status: 500 });
