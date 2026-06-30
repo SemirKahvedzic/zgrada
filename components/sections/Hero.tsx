@@ -56,7 +56,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-cream/25 bg-cream/5 px-3.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] backdrop-blur-sm sm:mb-6 sm:px-4 sm:py-2 sm:text-xs"
+          className="mb-4 hidden w-fit items-center gap-2 rounded-full border border-cream/25 bg-cream/5 px-3.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] backdrop-blur-sm sm:mb-6 sm:inline-flex sm:px-4 sm:py-2 sm:text-xs"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-gold" />
           {t.hero.badge}
