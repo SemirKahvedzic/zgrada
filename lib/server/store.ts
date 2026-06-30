@@ -51,8 +51,10 @@ async function ensureFile() {
 }
 
 async function readFileInquiries(): Promise<Inquiry[]> {
-  await ensureFile();
+  // On read-only filesystems (e.g. Vercel without DATABASE_URL) creating the
+  // file throws — degrade to an empty list instead of crashing the page.
   try {
+    await ensureFile();
     return JSON.parse(await fs.readFile(FILE, 'utf8')) as Inquiry[];
   } catch {
     return [];
