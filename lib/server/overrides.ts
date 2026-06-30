@@ -5,9 +5,11 @@ import { apartments as baseApartments } from '@/lib/data/apartments';
 import { Apartment, ApartmentStatus } from '@/lib/types';
 import { getSql, ensureSchema } from './db';
 import { getApartmentImagesMap } from './apartmentImages';
+import { priceFromPerM2Km } from '@/lib/pricing';
 
 export interface ApartmentOverride {
   status?: ApartmentStatus;
+  pricePerM2Km?: number | null;
   price?: number | null;
   priceKm?: number | null;
   area?: number;
@@ -17,6 +19,7 @@ export interface ApartmentOverride {
 
 interface StoredOverride {
   status?: ApartmentStatus;
+  pricePerM2Km?: number | null; // KM/m² net; when set, drives total (null = cleared)
   price?: number | null; // null = explicitly empty (hidden)
   priceKm?: number | null; // null = explicitly empty (hidden)
   area?: number;
@@ -46,15 +49,29 @@ async function writeFileOverrides(data: Record<string, StoredOverride>) {
 
 function applyOverride(a: Apartment, o?: StoredOverride): Apartment {
   if (!o) return a;
-  return {
+  const area = o.area ?? a.area;
+  const merged: Apartment = {
     ...a,
     status: o.status ?? a.status,
-    price: o.price === null ? undefined : o.price ?? a.price,
-    priceKm: o.priceKm === null ? undefined : o.priceKm ?? a.priceKm,
-    area: o.area ?? a.area,
+    area,
     floor: o.floor ?? a.floor,
     type: o.type ?? a.type,
   };
+
+  // Price/m² (net KM) drives the total when set; otherwise fall back to the
+  // manually-entered EUR/KM totals (override → base).
+  const perM2 = o.pricePerM2Km === null ? undefined : o.pricePerM2Km ?? a.pricePerM2Km;
+  if (typeof perM2 === 'number' && perM2 > 0) {
+    const { km, eur } = priceFromPerM2Km(perM2, area);
+    merged.pricePerM2Km = perM2;
+    merged.price = eur;
+    merged.priceKm = km;
+  } else {
+    merged.pricePerM2Km = undefined;
+    merged.price = o.price === null ? undefined : o.price ?? a.price;
+    merged.priceKm = o.priceKm === null ? undefined : o.priceKm ?? a.priceKm;
+  }
+  return merged;
 }
 
 // ── Public API ───────────────────────────────────────────────────────────────
@@ -64,10 +81,11 @@ export async function getMergedApartments(): Promise<Apartment[]> {
   const sql = getSql();
   if (sql) {
     await ensureSchema();
-    const rows = await sql`SELECT id, status, price, price_km, area, floor, type FROM apartment_overrides`;
+    const rows = await sql`SELECT id, status, price, price_km, price_per_m2_km, area, floor, type FROM apartment_overrides`;
     /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
     const map = new Map<string, StoredOverride>((rows as any[]).map((r) => [r.id, {
       status: r.status ?? undefined,
+      pricePerM2Km: r.price_per_m2_km,
       price: r.price,
       priceKm: r.price_km,
       area: r.area ?? undefined,
@@ -92,7 +110,7 @@ export async function setOverride(id: string, override: ApartmentOverride): Prom
   const sql = getSql();
   if (sql) {
     await ensureSchema();
-    const existing = (await sql`SELECT status, price, price_km, area, floor, type FROM apartment_overrides WHERE id = ${id}`) as any[];
+    const existing = (await sql`SELECT status, price, price_km, price_per_m2_km, area, floor, type FROM apartment_overrides WHERE id = ${id}`) as any[];
     const prev = existing[0];
     const status = override.status ?? prev?.status ?? base.status;
     // price: explicit value wins (null = empty/hidden); else keep prior override; else seed from base
@@ -112,14 +130,23 @@ export async function setOverride(id: string, override: ApartmentOverride): Prom
         : prev
         ? prev.price_km
         : base.priceKm ?? null;
+    // price/m² (net KM): explicit value wins (null = cleared); else keep prior.
+    const pricePerM2Km =
+      override.pricePerM2Km !== undefined
+        ? override.pricePerM2Km === null
+          ? null
+          : Number(override.pricePerM2Km)
+        : prev
+        ? prev.price_per_m2_km
+        : null;
     const area = override.area ?? prev?.area ?? base.area;
     const floor = override.floor ?? prev?.floor ?? base.floor;
     const type = override.type ?? prev?.type ?? base.type;
     await sql`
-      INSERT INTO apartment_overrides (id, status, price, price_km, area, floor, type, updated_at)
-      VALUES (${id}, ${status}, ${price}, ${priceKm}, ${area}, ${floor}, ${type}, now())
+      INSERT INTO apartment_overrides (id, status, price, price_km, price_per_m2_km, area, floor, type, updated_at)
+      VALUES (${id}, ${status}, ${price}, ${priceKm}, ${pricePerM2Km}, ${area}, ${floor}, ${type}, now())
       ON CONFLICT (id) DO UPDATE SET
-        status = ${status}, price = ${price}, price_km = ${priceKm}, area = ${area}, floor = ${floor}, type = ${type}, updated_at = now()
+        status = ${status}, price = ${price}, price_km = ${priceKm}, price_per_m2_km = ${pricePerM2Km}, area = ${area}, floor = ${floor}, type = ${type}, updated_at = now()
     `;
     return;
   }

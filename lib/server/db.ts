@@ -47,18 +47,20 @@ export function ensureSchema(): Promise<void> {
       `;
       await sql`
         CREATE TABLE IF NOT EXISTS apartment_overrides (
-          id          text PRIMARY KEY,
-          status      text,
-          price       integer,
-          price_km    integer,
-          area        double precision,
-          floor       integer,
-          type        text,
-          updated_at  timestamptz NOT NULL DEFAULT now()
+          id              text PRIMARY KEY,
+          status          text,
+          price           integer,
+          price_km        integer,
+          price_per_m2_km double precision,
+          area            double precision,
+          floor           integer,
+          type            text,
+          updated_at      timestamptz NOT NULL DEFAULT now()
         )
       `;
       // Add columns to pre-existing tables (idempotent).
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS price_km integer`;
+      await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS price_per_m2_km double precision`;
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS area double precision`;
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS floor integer`;
       await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS type text`;

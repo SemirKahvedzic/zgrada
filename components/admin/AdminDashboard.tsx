@@ -4,7 +4,10 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Apartment, ApartmentStatus } from '@/lib/types';
 import type { Inquiry } from '@/lib/server/store';
+import { priceFromPerM2Km } from '@/lib/pricing';
 import { Icon } from '@/components/ui/Icon';
+
+const fmt = (n: number) => new Intl.NumberFormat('de-DE').format(n);
 import { GalleryManager } from './GalleryManager';
 import { ApartmentImageManager } from './ApartmentImageManager';
 
@@ -45,7 +48,7 @@ export function AdminDashboard({
 
   const updateApartment = async (
     id: string,
-    patch: { status?: ApartmentStatus; price?: number | null; priceKm?: number | null; area?: number; floor?: number; type?: 'A' | 'B' }
+    patch: { status?: ApartmentStatus; pricePerM2Km?: number | null; price?: number | null; priceKm?: number | null; area?: number; floor?: number; type?: 'A' | 'B' }
   ) => {
     setApartments((prev) =>
       prev.map((a) => {
@@ -53,6 +56,19 @@ export function AdminDashboard({
         const next = { ...a, ...patch } as typeof a;
         if (patch.price === null) next.price = undefined;
         if (patch.priceKm === null) next.priceKm = undefined;
+        // Recompute the total (incl. PDV) whenever price/m² or area changes.
+        if (patch.pricePerM2Km === null) {
+          next.pricePerM2Km = undefined;
+          next.priceKm = undefined;
+          next.price = undefined;
+        } else if (patch.pricePerM2Km !== undefined) {
+          next.pricePerM2Km = patch.pricePerM2Km;
+        }
+        if (typeof next.pricePerM2Km === 'number' && next.pricePerM2Km > 0) {
+          const { km, eur } = priceFromPerM2Km(next.pricePerM2Km, next.area);
+          next.priceKm = km;
+          next.price = eur;
+        }
         return next;
       })
     );
@@ -260,34 +276,33 @@ export function AdminDashboard({
                   </label>
 
                   <label className="flex items-center gap-2 text-sm">
-                    <span className="text-muted">Cijena (€):</span>
+                    <span className="text-muted">Cijena/m² (KM, bez PDV):</span>
                     <input
                       type="number"
-                      key={`eur-${a.id}-${a.price ?? ''}`}
-                      defaultValue={a.price ?? ''}
+                      step="0.01"
+                      min="0"
+                      key={`ppm2-${a.id}-${a.pricePerM2Km ?? ''}`}
+                      defaultValue={a.pricePerM2Km ?? ''}
                       onBlur={(e) => {
                         const v = e.target.value;
-                        updateApartment(a.id, { price: v === '' ? null : Number(v) });
+                        updateApartment(a.id, { pricePerM2Km: v === '' ? null : Number(v) });
                       }}
                       className="w-28 rounded-lg border border-mute bg-transparent px-3 py-2 text-sm focus:border-gold focus:outline-none"
                       placeholder="—"
                     />
                   </label>
 
-                  <label className="flex items-center gap-2 text-sm">
-                    <span className="text-muted">Cijena (KM):</span>
-                    <input
-                      type="number"
-                      key={`km-${a.id}-${a.priceKm ?? ''}`}
-                      defaultValue={a.priceKm ?? ''}
-                      onBlur={(e) => {
-                        const v = e.target.value;
-                        updateApartment(a.id, { priceKm: v === '' ? null : Number(v) });
-                      }}
-                      className="w-28 rounded-lg border border-mute bg-transparent px-3 py-2 text-sm focus:border-gold focus:outline-none"
-                      placeholder="—"
-                    />
-                  </label>
+                  <div className="text-sm">
+                    <span className="text-muted">Ukupno (sa PDV 17%): </span>
+                    {typeof a.priceKm === 'number' ? (
+                      <span className="font-semibold">
+                        {fmt(a.priceKm)} KM
+                        {typeof a.price === 'number' && <span className="text-muted"> · ≈ {fmt(a.price)} €</span>}
+                      </span>
+                    ) : (
+                      <span className="text-muted">—</span>
+                    )}
+                  </div>
 
                   <span className="ml-auto text-xs">
                     {savingId === a.id && <span className="text-muted">Spremam…</span>}
@@ -307,8 +322,10 @@ export function AdminDashboard({
               ))}
             </div>
             <p className="mt-4 text-xs text-muted">
-              Promjene se odmah primjenjuju na javnu stranicu. Slike galerije se dodaju/brišu u kartici
-              „Galerija". Za dodavanje potpuno novih stanova pogledajte <code>lib/data/apartments.ts</code>.
+              Cijena se računa iz <strong>cijene po m² (KM, bez PDV-a)</strong>: ukupno = cijena/m² × kvadratura + 17% PDV.
+              Polje ostavi prazno da se cijena ne prikazuje. Promjene se odmah primjenjuju na javnu stranicu. Slike
+              galerije se dodaju/brišu u kartici „Galerija". Za dodavanje potpuno novih stanova pogledajte
+              <code> lib/data/apartments.ts</code>.
             </p>
           </section>
         ) : (
