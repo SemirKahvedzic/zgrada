@@ -40,7 +40,6 @@ export function ApartmentDetail({
     { icon: 'compass', label: t.apartments.orientation, value: t.apartments.orientations[a.orientation] },
     { icon: 'sparkle', label: t.apartments.terraces, value: String(a.terraces) },
     { icon: 'car', label: t.apartments.parking, value: a.parking ? '✓' : '—' },
-    { icon: 'box', label: t.apartments.storage, value: a.storage ? '✓' : '—' },
   ];
 
   return (
