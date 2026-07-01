@@ -30,7 +30,6 @@ export interface Apartment {
   priceKm?: number; // BAM/KM total (incl. PDV), optional
   status: ApartmentStatus;
   images: string[];
-  floorplan: string; // floorplan preview image
   planImage: string; // rendered per-apartment floor plan (raster, shown in modal)
   plan: string; // per-apartment architectural plan (PDF, tlocrt)
   brochure?: string; // full building project (PDF)

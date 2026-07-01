@@ -27,25 +27,4 @@ export const galleryImages: GalleryImage[] = [
     category: 'garage',
     alt: 'ELLE Residence — privatni parking',
   },
-  {
-    src: '/images/poster-main.webp',
-    width: 1080,
-    height: 1620,
-    category: 'interior',
-    alt: 'ELLE Residence — enterijer i atmosfera',
-  },
-  {
-    src: '/images/floorplans.webp',
-    width: 1080,
-    height: 1350,
-    category: 'render',
-    alt: 'ELLE Residence — dostupne kvadrature i tlocrti',
-  },
-  {
-    src: '/images/collage.webp',
-    width: 1080,
-    height: 900,
-    category: 'view',
-    alt: 'ELLE Residence — kolekcija prostora',
-  },
 ];

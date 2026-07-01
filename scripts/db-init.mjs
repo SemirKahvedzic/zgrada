@@ -88,9 +88,6 @@ if (galleryCount[0].n === 0) {
     { file: 'public/images/exterior-corner.webp', category: 'exterior', alt: 'ELLE Residence — pogled na ugao zgrade' },
     { file: 'public/images/exterior-front.webp', category: 'render', alt: 'ELLE Residence — prednja fasada' },
     { file: 'public/images/exterior-parking.webp', category: 'garage', alt: 'ELLE Residence — privatni parking' },
-    { file: 'public/images/poster-main.webp', category: 'interior', alt: 'ELLE Residence — enterijer i atmosfera' },
-    { file: 'public/images/floorplans.webp', category: 'render', alt: 'ELLE Residence — dostupne kvadrature i tlocrti' },
-    { file: 'public/images/collage.webp', category: 'view', alt: 'ELLE Residence — kolekcija prostora' },
   ];
   let order = 1;
   for (const s of seed) {

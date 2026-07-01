@@ -2,12 +2,10 @@ import { Apartment } from '@/lib/types';
 
 const galleryA = [
   '/images/exterior-corner.webp',
-  '/images/poster-main.webp',
   '/images/exterior-front.webp',
 ];
 const galleryB = [
   '/images/exterior-front.webp',
-  '/images/poster-main.webp',
   '/images/exterior-parking.webp',
 ];
 
@@ -34,7 +32,6 @@ export const apartments: Apartment[] = [
     priceKm: 258170,
     status: 'sold',
     images: galleryA,
-    floorplan: '/images/floorplans.webp',
     planImage: '/plans/img/stan-1.webp',
     plan: '/plans/stan-1.pdf',
     brochure: '/plans/elle-residence-projekat.pdf',
@@ -56,7 +53,6 @@ export const apartments: Apartment[] = [
     priceKm: 262081,
     status: 'reserved',
     images: galleryA,
-    floorplan: '/images/floorplans.webp',
     planImage: '/plans/img/stan-2.webp',
     plan: '/plans/stan-2.pdf',
     brochure: '/plans/elle-residence-projekat.pdf',
@@ -78,7 +74,6 @@ export const apartments: Apartment[] = [
     priceKm: 289463,
     status: 'available',
     images: galleryB,
-    floorplan: '/images/floorplans.webp',
     planImage: '/plans/img/stan-3.webp',
     plan: '/plans/stan-3.pdf',
     brochure: '/plans/elle-residence-projekat.pdf',
@@ -100,7 +95,6 @@ export const apartments: Apartment[] = [
     priceKm: 292397,
     status: 'available',
     images: galleryB,
-    floorplan: '/images/floorplans.webp',
     planImage: '/plans/img/stan-4.webp',
     plan: '/plans/stan-4.pdf',
     brochure: '/plans/elle-residence-projekat.pdf',
@@ -122,7 +116,6 @@ export const apartments: Apartment[] = [
     priceKm: 297286,
     status: 'reserved',
     images: galleryB,
-    floorplan: '/images/floorplans.webp',
     planImage: '/plans/img/stan-5.webp',
     plan: '/plans/stan-5.pdf',
     brochure: '/plans/elle-residence-projekat.pdf',
@@ -144,7 +137,6 @@ export const apartments: Apartment[] = [
     priceKm: 299242,
     status: 'available',
     images: galleryB,
-    floorplan: '/images/floorplans.webp',
     planImage: '/plans/img/stan-6.webp',
     plan: '/plans/stan-6.pdf',
     brochure: '/plans/elle-residence-projekat.pdf',
@@ -166,7 +158,6 @@ export const apartments: Apartment[] = [
     priceKm: 310977,
     status: 'available',
     images: galleryB,
-    floorplan: '/images/floorplans.webp',
     planImage: '/plans/img/stan-7.webp',
     plan: '/plans/stan-7.pdf',
     brochure: '/plans/elle-residence-projekat.pdf',
@@ -188,7 +179,6 @@ export const apartments: Apartment[] = [
     priceKm: 314889,
     status: 'available',
     images: galleryB,
-    floorplan: '/images/floorplans.webp',
     planImage: '/plans/img/stan-8.webp',
     plan: '/plans/stan-8.pdf',
     brochure: '/plans/elle-residence-projekat.pdf',
