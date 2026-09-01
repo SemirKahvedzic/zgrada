@@ -370,35 +370,40 @@
 }
 
 #stcm-modal fieldset {
+  position: relative;
   margin: 0 0 10px;
-  padding: 16px;
+  padding: 38px 16px 16px;
   border: 1px solid var(--elleBorder);
   border-radius: 14px;
   background-color: var(--elleFaint);
 }
 
-/* Keep the legend on its own line above the toggle row. */
+/* Out of flow, so it can never squeeze the row below it. */
 #stcm-modal legend {
-  float: left;
-  width: 100%;
-  margin: 0 0 6px;
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  right: 16px;
+  margin: 0;
+  padding: 0;
   font-size: 11px;
   font-weight: 700;
+  line-height: 1;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: var(--primaryColor);
 }
 
-#stcm-modal fieldset::after {
-  content: "";
-  display: table;
-  clear: both;
-}
-
 #stcm-modal .stcm-consent-row {
-  clear: both;
   align-items: center;
   gap: 20px;
+}
+
+/* Never let a long word in any language widen the dialog. */
+#stcm-modal .stcm-consent-description {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 #stcm-modal section::-webkit-scrollbar-thumb {

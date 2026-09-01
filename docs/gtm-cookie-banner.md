@@ -14,6 +14,13 @@ site serves from its own domain:
 Copy and styling therefore change with a deploy — no container edit needed.
 Only the loader below ever lives in GTM.
 
+The GTM tag loads these by fixed path, so they cannot be content-hashed, and
+Vercel's default `max-age=14400` on `public/` would keep a stale banner alive
+for four hours after a fix. `vercel.json` therefore serves `/cookie-consent/*`
+with `max-age=0, must-revalidate` — the browser revalidates on every load and
+gets a cheap 304 when nothing changed. **If you see an old banner after a
+deploy, check that header before assuming the fix did not land.**
+
 Consent Mode v2 **defaults** are set in `app/layout.tsx` (`consentDefaultScript`),
 in `<head>`, above the GTM snippet. That is deliberate: defaults have to be in
 place before any Google tag runs, which a GTM tag cannot reliably guarantee.
