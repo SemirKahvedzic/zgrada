@@ -73,8 +73,7 @@
           '<p>Vaša privatnost nam je važna. Odaberite koje kategorije kolačića dopuštate — izbor vrijedi za cijelu stranicu i možete ga promijeniti u svakom trenutku.</p>',
         saveButtonText: 'Sačuvaj i zatvori',
         saveButtonAccessibleLabel: 'Sačuvaj postavke kolačića',
-        creditLinkText: 'Silktide Consent Manager',
-        creditLinkAccessibleLabel: 'Silktide Consent Manager',
+        closeLabel: 'Zatvori postavke kolačića',
       },
     },
 
@@ -113,8 +112,7 @@
           '<p>Your privacy matters to us. Choose which categories of cookies you allow — your choice applies across the site and can be changed at any time.</p>',
         saveButtonText: 'Save and close',
         saveButtonAccessibleLabel: 'Save your cookie preferences',
-        creditLinkText: 'Silktide Consent Manager',
-        creditLinkAccessibleLabel: 'Silktide Consent Manager',
+        closeLabel: 'Close cookie preferences',
       },
     },
 
@@ -153,20 +151,24 @@
           '<p>Ihre Privatsphäre ist uns wichtig. Wählen Sie, welche Cookie-Kategorien Sie zulassen — die Auswahl gilt für die ganze Website und kann jederzeit geändert werden.</p>',
         saveButtonText: 'Speichern und schließen',
         saveButtonAccessibleLabel: 'Cookie-Einstellungen speichern',
-        creditLinkText: 'Silktide Consent Manager',
-        creditLinkAccessibleLabel: 'Silktide Consent Manager',
+        closeLabel: 'Cookie-Einstellungen schließen',
       },
     },
   };
+
+  /* Copy for the locale currently rendered — read by brandModal(). */
+  var activeText = TEXT[DEFAULT_LOCALE];
 
   /* --------------------------------------------------------------
      Config
      -------------------------------------------------------------- */
   function buildConfig(locale) {
     var t = TEXT[locale] || TEXT[DEFAULT_LOCALE];
+    activeText = t;
 
     return {
-      /* Dim the page while the first choice is pending. */
+      /* Created for the preferences dialog. patchBackdrop() keeps it off the
+         first banner, so the site stays readable and usable before a choice. */
       backdrop: { show: true },
       /* Bottom-left on both: the bottom-right corner is taken by the
          Viber/WhatsApp floating buttons. */
@@ -202,7 +204,165 @@
         prompt: t.prompt,
         preferences: t.preferences,
       },
+      onPromptOpen: brandBanner,
+      onPreferencesOpen: brandModal,
     };
+  }
+
+  /* --------------------------------------------------------------
+     Branding — the vendor injects its own logo into the banner and a
+     credit link into the dialog footer. Both are hidden in elle-theme.css
+     and replaced here with the ELLE wordmark, built the same way as
+     components/layout/Logo.tsx.
+     -------------------------------------------------------------- */
+  var BRAND_HTML =
+    '<div class="elle-brand" aria-hidden="true">' +
+    '<span class="elle-brand-name">ELLE</span>' +
+    '<span class="elle-brand-sub">RESIDENCE</span>' +
+    '</div>';
+
+  function brandBanner() {
+    var banner = document.getElementById('stcm-banner');
+    if (!banner || banner.querySelector('.elle-brand')) return;
+
+    var logo = banner.querySelector('a.stcm-logo');
+    if (logo && logo.parentNode) logo.parentNode.removeChild(logo);
+
+    banner.insertAdjacentHTML('afterbegin', BRAND_HTML);
+
+    /* The library focuses the accept button as soon as its listeners are
+       bound. The banner is not modal here (no blocking backdrop), so that
+       steals focus from the page and paints a keyboard ring on every first
+       visit. Hand focus back; Tab still reaches the buttons. */
+    requestAnimationFrame(function () {
+      var active = document.activeElement;
+      if (active && active !== document.body && banner.contains(active)) active.blur();
+    });
+  }
+
+  function brandModal() {
+    var modal = document.getElementById('stcm-modal');
+    if (!modal) return;
+
+    var credit = modal.querySelector('a.stcm-credit-link');
+    if (credit && credit.parentNode) credit.parentNode.removeChild(credit);
+
+    var footer = modal.querySelector('footer');
+    if (footer && !footer.querySelector('.elle-brand')) {
+      footer.insertAdjacentHTML('beforeend', BRAND_HTML);
+    }
+
+    var close = modal.querySelector('.stcm-modal-close');
+    if (close) close.setAttribute('aria-label', activeText.preferences.closeLabel);
+
+    /* Real dialog semantics, and focus on the dialog itself rather than on
+       the close button — which is what put a gold ring around the X. */
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('tabindex', '-1');
+
+    var heading = modal.querySelector('h1');
+    if (heading) {
+      if (!heading.id) heading.id = 'stcm-modal-title';
+      modal.setAttribute('aria-labelledby', heading.id);
+    }
+
+    requestAnimationFrame(function () {
+      modal.focus();
+    });
+  }
+
+  /* --------------------------------------------------------------
+     The vendor locks scrolling with body{position:fixed} and no offset,
+     which snaps the page to the top for as long as the dialog is open.
+     Patch it on the prototype so it survives a config update().
+     -------------------------------------------------------------- */
+  function patchInstance() {
+    var instance = cmp.getInstance && cmp.getInstance();
+    if (!instance) return false;
+
+    var proto = Object.getPrototypeOf(instance);
+    if (proto.ellePatched) return true;
+    proto.ellePatched = true;
+
+    var savedY = 0;
+
+    proto.preventBodyScroll = function () {
+      savedY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var b = document.body;
+      b.style.top = -savedY + 'px';
+      b.style.left = '0';
+      b.style.right = '0';
+      b.style.width = '100%';
+      b.style.position = 'fixed';
+      b.style.overflow = 'hidden';
+    };
+
+    proto.allowBodyScroll = function () {
+      var b = document.body;
+      b.style.position = '';
+      b.style.top = '';
+      b.style.left = '';
+      b.style.right = '';
+      b.style.width = '';
+      b.style.overflow = '';
+      window.scrollTo(0, savedY);
+    };
+
+    /* The vendor dims and blurs the whole page behind the first banner, and
+       the backdrop swallows every click — a cookie wall. Keep the backdrop
+       for the preferences dialog only; the banner is non-blocking.
+       toggleModal() sets the dialog visible before calling this, so the
+       display check tells the two cases apart. */
+    var showBackdrop = proto.showBackdrop;
+    proto.showBackdrop = function () {
+      if (!dialogIsOpen(this)) return;
+      showBackdrop.call(this);
+    };
+
+    return true;
+  }
+
+  function dialogIsOpen(instance) {
+    return !!(instance.preferences && instance.preferences.style.display === 'flex');
+  }
+
+  /* init() shows the backdrop for the banner before the patch above is in
+     place, so take it back down — synchronously, before the first paint. */
+  function hideBannerBackdrop() {
+    var instance = cmp.getInstance && cmp.getInstance();
+    if (instance && !dialogIsOpen(instance)) instance.hideBackdrop();
+  }
+
+  /* The GTM tag appends the stylesheets and the library together, so the
+     library can be ready first and flash an unstyled banner. Wait for the
+     theme to parse — but never longer than a moment. */
+  function whenThemeReady(callback) {
+    var link = document.querySelector('link[href*="cookie-consent/elle-theme.css"]');
+    if (!link) {
+      callback();
+      return;
+    }
+
+    var fired = false;
+    function go() {
+      if (fired) return;
+      fired = true;
+      callback();
+    }
+
+    try {
+      if (link.sheet && link.sheet.cssRules) {
+        go();
+        return;
+      }
+    } catch (e) {
+      /* Not parsed yet — fall through to the load event. */
+    }
+
+    link.addEventListener('load', go);
+    link.addEventListener('error', go);
+    setTimeout(go, 1500);
   }
 
   var cmp = window.silktideConsentManager;
@@ -212,7 +372,11 @@
     return;
   }
 
-  cmp.init(buildConfig(detectLocale()));
+  /* Entry point for the "Cookie postavke" link in the footer. */
+  window.elleCookiePreferences = function () {
+    var instance = cmp.getInstance && cmp.getInstance();
+    if (instance) instance.toggleModal(true);
+  };
 
   /* Follow the site's language switcher (event dispatched from
      lib/i18n/context.tsx) so the banner is never in the wrong language. */
@@ -222,13 +386,24 @@
     cmp.update(buildConfig(locale));
   });
 
-  /* Entry point for the "Cookie postavke" link in the footer. */
-  window.elleCookiePreferences = function () {
-    var instance = cmp.getInstance && cmp.getInstance();
-    if (instance) instance.toggleModal(true);
-  };
+  whenThemeReady(function () {
+    cmp.init(buildConfig(detectLocale()));
 
-  /* The footer link only renders once this fires, so it never appears as a
-     dead control when GTM (and with it the banner) fails to load. */
-  window.dispatchEvent(new CustomEvent('elle:consentready'));
+    if (patchInstance()) {
+      hideBannerBackdrop();
+    } else {
+      document.addEventListener(
+        'DOMContentLoaded',
+        function () {
+          patchInstance();
+          hideBannerBackdrop();
+        },
+        { once: true }
+      );
+    }
+
+    /* The footer link only renders once this fires, so it never appears as a
+       dead control when GTM (and with it the banner) fails to load. */
+    window.dispatchEvent(new CustomEvent('elle:consentready'));
+  });
 })();

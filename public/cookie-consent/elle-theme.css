@@ -28,8 +28,8 @@
   --elleMuted: #5b574c;
   --elleOnGold: #16140f;
 
-  /* Sit above page content; the site header uses z-50. */
-  z-index: 100;
+  /* Above every overlay the site itself uses (Modal 100, lightbox 110). */
+  z-index: 120;
 }
 
 /* --------------------------------
@@ -60,20 +60,29 @@
 }
 
 #stcm-banner {
-  width: 440px;
-  padding: 28px;
+  width: 420px;
+  padding: 26px 26px 22px;
+}
+
+#stcm-banner.stcm-pos-bottom-left {
+  left: 20px;
+  right: auto;   /* vendor base rule sets right:16px, which fights left */
+  bottom: 20px;
+}
+
+/* The vendor turns the banner into an ellipse when it takes focus. */
+#stcm-banner:focus,
+#stcm-banner:focus-visible {
+  border-radius: 20px;
+  outline: none;
 }
 
 /* Gold hairline along the top edge — echoes the site's section dividers. */
-#stcm-banner::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 28px;
-  right: 28px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #c2a065, transparent);
-  border-radius: 2px;
+#stcm-banner {
+  background-image: linear-gradient(90deg, transparent, #c2a065, transparent);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: calc(100% - 52px) 2px;
 }
 
 #stcm-banner h1,
@@ -103,6 +112,10 @@
   opacity: 1;
 }
 
+#stcm-banner p:last-of-type {
+  margin-bottom: 0;
+}
+
 #stcm-banner p strong,
 #stcm-modal p strong {
   color: var(--textColor);
@@ -123,16 +136,44 @@
   opacity: 0.75;
 }
 
-/* Silktide brand mark in the banner — kept, toned down. */
-#stcm-banner a.stcm-logo {
-  width: 28px;
-  height: 28px;
-  opacity: 0.3;
-  transition: opacity 0.3s ease;
+/* Vendor branding, replaced by the ELLE wordmark in elle-consent.js. */
+#stcm-banner a.stcm-logo,
+#stcm-modal footer a.stcm-credit-link {
+  display: none !important;
 }
 
-#stcm-banner a.stcm-logo:hover {
+/* ELLE wordmark — same construction as components/layout/Logo.tsx. */
+#stcm-wrapper .elle-brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  user-select: none;
+}
+
+#stcm-wrapper .elle-brand-name {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #c2a065;
+}
+
+#stcm-wrapper .elle-brand-sub {
+  margin-top: 3px;
+  font-size: 8px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5em;
+  color: var(--textColor);
   opacity: 0.7;
+}
+
+#stcm-banner .elle-brand {
+  margin-bottom: 18px;
+}
+
+#stcm-modal footer .elle-brand {
+  margin-left: auto;
 }
 
 /* --------------------------------
@@ -211,20 +252,42 @@
   color: var(--primaryColor);
 }
 
+/* The two pills share one line; the preferences link wraps onto its own.
+   Trying to fit all three side by side overflows a 420px banner. */
 #stcm-banner .stcm-actions {
-  gap: 12px;
-  margin-top: 22px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
 }
 
-@media (min-width: 600px) {
-  #stcm-banner .stcm-actions-row {
-    justify-content: flex-start;
-    gap: 12px;
-  }
+#stcm-banner .stcm-actions .stcm-button {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
 
-  #stcm-banner .stcm-actions-row .stcm-preferences-button {
-    margin-left: auto;
-  }
+#stcm-banner .stcm-actions-row {
+  flex: 1 0 100%;
+  justify-content: center;
+  gap: 12px;
+}
+
+#stcm-banner .stcm-actions-row .stcm-preferences-button {
+  padding: 6px 0 0;
+}
+
+#stcm-banner .stcm-preferences-button span {
+  text-decoration: underline;
+  text-decoration-color: var(--elleBorderStrong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+#stcm-banner .stcm-preferences-button span:hover {
+  text-decoration-color: var(--primaryColor);
 }
 
 /* Focus rings — gold, matching focus-visible:ring-gold */
@@ -240,17 +303,39 @@
   border-radius: 50%;
 }
 
+#stcm-wrapper a:focus:not(:focus-visible),
+#stcm-wrapper #stcm-banner button:focus:not(:focus-visible),
+#stcm-wrapper #stcm-modal button:focus:not(:focus-visible),
+#stcm-wrapper #stcm-icon:focus:not(:focus-visible) {
+  box-shadow: none;
+}
+
+/* …but keep the gold glow the primary buttons carry by default. */
+#stcm-wrapper #stcm-banner .stcm-accept-all:focus:not(:focus-visible),
+#stcm-wrapper #stcm-modal .stcm-modal-save:focus:not(:focus-visible) {
+  box-shadow: 0 12px 40px -14px rgba(194, 160, 101, 0.55);
+}
+
 /* --------------------------------
    Preferences modal
 -------------------------------- */
+/* The dialog takes initial focus (see elle-consent.js) — no UA outline. */
+#stcm-modal:focus {
+  outline: none;
+}
+
 #stcm-modal {
   width: 620px;
-  padding: 32px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 32px);
+  padding: 26px 28px 22px;
+  overflow: hidden;   /* the category list scrolls, not the whole dialog */
 }
 
 #stcm-modal header {
-  margin-bottom: 4px;
-  padding-bottom: 20px;
+  flex-shrink: 0;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--elleBorder);
 }
 
@@ -271,16 +356,22 @@
 }
 
 #stcm-modal .stcm-modal-close svg {
+  width: 16px;
+  height: 16px;
   fill: currentColor;
 }
 
 #stcm-modal section {
-  margin-top: 24px;
+  margin-top: 18px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 8px;   /* room for the scrollbar */
 }
 
 #stcm-modal fieldset {
-  margin: 0 0 14px;
-  padding: 18px;
+  margin: 0 0 10px;
+  padding: 16px;
   border: 1px solid var(--elleBorder);
   border-radius: 14px;
   background-color: var(--elleFaint);
@@ -305,6 +396,7 @@
 }
 
 #stcm-modal .stcm-consent-row {
+  clear: both;
   align-items: center;
   gap: 20px;
 }
@@ -345,14 +437,26 @@
   display: none;
 }
 
+#stcm-modal .stcm-toggle input:checked:disabled + .stcm-toggle-track {
+  background: #c2a065;
+  filter: none;
+  opacity: 0.4;
+}
+
 #stcm-modal .stcm-toggle:focus-within {
   box-shadow: 0 0 0 2px var(--backgroundColor), 0 0 0 4px #c2a065;
 }
 
 #stcm-modal footer {
-  margin-top: 24px;
-  padding-top: 20px;
+  flex-shrink: 0;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--elleBorder);
+}
+
+#stcm-modal footer .stcm-button {
+  white-space: nowrap;
 }
 
 #stcm-modal footer a.stcm-credit-link {
@@ -381,33 +485,32 @@
    Mobile
 -------------------------------- */
 @media (max-width: 599px) {
-  #stcm-banner {
+  #stcm-banner,
+  #stcm-banner.stcm-pos-bottom-left {
     width: auto;
     left: 12px;
     right: 12px;
     bottom: 12px;
-    padding: 22px 20px;
+    padding: 22px 20px 18px;
     border-radius: 18px;
     max-width: none;
   }
 
-  #stcm-banner::before {
-    left: 20px;
-    right: 20px;
+  #stcm-banner {
+    background-size: calc(100% - 40px) 2px;
   }
 
   #stcm-banner .stcm-actions {
     align-items: stretch;
   }
 
-  #stcm-banner .stcm-actions-row {
-    flex-direction: column;
-    align-items: stretch;
+  #stcm-banner .stcm-actions .stcm-button {
+    flex: 1 1 100%;
   }
 
   #stcm-banner .stcm-preferences-button {
     justify-content: center;
-    padding-top: 6px;
+    padding-top: 4px;
   }
 
   #stcm-modal {
@@ -418,6 +521,19 @@
 
   #stcm-modal h1 {
     font-size: 21px;
+  }
+
+  #stcm-modal footer {
+    align-items: stretch;
+  }
+
+  #stcm-modal footer .stcm-button {
+    width: 100%;
+  }
+
+  #stcm-modal footer .elle-brand {
+    align-items: center;
+    margin: 4px auto 0;
   }
 }
 

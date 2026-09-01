@@ -147,10 +147,31 @@ deploy.
   variables and keys dark mode off `html.dark`, so no JS wiring is needed.
 - The banner sits bottom-left because the bottom-right corner holds the
   Viber/WhatsApp floating buttons.
-- The floating cookie icon is hidden (one rule at the end of `elle-theme.css`);
-  consent is reopened from the footer link instead. Delete that rule to bring
-  the icon back.
+- Layout: ELLE wordmark, headline, copy, then *Prihvati sve* and *Samo
+  neophodni* side by side with *Postavke* on its own line underneath. The three
+  controls do not fit on one line in a 420px banner.
 - *Prihvati sve* and *Samo neophodni* are the same size — the reject option must
   not be harder to find than accept.
-- The Silktide credit link in the dialog footer is kept, styled small and
-  muted. It is part of the free licence; check their terms before removing it.
+- The floating cookie icon is hidden (one rule near the end of
+  `elle-theme.css`); consent is reopened from the footer link instead. Delete
+  that rule to bring the icon back.
+- Silktide's own logo and its "get this banner for free" credit link are
+  removed and replaced with the ELLE wordmark (`brandBanner` / `brandModal` in
+  `elle-consent.js`, plus a `display:none` safety net in the stylesheet so
+  neither can flash). Worth confirming this is allowed under the licence the
+  banner was downloaded with.
+
+## 8. Vendor behaviour patched at runtime
+
+`elle-consent.js` overrides four things the library does that do not suit this
+site. All four are on the prototype, so they survive a config `update()`.
+
+| Vendor behaviour | Why it was changed |
+| --- | --- |
+| Dims and blurs the whole page behind the first banner, and the backdrop swallows clicks | That is a cookie wall — the site is unusable until a choice is made. The backdrop is now kept for the preferences dialog only; the banner is non-blocking. |
+| Locks scrolling with `body{position:fixed}` and no offset | Snapped the page to the top for as long as the dialog was open. The offset is now preserved and the scroll position restored on close. |
+| Focuses the accept button as soon as the banner appears | Stole focus from the page and painted a keyboard focus ring on every first visit. Focus is released; Tab still reaches the buttons. |
+| Focuses the dialog's close button, and labels it with the banner's "open preferences" text | Put a gold ring around the X on open. Focus now goes to the dialog itself, which also carries `role="dialog"`, `aria-modal` and `aria-labelledby`; the close button gets a correct per-locale label. |
+
+To restore the blocking backdrop on the banner, delete the `showBackdrop`
+override in `patchInstance()`.
