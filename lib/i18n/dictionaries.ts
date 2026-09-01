@@ -185,6 +185,7 @@ export const bs = {
     legal: 'Pravno',
     privacy: 'Politika privatnosti',
     terms: 'Uslovi korištenja',
+    cookies: 'Cookie postavke',
     rights: 'Sva prava zadržana.',
     investor: 'Investitor',
     builtBy: 'Projekat:',
@@ -302,6 +303,7 @@ export const en: Dict = {
   footer: {
     tagline: 'Modern living in the heart of a quiet neighbourhood.',
     explore: 'Explore', contact: 'Contact', legal: 'Legal', privacy: 'Privacy policy', terms: 'Terms of use',
+    cookies: 'Cookie settings',
     rights: 'All rights reserved.', investor: 'Investor', builtBy: 'A project by', brochure: 'Download building project (PDF)',
   },
   common: {
@@ -405,6 +407,7 @@ export const de: Dict = {
   footer: {
     tagline: 'Modernes Wohnen im Herzen eines ruhigen Viertels.',
     explore: 'Entdecken', contact: 'Kontakt', legal: 'Rechtliches', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen',
+    cookies: 'Cookie-Einstellungen',
     rights: 'Alle Rechte vorbehalten.', investor: 'Investor', builtBy: 'Ein Projekt von', brochure: 'Bauprojekt herunterladen (PDF)',
   },
   common: {

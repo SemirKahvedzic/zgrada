@@ -1,0 +1,156 @@
+# Cookie banner (Silktide Consent Manager) via GTM
+
+The banner itself is **not** bundled into the site. It is loaded by one Custom
+HTML tag in the GTM container `GTM-PZ7RS7CN`, which pulls three files that the
+site serves from its own domain:
+
+| File | Role |
+| --- | --- |
+| `public/cookie-consent/silktide-consent-manager.js` | vendor library, v2.0.1 — do not edit |
+| `public/cookie-consent/silktide-consent-manager.css` | vendor stylesheet — do not edit |
+| `public/cookie-consent/elle-theme.css` | ELLE look (gold/cream/ink, light + dark, pill buttons) |
+| `public/cookie-consent/elle-consent.js` | consent categories + copy in BS/EN/DE, `gtag` wiring |
+
+Copy and styling therefore change with a deploy — no container edit needed.
+Only the loader below ever lives in GTM.
+
+Consent Mode v2 **defaults** are set in `app/layout.tsx` (`consentDefaultScript`),
+in `<head>`, above the GTM snippet. That is deliberate: defaults have to be in
+place before any Google tag runs, which a GTM tag cannot reliably guarantee.
+That script also defines the global `gtag()` function the consent manager calls.
+**Do not add a second "default consent state" tag in the container** — it would
+race with this one.
+
+---
+
+## 1. The tag
+
+**Tags → New → Tag Configuration → Custom HTML**
+
+- Name: `Cookie banner — Silktide`
+- *Support document.write*: **off**
+- *Advanced Settings → Tag firing options*: **Once per page**
+- *Advanced Settings → Consent Settings*: **No additional consent required**
+  (the banner has to load before consent exists)
+
+```html
+<script>
+(function () {
+  if (window.__elleConsentBooted) return;
+  window.__elleConsentBooted = true;
+
+  var d = document;
+  var head = d.head || d.documentElement;
+  var base = '/cookie-consent/';
+
+  function stylesheet(file) {
+    var link = d.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = base + file;
+    head.appendChild(link);
+  }
+
+  // Order matters — the ELLE theme overrides the vendor stylesheet.
+  stylesheet('silktide-consent-manager.css');
+  stylesheet('elle-theme.css');
+
+  var vendor = d.createElement('script');
+  vendor.src = base + 'silktide-consent-manager.js';
+  vendor.async = true;
+  vendor.onload = function () {
+    var config = d.createElement('script');
+    config.src = base + 'elle-consent.js';
+    head.appendChild(config);
+  };
+  head.appendChild(vendor);
+})();
+</script>
+```
+
+## 2. The trigger
+
+**Triggers → New → Consent Initialization – All Pages.**
+
+This trigger exists for consent tools: it runs before every other tag on the
+page. Do not use `All Pages` here.
+
+## 3. Consent Mode v2 in the container
+
+1. **Admin → Container Settings → Enable consent overview** (the shield icon
+   appears next to Tags).
+2. For every tag that is not a Google tag (Meta Pixel, TikTok, LinkedIn, custom
+   HTML …) set **Consent Settings → Require additional consent for tag to
+   fire**:
+   - analytics tags → `analytics_storage`
+   - ads / remarketing tags → `ad_storage`, `ad_user_data`, `ad_personalization`
+3. Google tags (GA4, Google Ads) read Consent Mode themselves — leave them on
+   *No additional consent required*; they will buffer until the update arrives.
+4. If a tag needs to fire *at the moment* consent is granted, use a **Custom
+   Event** trigger on the event name `stcm_consent_update` (pushed to
+   `dataLayer` by the banner on every consent change).
+
+## 4. Signals the banner sends
+
+On accept / reject / save, and on every later page load for a returning
+visitor:
+
+```js
+gtag('consent', 'update', {
+  analytics_storage: 'granted' | 'denied',
+  ad_storage: 'granted' | 'denied',
+  ad_user_data: 'granted' | 'denied',
+  ad_personalization: 'granted' | 'denied'
+});
+dataLayer.push({ event: 'stcm_consent_update' });
+```
+
+Categories, and what each maps to:
+
+| Category | Toggle default | Consent Mode signals |
+| --- | --- | --- |
+| Neophodni / Essential | on, locked | — |
+| Analitika / Analytics | pre-ticked in the dialog | `analytics_storage` |
+| Marketing | off | `ad_storage`, `ad_user_data`, `ad_personalization` |
+
+"Pre-ticked" only affects the checkbox in the preferences dialog. Nothing is
+granted until the visitor presses a button — on a first visit everything stays
+denied.
+
+## 5. Testing
+
+1. GTM **Preview** on the site → the banner should appear bottom-left,
+   in the site's colours, in the language the site is showing.
+2. In the console: `dataLayer` contains `consent default` with everything
+   denied except `functionality_storage` / `security_storage`.
+3. Press *Prihvati sve* → a `consent update` with `granted` values and a
+   `stcm_consent_update` event follow.
+4. Reload → the banner stays away, the update fires again from storage.
+5. To test again from scratch: `silktideConsentManager.resetConsent()` in the
+   console (or clear the `stcm_*` keys in localStorage).
+6. Footer → **Cookie postavke** reopens the dialog. The link is hidden when the
+   banner failed to load.
+
+## 6. Known trade-off
+
+Loading the CMP through GTM means an ad blocker that blocks
+`googletagmanager.com` also removes the banner. Nothing is tracked in that case
+(the defaults stay denied, so it is safe), but the visitor sees no consent UI
+and cannot opt in. Moving the loader into `app/layout.tsx` — a `<Script>` tag
+pointing at the same four files — removes that dependency and is a small
+change; the GTM route was chosen so marketing can control the banner without a
+deploy.
+
+## 7. Design notes
+
+- Palette, radii, fonts and the light/dark switch all come from
+  `elle-theme.css`; it reads the site's own `--font-sans` / `--font-display`
+  variables and keys dark mode off `html.dark`, so no JS wiring is needed.
+- The banner sits bottom-left because the bottom-right corner holds the
+  Viber/WhatsApp floating buttons.
+- The floating cookie icon is hidden (one rule at the end of `elle-theme.css`);
+  consent is reopened from the footer link instead. Delete that rule to bring
+  the icon back.
+- *Prihvati sve* and *Samo neophodni* are the same size — the reject option must
+  not be harder to find than accept.
+- The Silktide credit link in the dialog footer is kept, styled small and
+  muted. It is part of the free licence; check their terms before removing it.

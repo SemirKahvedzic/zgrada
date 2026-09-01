@@ -3,6 +3,7 @@
 import { useI18n } from '@/lib/i18n/context';
 import { site } from '@/lib/data/site';
 import { Logo } from './Logo';
+import { CookieSettingsLink } from './CookieSettingsLink';
 import { Icon } from '@/components/ui/Icon';
 
 const navIds = ['about', 'apartments', 'gallery', 'location', 'contact'] as const;
@@ -60,7 +61,10 @@ export function Footer() {
 
       <div className="border-t border-hair">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-muted sm:flex-row">
-          <p>© {year} {site.brand} {site.brandSuffix}. {t.footer.rights}</p>
+          <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span>© {year} {site.brand} {site.brandSuffix}. {t.footer.rights}</span>
+            <CookieSettingsLink />
+          </p>
           <p>{t.footer.builtBy} <span className="font-semibold text-current">{site.investor}</span></p>
           <p>
             Developed by:{' '}

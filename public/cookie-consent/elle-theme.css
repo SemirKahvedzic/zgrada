@@ -1,0 +1,437 @@
+/*
+  ELLE Residence — theme overrides for Silktide Consent Manager v2.0.1
+  Load AFTER silktide-consent-manager.css.
+
+  Maps the CMP onto the site design system: gold accent (#C2A065), cream/ink
+  surfaces, Cormorant Garamond headings, Inter body, pill buttons. Follows the
+  site's light/dark theme automatically via the `.dark` class on <html>.
+*/
+
+/* --------------------------------
+   Palette — light theme
+-------------------------------- */
+#stcm-wrapper {
+  --fontFamily: var(--font-sans), Inter, system-ui, sans-serif;
+  --primaryColor: #c2a065;          /* gold */
+  --backgroundColor: #ffffff;       /* card */
+  --textColor: #16140f;             /* ink */
+  --backdropBackgroundColor: rgba(22, 20, 15, 0.45);
+  --backdropBackgroundBlur: 4px;
+  --iconColor: #16140f;             /* icon button background */
+  --iconBackgroundColor: #c2a065;   /* icon glyph fill */
+  --boxShadow: 0 20px 60px -20px rgba(0, 0, 0, 0.28);
+
+  /* Local tokens (not part of the Silktide API) */
+  --elleBorder: rgba(22, 20, 15, 0.12);
+  --elleBorderStrong: rgba(22, 20, 15, 0.22);
+  --elleFaint: rgba(22, 20, 15, 0.05);
+  --elleMuted: #5b574c;
+  --elleOnGold: #16140f;
+
+  /* Sit above page content; the site header uses z-50. */
+  z-index: 100;
+}
+
+/* --------------------------------
+   Palette — dark theme
+-------------------------------- */
+.dark #stcm-wrapper {
+  --backgroundColor: #1b1915;
+  --textColor: #f4f1ea;
+  --backdropBackgroundColor: rgba(0, 0, 0, 0.6);
+  --iconColor: #c2a065;
+  --iconBackgroundColor: #16140f;
+  --boxShadow: 0 24px 70px -20px rgba(0, 0, 0, 0.7);
+
+  --elleBorder: rgba(244, 241, 234, 0.14);
+  --elleBorderStrong: rgba(244, 241, 234, 0.26);
+  --elleFaint: rgba(244, 241, 234, 0.06);
+  --elleMuted: #a8a290;
+}
+
+/* --------------------------------
+   Banner + modal shell
+-------------------------------- */
+#stcm-banner,
+#stcm-modal {
+  border: 1px solid var(--elleBorder);
+  border-radius: 20px;
+  box-shadow: var(--boxShadow);
+}
+
+#stcm-banner {
+  width: 440px;
+  padding: 28px;
+}
+
+/* Gold hairline along the top edge — echoes the site's section dividers. */
+#stcm-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c2a065, transparent);
+  border-radius: 2px;
+}
+
+#stcm-banner h1,
+#stcm-modal h1 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Banner headline — Silktide has no title field, so the copy in
+   text.prompt.description opens with <p class="elle-title">…</p>. */
+#stcm-banner p.elle-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--textColor);
+  margin: 0 0 8px;
+}
+
+#stcm-banner p,
+#stcm-modal p {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--elleMuted);
+  opacity: 1;
+}
+
+#stcm-banner p strong,
+#stcm-modal p strong {
+  color: var(--textColor);
+  font-weight: 600;
+}
+
+#stcm-banner a,
+#stcm-modal a {
+  background-color: transparent;
+  color: var(--primaryColor);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#stcm-banner a:hover,
+#stcm-modal a:hover {
+  color: var(--primaryColor);
+  opacity: 0.75;
+}
+
+/* Silktide brand mark in the banner — kept, toned down. */
+#stcm-banner a.stcm-logo {
+  width: 28px;
+  height: 28px;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+#stcm-banner a.stcm-logo:hover {
+  opacity: 0.7;
+}
+
+/* --------------------------------
+   Buttons — pill shaped, matching .btn-primary / .btn-ghost
+-------------------------------- */
+#stcm-wrapper .stcm-button {
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-family: var(--fontFamily);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-width: 1px;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease,
+    transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#stcm-wrapper .stcm-button:hover {
+  transform: translateY(-1px);
+}
+
+#stcm-wrapper .stcm-button:active {
+  transform: none;
+}
+
+/* Primary — "Prihvati sve" / "Sačuvaj" */
+#stcm-wrapper .stcm-accept-all,
+#stcm-wrapper .stcm-modal-save {
+  background-color: #c2a065;
+  border-color: #c2a065;
+  color: var(--elleOnGold);
+  box-shadow: 0 12px 40px -14px rgba(194, 160, 101, 0.55);
+}
+
+#stcm-wrapper .stcm-accept-all:hover,
+#stcm-wrapper .stcm-modal-save:hover {
+  background-color: #d8bd8a;
+  border-color: #d8bd8a;
+  color: var(--elleOnGold);
+}
+
+/* Secondary — "Odbij nebitne". Outlined but same size as accept: under GDPR the
+   reject option must be no harder to find than accept. */
+#stcm-wrapper .stcm-reject-all,
+#stcm-wrapper .stcm-modal-reject-all {
+  background-color: transparent;
+  border-color: var(--elleBorderStrong);
+  color: var(--textColor);
+  box-shadow: none;
+}
+
+#stcm-wrapper .stcm-reject-all:hover,
+#stcm-wrapper .stcm-modal-reject-all:hover {
+  background-color: var(--elleFaint);
+  border-color: var(--textColor);
+  color: var(--textColor);
+}
+
+/* Text link — "Postavke" */
+#stcm-banner .stcm-preferences-button {
+  padding: 0;
+  font-family: var(--fontFamily);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--elleMuted);
+}
+
+#stcm-banner .stcm-preferences-button span {
+  transition: color 0.3s ease;
+}
+
+#stcm-banner .stcm-preferences-button span:hover {
+  color: var(--primaryColor);
+}
+
+#stcm-banner .stcm-actions {
+  gap: 12px;
+  margin-top: 22px;
+}
+
+@media (min-width: 600px) {
+  #stcm-banner .stcm-actions-row {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  #stcm-banner .stcm-actions-row .stcm-preferences-button {
+    margin-left: auto;
+  }
+}
+
+/* Focus rings — gold, matching focus-visible:ring-gold */
+#stcm-wrapper a:focus,
+#stcm-wrapper #stcm-banner button:focus,
+#stcm-wrapper #stcm-modal button:focus,
+#stcm-wrapper #stcm-icon:focus {
+  box-shadow: 0 0 0 2px var(--backgroundColor), 0 0 0 4px #c2a065;
+  border-radius: 999px;
+}
+
+#stcm-wrapper #stcm-icon:focus {
+  border-radius: 50%;
+}
+
+/* --------------------------------
+   Preferences modal
+-------------------------------- */
+#stcm-modal {
+  width: 620px;
+  padding: 32px;
+}
+
+#stcm-modal header {
+  margin-bottom: 4px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--elleBorder);
+}
+
+#stcm-modal h1 {
+  font-size: 26px;
+}
+
+#stcm-modal .stcm-modal-close {
+  background: transparent;
+  border-radius: 999px;
+  padding: 10px;
+  color: var(--elleMuted);
+  transition: background-color 0.3s ease;
+}
+
+#stcm-modal .stcm-modal-close:hover {
+  background-color: var(--elleFaint);
+}
+
+#stcm-modal .stcm-modal-close svg {
+  fill: currentColor;
+}
+
+#stcm-modal section {
+  margin-top: 24px;
+}
+
+#stcm-modal fieldset {
+  margin: 0 0 14px;
+  padding: 18px;
+  border: 1px solid var(--elleBorder);
+  border-radius: 14px;
+  background-color: var(--elleFaint);
+}
+
+/* Keep the legend on its own line above the toggle row. */
+#stcm-modal legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--primaryColor);
+}
+
+#stcm-modal fieldset::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+#stcm-modal .stcm-consent-row {
+  align-items: center;
+  gap: 20px;
+}
+
+#stcm-modal section::-webkit-scrollbar-thumb {
+  background-color: var(--elleBorderStrong);
+}
+
+/* Toggles — smaller, gold when on, no ON/OFF wording */
+#stcm-modal .stcm-toggle,
+#stcm-modal .stcm-toggle-track {
+  height: 26px;
+  width: 48px;
+}
+
+#stcm-modal .stcm-toggle-track {
+  background: var(--elleBorderStrong);
+  transition: background-color 0.25s ease;
+}
+
+#stcm-modal .stcm-toggle-thumb {
+  height: 22px;
+  width: 22px;
+  background: var(--backgroundColor);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+#stcm-modal .stcm-toggle input:checked + .stcm-toggle-track {
+  background: #c2a065;
+}
+
+#stcm-modal .stcm-toggle input:checked ~ .stcm-toggle-thumb {
+  left: calc(100% - 24px);
+}
+
+#stcm-modal .stcm-toggle-off,
+#stcm-modal .stcm-toggle-on {
+  display: none;
+}
+
+#stcm-modal .stcm-toggle:focus-within {
+  box-shadow: 0 0 0 2px var(--backgroundColor), 0 0 0 4px #c2a065;
+}
+
+#stcm-modal footer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--elleBorder);
+}
+
+#stcm-modal footer a.stcm-credit-link {
+  font-size: 11px;
+  color: var(--elleMuted);
+  text-decoration: none;
+  opacity: 0.6;
+}
+
+#stcm-modal footer a.stcm-credit-link:hover {
+  color: var(--primaryColor);
+  opacity: 1;
+}
+
+/* --------------------------------
+   Floating cookie icon
+   Hidden: consent is reopened from the "Cookie postavke" link in the footer,
+   and the bottom corners already hold the Viber/WhatsApp buttons.
+   Delete this rule to bring the floating icon back.
+-------------------------------- */
+#stcm-icon {
+  display: none !important;
+}
+
+/* --------------------------------
+   Mobile
+-------------------------------- */
+@media (max-width: 599px) {
+  #stcm-banner {
+    width: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 22px 20px;
+    border-radius: 18px;
+    max-width: none;
+  }
+
+  #stcm-banner::before {
+    left: 20px;
+    right: 20px;
+  }
+
+  #stcm-banner .stcm-actions {
+    align-items: stretch;
+  }
+
+  #stcm-banner .stcm-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #stcm-banner .stcm-preferences-button {
+    justify-content: center;
+    padding-top: 6px;
+  }
+
+  #stcm-modal {
+    padding: 24px 20px;
+    border-radius: 18px;
+    max-height: 88vh;
+  }
+
+  #stcm-modal h1 {
+    font-size: 21px;
+  }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  #stcm-banner,
+  #stcm-modal,
+  #stcm-icon {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #stcm-wrapper .stcm-button:hover {
+    transform: none;
+  }
+}

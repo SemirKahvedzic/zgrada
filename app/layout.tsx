@@ -75,6 +75,25 @@ const themeScript = `(function(){try{if(localStorage.getItem('elle-theme')==='da
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-PZ7RS7CN';
 
+/* Google Consent Mode v2 default state. Must run before GTM loads, so it lives
+   in <head> rather than in a GTM tag — every Google tag then holds off until
+   the cookie banner (public/cookie-consent/elle-consent.js) sends an update.
+   Also defines the global `gtag` the consent manager calls. */
+const consentDefaultScript = `window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{
+  ad_storage:'denied',
+  ad_user_data:'denied',
+  ad_personalization:'denied',
+  analytics_storage:'denied',
+  personalization_storage:'denied',
+  functionality_storage:'granted',
+  security_storage:'granted',
+  wait_for_update:500
+});
+gtag('set','ads_data_redaction',true);
+gtag('set','url_passthrough',true);`;
+
 const gtmScript = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -87,6 +106,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preload" as="image" href="/images/exterior-corner.webp" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Consent Mode v2 defaults — keep this above every Google script. */}
+        <script dangerouslySetInnerHTML={{ __html: consentDefaultScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }}

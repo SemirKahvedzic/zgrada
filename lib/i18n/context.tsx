@@ -51,7 +51,12 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const setLocale = useCallback((l: Locale) => {
     setLocaleState(l);
-    if (typeof window !== 'undefined') localStorage.setItem(STORAGE_KEY, l);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(STORAGE_KEY, l);
+      // Lets non-React widgets follow the switcher — the cookie banner is
+      // loaded through GTM and listens for this (see public/cookie-consent).
+      window.dispatchEvent(new CustomEvent('elle:localechange', { detail: l }));
+    }
   }, []);
 
   return (
