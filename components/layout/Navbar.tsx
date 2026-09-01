@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useI18n } from '@/lib/i18n/context';
 import { site } from '@/lib/data/site';
@@ -12,6 +13,10 @@ const sections = ['home', 'about', 'apartments', 'gallery', 'location', 'contact
 
 export function Navbar() {
   const { t } = useI18n();
+  const pathname = usePathname();
+
+  // See Footer: a bare hash only works on the page that owns the sections.
+  const sectionHref = (id: string) => (pathname === '/' ? `#${id}` : `/#${id}`);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -47,7 +52,7 @@ export function Navbar() {
           {links.map((l) => (
             <a
               key={l.id}
-              href={`#${l.id}`}
+              href={sectionHref(l.id)}
               className="link-underline text-sm font-medium opacity-80 transition hover:opacity-100"
             >
               {l.label}
@@ -111,7 +116,7 @@ export function Navbar() {
                 {links.map((l, i) => (
                   <motion.a
                     key={l.id}
-                    href={`#${l.id}`}
+                    href={sectionHref(l.id)}
                     onClick={() => setOpen(false)}
                     className="group flex items-center justify-between rounded-xl px-4 py-3 text-lg font-medium transition hover:bg-faint"
                     initial={{ opacity: 0, x: 16 }}

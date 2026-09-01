@@ -186,7 +186,6 @@ export function AdminDashboard({
                       <th className="p-4 font-medium">Kontakt</th>
                       <th className="p-4 font-medium">Stan</th>
                       <th className="p-4 font-medium">Poruka</th>
-                      <th className="p-4 font-medium">IP</th>
                       <th className="p-4 font-medium"></th>
                     </tr>
                   </thead>
@@ -203,7 +202,6 @@ export function AdminDashboard({
                         </td>
                         <td className="p-4 text-muted">{q.apartmentLabel || '—'}</td>
                         <td className="max-w-xs p-4 text-muted">{q.message || '—'}</td>
-                        <td className="whitespace-nowrap p-4 text-xs text-muted">{q.ip}</td>
                         <td className="p-4">
                           <button
                             onClick={() => deleteInquiry(q.id)}

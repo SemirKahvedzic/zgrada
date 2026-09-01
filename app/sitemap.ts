@@ -13,5 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
+    { url: `${base}/privatnost`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];
 }

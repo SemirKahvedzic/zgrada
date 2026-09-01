@@ -59,7 +59,8 @@
       prompt: {
         description:
           '<p class="elle-title">Kolačići na ovoj stranici</p>' +
-          '<p>Koristimo kolačiće kako bi stranica radila ispravno, te — uz vašu saglasnost — za analitiku i marketing. Sami birate šta dopuštate.</p>',
+          '<p>Koristimo kolačiće kako bi stranica radila ispravno, te — uz vašu saglasnost — za analitiku i marketing. Sami birate šta dopuštate. ' +
+          '<a href="/privatnost">Više u politici privatnosti.</a></p>',
         acceptAllButtonText: 'Prihvati sve',
         acceptAllButtonAccessibleLabel: 'Prihvati sve kolačiće',
         rejectNonEssentialButtonText: 'Samo neophodni',
@@ -70,7 +71,8 @@
       preferences: {
         title: 'Postavke kolačića',
         description:
-          '<p>Vaša privatnost nam je važna. Odaberite koje kategorije kolačića dopuštate — izbor vrijedi za cijelu stranicu i možete ga promijeniti u svakom trenutku.</p>',
+          '<p>Vaša privatnost nam je važna. Odaberite koje kategorije kolačića dopuštate — izbor vrijedi za cijelu stranicu i možete ga promijeniti u svakom trenutku. ' +
+          '<a href="/privatnost">Politika privatnosti i kolačića.</a></p>',
         saveButtonText: 'Sačuvaj i zatvori',
         saveButtonAccessibleLabel: 'Sačuvaj postavke kolačića',
         closeLabel: 'Zatvori postavke kolačića',
@@ -99,7 +101,8 @@
       prompt: {
         description:
           '<p class="elle-title">Cookies on this site</p>' +
-          '<p>We use cookies to keep the site working and — with your consent — for analytics and marketing. You decide what you allow.</p>',
+          '<p>We use cookies to keep the site working and — with your consent — for analytics and marketing. You decide what you allow. ' +
+          '<a href="/privatnost">More in our privacy policy.</a></p>',
         acceptAllButtonText: 'Accept all',
         acceptAllButtonAccessibleLabel: 'Accept all cookies',
         rejectNonEssentialButtonText: 'Essential only',
@@ -110,7 +113,8 @@
       preferences: {
         title: 'Cookie preferences',
         description:
-          '<p>Your privacy matters to us. Choose which categories of cookies you allow — your choice applies across the site and can be changed at any time.</p>',
+          '<p>Your privacy matters to us. Choose which categories of cookies you allow — your choice applies across the site and can be changed at any time. ' +
+          '<a href="/privatnost">Privacy and cookie policy.</a></p>',
         saveButtonText: 'Save and close',
         saveButtonAccessibleLabel: 'Save your cookie preferences',
         closeLabel: 'Close cookie preferences',
@@ -139,7 +143,8 @@
       prompt: {
         description:
           '<p class="elle-title">Cookies auf dieser Website</p>' +
-          '<p>Wir verwenden Cookies, damit die Website funktioniert und — mit Ihrer Zustimmung — für Analyse und Marketing. Sie entscheiden, was Sie erlauben.</p>',
+          '<p>Wir verwenden Cookies, damit die Website funktioniert und — mit Ihrer Zustimmung — für Analyse und Marketing. Sie entscheiden, was Sie erlauben. ' +
+          '<a href="/privatnost">Mehr in der Datenschutzerklärung.</a></p>',
         acceptAllButtonText: 'Alle akzeptieren',
         acceptAllButtonAccessibleLabel: 'Alle Cookies akzeptieren',
         rejectNonEssentialButtonText: 'Nur notwendige',
@@ -150,7 +155,8 @@
       preferences: {
         title: 'Cookie-Einstellungen',
         description:
-          '<p>Ihre Privatsphäre ist uns wichtig. Wählen Sie, welche Cookie-Kategorien Sie zulassen — die Auswahl gilt für die ganze Website und kann jederzeit geändert werden.</p>',
+          '<p>Ihre Privatsphäre ist uns wichtig. Wählen Sie, welche Cookie-Kategorien Sie zulassen — die Auswahl gilt für die ganze Website und kann jederzeit geändert werden. ' +
+          '<a href="/privatnost">Datenschutz- und Cookie-Richtlinie.</a></p>',
         saveButtonText: 'Speichern und schließen',
         saveButtonAccessibleLabel: 'Cookie-Einstellungen speichern',
         closeLabel: 'Cookie-Einstellungen schließen',

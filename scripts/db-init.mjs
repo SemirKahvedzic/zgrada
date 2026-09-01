@@ -25,8 +25,6 @@ await sql`
     apartment       text,
     apartment_label text,
     message         text,
-    ip              text,
-    user_agent      text,
     created_at      timestamptz NOT NULL DEFAULT now()
   )
 `;
@@ -46,6 +44,12 @@ await sql`
   )
 `;
 // Bring pre-existing tables up to date (idempotent).
+//
+// IP address and user agent are no longer collected (see /privatnost). Drop the
+// columns so the values already stored are actually deleted, not just hidden.
+await sql`ALTER TABLE inquiries DROP COLUMN IF EXISTS ip`;
+await sql`ALTER TABLE inquiries DROP COLUMN IF EXISTS user_agent`;
+
 await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS price_km integer`;
 await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS price_per_m2_km double precision`;
 await sql`ALTER TABLE apartment_overrides ADD COLUMN IF NOT EXISTS price_km_manual integer`;

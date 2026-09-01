@@ -13,7 +13,6 @@ const COLUMNS: { key: keyof Inquiry; label: string }[] = [
   { key: 'email', label: 'Email' },
   { key: 'apartmentLabel', label: 'Stan' },
   { key: 'message', label: 'Poruka' },
-  { key: 'ip', label: 'IP adresa' },
 ];
 
 function csvEscape(v: string): string {

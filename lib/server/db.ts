@@ -40,8 +40,6 @@ export function ensureSchema(): Promise<void> {
           apartment       text,
           apartment_label text,
           message         text,
-          ip              text,
-          user_agent      text,
           created_at      timestamptz NOT NULL DEFAULT now()
         )
       `;

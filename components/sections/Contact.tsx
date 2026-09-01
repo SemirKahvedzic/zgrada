@@ -180,7 +180,25 @@ export function Contact() {
                 onChange={(e) => set('consent', e.target.checked)}
                 className="mt-0.5 h-5 w-5 shrink-0 rounded border-mute accent-gold"
               />
-              <span className={errors.consent ? 'text-red-500' : 'text-muted'}>{t.contact.consent}</span>
+              <span className={errors.consent ? 'text-red-500' : 'text-muted'}>
+                {t.contact.consent.split('{link}').flatMap((part, i) =>
+                  i === 0
+                    ? [part]
+                    : [
+                        <a
+                          key="link"
+                          href="/privatnost"
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="link-underline text-gold"
+                        >
+                          {t.contact.consentLink}
+                        </a>,
+                        part,
+                      ]
+                )}
+              </span>
             </label>
 
             <button type="submit" disabled={status === 'sending'} className="btn-primary mt-6 w-full text-sm disabled:opacity-60">

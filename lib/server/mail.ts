@@ -53,8 +53,6 @@ export function inquiryEmailHtml(inq: Inquiry, dateStr: string, timeStr: string)
       ${row('Stan od interesa', inq.apartmentLabel)}
       ${row('Datum', dateStr)}
       ${row('Vrijeme', timeStr)}
-      ${row('IP adresa', inq.ip)}
-      ${row('Uređaj', inq.userAgent)}
     </table>
     ${inq.message ? `<div style="margin-top:20px;padding:16px;background:#f6f3ec;border-radius:12px;"><div style="font-size:12px;color:#888;margin-bottom:6px;">Poruka</div><div style="font-size:14px;color:${INK};line-height:1.6;">${esc(inq.message)}</div></div>` : ''}
     <div style="margin-top:24px;text-align:center;">

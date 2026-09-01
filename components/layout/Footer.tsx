@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useI18n } from '@/lib/i18n/context';
 import { site } from '@/lib/data/site';
 import { Logo } from './Logo';
@@ -10,7 +11,12 @@ const navIds = ['about', 'apartments', 'gallery', 'location', 'contact'] as cons
 
 export function Footer() {
   const { t } = useI18n();
+  const pathname = usePathname();
   const year = 2026;
+
+  // On a subpage a bare "#about" goes nowhere — prefix the route. On the home
+  // page keep the bare hash so it stays a smooth in-page scroll.
+  const sectionHref = (id: string) => (pathname === '/' ? `#${id}` : `/#${id}`);
 
   return (
     <footer className="border-t border-hair bg-[var(--bg-soft)]">
@@ -31,7 +37,7 @@ export function Footer() {
           <ul className="flex flex-col gap-3 text-sm text-muted">
             {navIds.map((id) => (
               <li key={id}>
-                <a href={`#${id}`} className="link-underline transition hover:text-current">{t.nav[id]}</a>
+                <a href={sectionHref(id)} className="link-underline transition hover:text-current">{t.nav[id]}</a>
               </li>
             ))}
           </ul>
@@ -63,6 +69,9 @@ export function Footer() {
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-muted sm:flex-row">
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <span>© {year} {site.brand} {site.brandSuffix}. {t.footer.rights}</span>
+            <a href="/privatnost" className="link-underline font-semibold text-current transition hover:text-gold">
+              {t.footer.privacy}
+            </a>
             <CookieSettingsLink />
           </p>
           <p>{t.footer.builtBy} <span className="font-semibold text-current">{site.investor}</span></p>

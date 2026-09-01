@@ -166,9 +166,12 @@ deploy.
   The library shows it only after a first choice has been made, and hides it
   while the dialog is open — so it never collides with the banner, which uses
   the same corner.
-- The footer **Cookie postavke** link is kept as a second entry point; both call
-  `window.elleCookiePreferences()`. Drop `<CookieSettingsLink />` from
-  `components/layout/Footer.tsx` if the icon alone is enough.
+- The footer **Cookie postavke** link is kept as a second entry point, as is a
+  button at the bottom of `/privatnost`; all three call
+  `window.elleCookiePreferences()`.
+- Both the banner and the preferences dialog link to `/privatnost` — consent is
+  only valid if it is informed, so the policy has to be reachable *before* the
+  visitor chooses.
 - Silktide's own logo and its "get this banner for free" credit link are
   removed and replaced with the ELLE wordmark (`brandBanner` / `brandModal` in
   `elle-consent.js`, plus a `display:none` safety net in the stylesheet so

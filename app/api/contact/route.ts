@@ -8,12 +8,6 @@ const LOCALES: Locale[] = ['bs', 'en', 'de'];
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-function clientIp(req: NextRequest): string {
-  const xff = req.headers.get('x-forwarded-for');
-  if (xff) return xff.split(',')[0].trim();
-  return req.headers.get('x-real-ip') || 'unknown';
-}
-
 function genId(): string {
   return `inq_${Date.now().toString(36)}_${Math.round(performance.now()).toString(36)}`;
 }
@@ -41,8 +35,6 @@ export async function POST(req: NextRequest) {
       apartment: String(apartment ?? '').slice(0, 60),
       apartmentLabel: String(apartmentLabel ?? '').slice(0, 120),
       message: String(message ?? '').slice(0, 2000),
-      ip: clientIp(req),
-      userAgent: (req.headers.get('user-agent') || 'unknown').slice(0, 200),
       createdAt: new Date().toISOString(),
     };
 
