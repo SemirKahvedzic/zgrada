@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useI18n } from '@/lib/i18n/context';
@@ -21,6 +21,7 @@ export function Navbar() {
 
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   // Only the home page has a dark hero behind the header to sit on.
   const solid = scrolled || !onHome;
@@ -32,10 +33,34 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Lock the page behind the drawer. globals.css puts overflow-x on <html>, so
+  // <html> is the scroller and body's overflow never propagates to the viewport
+  // — locking body alone left the page scrollable under the open menu.
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return;
+
+    const html = document.documentElement;
+    const body = document.body;
+    const prev = { html: html.style.overflow, body: body.style.overflow, pad: body.style.paddingRight };
+    const gutter = window.innerWidth - html.clientWidth;
+
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    // Where the scrollbar takes real width, pad it back so the page doesn't jump.
+    if (gutter > 0) body.style.paddingRight = `${gutter}px`;
+
+    // iOS keeps panning the page on touch whatever overflow says, so swallow
+    // any drag that isn't inside the drawer itself.
+    const blockTouch = (e: TouchEvent) => {
+      if (!drawerRef.current?.contains(e.target as Node)) e.preventDefault();
+    };
+    document.addEventListener('touchmove', blockTouch, { passive: false });
+
     return () => {
-      document.body.style.overflow = '';
+      html.style.overflow = prev.html;
+      body.style.overflow = prev.body;
+      body.style.paddingRight = prev.pad;
+      document.removeEventListener('touchmove', blockTouch);
     };
   }, [open]);
 
@@ -98,7 +123,8 @@ export function Navbar() {
           >
             <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
             <motion.div
-              className="absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col bg-cream text-ink shadow-card dark:bg-ink dark:text-cream"
+              ref={drawerRef}
+              className="absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col overscroll-contain bg-cream text-ink shadow-card dark:bg-ink dark:text-cream"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -106,7 +132,7 @@ export function Navbar() {
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-hair px-6 py-5">
-                <Logo />
+                <Logo onClick={() => setOpen(false)} />
                 <button
                   onClick={() => setOpen(false)}
                   aria-label={t.common.close}
@@ -117,7 +143,7 @@ export function Navbar() {
               </div>
 
               {/* Links */}
-              <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-6">
+              <nav className="flex flex-1 flex-col gap-1 overflow-y-auto overscroll-contain px-4 py-6">
                 {links.map((l, i) => (
                   <motion.a
                     key={l.id}
