@@ -74,6 +74,7 @@
         saveButtonText: 'Sačuvaj i zatvori',
         saveButtonAccessibleLabel: 'Sačuvaj postavke kolačića',
         closeLabel: 'Zatvori postavke kolačića',
+        iconTitle: 'Postavke kolačića',
       },
     },
 
@@ -113,6 +114,7 @@
         saveButtonText: 'Save and close',
         saveButtonAccessibleLabel: 'Save your cookie preferences',
         closeLabel: 'Close cookie preferences',
+        iconTitle: 'Cookie preferences',
       },
     },
 
@@ -152,6 +154,7 @@
         saveButtonText: 'Speichern und schließen',
         saveButtonAccessibleLabel: 'Cookie-Einstellungen speichern',
         closeLabel: 'Cookie-Einstellungen schließen',
+        iconTitle: 'Cookie-Einstellungen',
       },
     },
   };
@@ -334,6 +337,12 @@
     if (instance && !dialogIsOpen(instance)) instance.hideBackdrop();
   }
 
+  /* The floating icon is built at init(), with an English title hardcoded. */
+  function decorateIcon() {
+    var icon = document.getElementById('stcm-icon');
+    if (icon) icon.title = activeText.preferences.iconTitle;
+  }
+
   /* The GTM tag appends the stylesheets and the library together, so the
      library can be ready first and flash an unstyled banner. Wait for the
      theme to parse — but never longer than a moment. */
@@ -384,6 +393,7 @@
     var locale = event && event.detail;
     if (!TEXT[locale]) return;
     cmp.update(buildConfig(locale));
+    decorateIcon();
   });
 
   whenThemeReady(function () {
@@ -391,12 +401,14 @@
 
     if (patchInstance()) {
       hideBannerBackdrop();
+      decorateIcon();
     } else {
       document.addEventListener(
         'DOMContentLoaded',
         function () {
           patchInstance();
           hideBannerBackdrop();
+          decorateIcon();
         },
         { once: true }
       );

@@ -127,8 +127,9 @@ denied.
 4. Reload → the banner stays away, the update fires again from storage.
 5. To test again from scratch: `silktideConsentManager.resetConsent()` in the
    console (or clear the `stcm_*` keys in localStorage).
-6. Footer → **Cookie postavke** reopens the dialog. The link is hidden when the
-   banner failed to load.
+6. After choosing, the cookie icon appears bottom-left and reopens the dialog;
+   so does the footer **Cookie postavke** link. Both are absent when the banner
+   failed to load.
 
 ## 6. Known trade-off
 
@@ -152,9 +153,15 @@ deploy.
   controls do not fit on one line in a 420px banner.
 - *Prihvati sve* and *Samo neophodni* are the same size — the reject option must
   not be harder to find than accept.
-- The floating cookie icon is hidden (one rule near the end of
-  `elle-theme.css`); consent is reopened from the footer link instead. Delete
-  that rule to bring the icon back.
+- A floating cookie icon sits **bottom-left**, sized and spaced to mirror the
+  Viber/WhatsApp stack on the right (48px, 20/16px from the edges; 56px and
+  32/32px from 1024px up). Surface background, gold glyph, fills gold on hover.
+  The library shows it only after a first choice has been made, and hides it
+  while the dialog is open — so it never collides with the banner, which uses
+  the same corner.
+- The footer **Cookie postavke** link is kept as a second entry point; both call
+  `window.elleCookiePreferences()`. Drop `<CookieSettingsLink />` from
+  `components/layout/Footer.tsx` if the icon alone is enough.
 - Silktide's own logo and its "get this banner for free" credit link are
   removed and replaced with the ELLE wordmark (`brandBanner` / `brandModal` in
   `elle-consent.js`, plus a `display:none` safety net in the stylesheet so

@@ -472,13 +472,53 @@
 }
 
 /* --------------------------------
-   Floating cookie icon
-   Hidden: consent is reopened from the "Cookie postavke" link in the footer,
-   and the bottom corners already hold the Viber/WhatsApp buttons.
-   Delete this rule to bring the floating icon back.
+   Floating cookie icon — bottom-left, mirroring the Viber/WhatsApp stack on
+   the right. The library shows it only once a choice has been made, and hides
+   it again while the dialog is open, so it never collides with the banner.
+   Sized and spaced to match components/widgets/FloatingActions.tsx.
 -------------------------------- */
 #stcm-icon {
-  display: none !important;
+  bottom: 20px;
+  left: 16px;
+  width: 48px;
+  height: 48px;
+  background-color: var(--backgroundColor);
+  border: 1px solid var(--elleBorderStrong);
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#stcm-icon:hover {
+  background-color: #c2a065;
+  border-color: #c2a065;
+  transform: scale(1.06);
+  box-shadow: 0 14px 40px -12px rgba(194, 160, 101, 0.5);
+}
+
+#stcm-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: #c2a065;
+  transition: fill 0.3s ease;
+}
+
+#stcm-icon:hover svg {
+  fill: #16140f;
+}
+
+@media (min-width: 1024px) {
+  #stcm-icon {
+    bottom: 32px;
+    left: 32px;
+    width: 56px;
+    height: 56px;
+  }
+
+  #stcm-icon svg {
+    width: 24px;
+    height: 24px;
+  }
 }
 
 /* --------------------------------
