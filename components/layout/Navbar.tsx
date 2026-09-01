@@ -16,9 +16,14 @@ export function Navbar() {
   const pathname = usePathname();
 
   // See Footer: a bare hash only works on the page that owns the sections.
-  const sectionHref = (id: string) => (pathname === '/' ? `#${id}` : `/#${id}`);
+  const onHome = pathname === '/';
+  const sectionHref = (id: string) => (onHome ? `#${id}` : `/#${id}`);
+
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  // Only the home page has a dark hero behind the header to sit on.
+  const solid = scrolled || !onHome;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -40,7 +45,7 @@ export function Navbar() {
     <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled
+        solid
           ? 'border-b border-hair bg-[var(--bg)]/80 py-3 text-[var(--fg)] backdrop-blur-xl'
           : 'py-5 text-cream'
       }`}
@@ -62,14 +67,14 @@ export function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <LangThemeControls />
-          <a href="#contact" className="btn-primary px-5 py-2.5 text-xs">
+          <a href={sectionHref('contact')} className="btn-primary px-5 py-2.5 text-xs">
             {t.nav.cta}
           </a>
         </div>
 
         {/* Mobile */}
         <div className="flex items-center gap-2 lg:hidden">
-          <a href="#contact" className="btn-primary px-4 py-2 text-xs">
+          <a href={sectionHref('contact')} className="btn-primary px-4 py-2 text-xs">
             {t.nav.cta}
           </a>
           <button
@@ -142,7 +147,7 @@ export function Navbar() {
                 >
                   <Icon name="phone" size={15} /> {site.phone}
                 </a>
-                <a href="#contact" onClick={() => setOpen(false)} className="btn-primary w-full">
+                <a href={sectionHref('contact')} onClick={() => setOpen(false)} className="btn-primary w-full">
                   {t.nav.cta}
                   <Icon name="arrow-right" size={16} />
                 </a>
