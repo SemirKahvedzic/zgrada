@@ -12,9 +12,8 @@ function normalizeUrl(raw?: string): string {
 }
 
 export const site = {
-  brand: 'ELLE',
-  brandSuffix: 'RESIDENCE',
-  agency: 'ELLE Residence',
+  brand: 'ELLA',
+  agency: 'Ella',
   agencyTagline: 'Agencija za nekretnine',
   investor: 'Adis Šabotić',
   phone: '+387 61 290 182',

@@ -83,7 +83,7 @@ export async function purgeExpiredInquiries(): Promise<void> {
       await fs.writeFile(FILE, JSON.stringify(kept, null, 2), 'utf8');
     }
   } catch (err) {
-    console.error('[ELLE] Inquiry retention purge failed (non-fatal):', err);
+    console.error('[ELLA] Inquiry retention purge failed (non-fatal):', err);
   }
 }
 

@@ -120,7 +120,7 @@ export function GalleryManager() {
           <input
             value={alt}
             onChange={(e) => setAlt(e.target.value)}
-            placeholder="npr. ELLE Residence — pogled na fasadu"
+            placeholder="npr. Ella — pogled na fasadu"
             className="w-full rounded-lg border border-mute bg-transparent px-3 py-2 text-sm focus:border-gold focus:outline-none"
           />
         </label>

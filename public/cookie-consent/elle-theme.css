@@ -1,5 +1,5 @@
 /*
-  ELLE Residence — theme overrides for Silktide Consent Manager v2.0.1
+  Ella — theme overrides for Silktide Consent Manager v2.0.1
   Load AFTER silktide-consent-manager.css.
 
   Maps the CMP onto the site design system: gold accent (#C2A065), cream/ink
@@ -136,13 +136,13 @@
   opacity: 0.75;
 }
 
-/* Vendor branding, replaced by the ELLE wordmark in elle-consent.js. */
+/* Vendor branding, replaced by the Ella wordmark in elle-consent.js. */
 #stcm-banner a.stcm-logo,
 #stcm-modal footer a.stcm-credit-link {
   display: none !important;
 }
 
-/* ELLE wordmark — same construction as components/layout/Logo.tsx. */
+/* Ella wordmark — same construction as components/layout/Logo.tsx. */
 #stcm-wrapper .elle-brand {
   display: flex;
   flex-direction: column;
@@ -156,16 +156,6 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   color: #c2a065;
-}
-
-#stcm-wrapper .elle-brand-sub {
-  margin-top: 3px;
-  font-size: 8px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.5em;
-  color: var(--textColor);
-  opacity: 0.7;
 }
 
 #stcm-banner .elle-brand {

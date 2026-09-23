@@ -110,7 +110,7 @@ export function AdminDashboard({
       <header className="sticky top-0 z-10 border-b border-hair bg-[var(--bg)]/90 backdrop-blur-xl">
         <div className="container-x flex items-center justify-between py-4">
           <div className="flex items-baseline gap-2">
-            <span className="font-display text-2xl font-semibold tracking-[0.2em] text-gold">ELLE</span>
+            <span className="font-display text-2xl font-semibold tracking-[0.2em] text-gold">ELLA</span>
             <span className="text-xs uppercase tracking-[0.3em] text-muted">Admin</span>
           </div>
           <div className="flex items-center gap-2">

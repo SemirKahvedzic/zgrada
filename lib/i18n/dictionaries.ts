@@ -11,7 +11,7 @@ type Dict = typeof bs;
 
 export const bs = {
   meta: {
-    title: 'ELLE Residence — Luksuzni stanovi u Doglodima, Sarajevo',
+    title: 'Ella — Luksuzni stanovi u Doglodima, Sarajevo',
   },
   nav: {
     home: 'Početna',
@@ -36,8 +36,8 @@ export const bs = {
   about: {
     eyebrow: 'O projektu',
     title: 'Kupujete za život. Dobijate investiciju.',
-    lead: 'ELLE Residence predstavlja spoj moderne arhitekture, kvalitetne gradnje i dugoročne vrijednosti — ekskluzivna kolekcija stanova dizajnirana za one koji traže više.',
-    body: 'Smješteno u mirnom naselju Doglodi, na samo nekoliko minuta od centra Sarajeva, ELLE Residence donosi promišljene rasporede, velike staklene površine i prostrane balkone. Svaki detalj je pažljivo odabran kako bi vaš dom bio jednako lijep koliko i funkcionalan.',
+    lead: 'Ella predstavlja spoj moderne arhitekture, kvalitetne gradnje i dugoročne vrijednosti — ekskluzivna kolekcija stanova dizajnirana za one koji traže više.',
+    body: 'Smješteno u mirnom naselju Doglodi, na samo nekoliko minuta od centra Sarajeva, Ella donosi promišljene rasporede, velike staklene površine i prostrane balkone. Svaki detalj je pažljivo odabran kako bi vaš dom bio jednako lijep koliko i funkcionalan.',
     features: {
       premium: { title: 'Premium gradnja', desc: 'Vrhunski materijali i izrada provjerenih izvođača.' },
       energy: { title: 'Energetska efikasnost', desc: 'Niska režija zahvaljujući savremenoj izolaciji i stolariji.' },
@@ -52,7 +52,7 @@ export const bs = {
   gallery: {
     eyebrow: 'Galerija',
     title: 'Prostor u kojem počinje vaš novi život.',
-    lead: 'Eksterijer, enterijer, renderi i pogledi — pogledajte svaki detalj ELLE Residence projekta.',
+    lead: 'Eksterijer, enterijer, renderi i pogledi — pogledajte svaki detalj projekta Ella.',
     filters: {
       all: 'Sve',
       exterior: 'Eksterijer',
@@ -112,7 +112,7 @@ export const bs = {
     },
   },
   why: {
-    eyebrow: 'Zašto ELLE Residence',
+    eyebrow: 'Zašto Ella',
     title: 'Razlozi zbog kojih ćete se zaljubiti.',
     lead: 'Više od stana — pažljivo osmišljen životni standard.',
   },
@@ -171,7 +171,7 @@ export const bs = {
     callUs: 'Pozovite nas',
     orCall: 'ili nas pozovite',
     successTitle: 'Upit uspješno poslan!',
-    successBody: 'Hvala na interesovanju za ELLE Residence. Naš tim će vas kontaktirati uskoro.',
+    successBody: 'Hvala na interesovanju za Ellu. Naš tim će vas kontaktirati uskoro.',
     successClose: 'Zatvori',
     errorTitle: 'Greška pri slanju',
     errorBody: 'Nešto je pošlo po zlu. Pokušajte ponovo ili nas pozovite direktno.',
@@ -207,7 +207,7 @@ export const bs = {
 };
 
 export const en: Dict = {
-  meta: { title: 'ELLE Residence — Luxury apartments in Doglodi, Sarajevo' },
+  meta: { title: 'Ella — Luxury apartments in Doglodi, Sarajevo' },
   nav: { home: 'Home', about: 'Project', apartments: 'Apartments', gallery: 'Gallery', location: 'Location', contact: 'Contact', cta: 'Request offer' },
   hero: {
     badge: 'New apartment collection · Doglodi, Sarajevo',
@@ -221,8 +221,8 @@ export const en: Dict = {
   about: {
     eyebrow: 'The project',
     title: 'Buy for life. Gain an investment.',
-    lead: 'ELLE Residence blends modern architecture, premium construction and long-term value — an exclusive collection of apartments designed for those who want more.',
-    body: 'Set in the quiet Doglodi neighbourhood, just minutes from the centre of Sarajevo, ELLE Residence offers thoughtful layouts, large glazed surfaces and spacious balconies. Every detail is carefully chosen so your home is as beautiful as it is functional.',
+    lead: 'Ella blends modern architecture, premium construction and long-term value — an exclusive collection of apartments designed for those who want more.',
+    body: 'Set in the quiet Doglodi neighbourhood, just minutes from the centre of Sarajevo, Ella offers thoughtful layouts, large glazed surfaces and spacious balconies. Every detail is carefully chosen so your home is as beautiful as it is functional.',
     features: {
       premium: { title: 'Premium construction', desc: 'Top-grade materials and trusted contractors.' },
       energy: { title: 'Energy efficiency', desc: 'Low running costs thanks to modern insulation and joinery.' },
@@ -236,7 +236,7 @@ export const en: Dict = {
   },
   gallery: {
     eyebrow: 'Gallery', title: 'Where your new life begins.',
-    lead: 'Exterior, interior, renders and views — explore every detail of ELLE Residence.',
+    lead: 'Exterior, interior, renders and views — explore every detail of Ella.',
     filters: { all: 'All', exterior: 'Exterior', interior: 'Interior', render: 'Renders', view: 'Views', garage: 'Parking', common: 'Common areas' },
     open: 'Open',
     seeMore: 'See more',
@@ -258,7 +258,7 @@ export const en: Dict = {
     directions: 'Open in Google Maps',
     points: { school: 'School', kindergarten: 'Kindergarten', market: 'Supermarket', pharmacy: 'Pharmacy', hospital: 'Hospital', bus: 'Bus stop', center: 'City centre', airport: 'Airport' },
   },
-  why: { eyebrow: 'Why ELLE Residence', title: 'Reasons you will fall in love.', lead: 'More than an apartment — a carefully crafted standard of living.' },
+  why: { eyebrow: 'Why Ella', title: 'Reasons you will fall in love.', lead: 'More than an apartment — a carefully crafted standard of living.' },
   testimonials: {
     eyebrow: 'Experiences', title: 'Trusted by our buyers.',
     roles: { buyer: 'Apartment buyer', investor: 'Investor', family: 'Young family' },
@@ -298,7 +298,7 @@ export const en: Dict = {
     consent: 'I agree to the {link}.', consentLink: 'privacy policy',
     submit: 'Send inquiry', sending: 'Sending…',
     callUs: 'Call us', orCall: 'or call us',
-    successTitle: 'Inquiry sent successfully!', successBody: 'Thank you for your interest in ELLE Residence. Our team will contact you soon.',
+    successTitle: 'Inquiry sent successfully!', successBody: 'Thank you for your interest in Ella. Our team will contact you soon.',
     successClose: 'Close', errorTitle: 'Sending failed', errorBody: 'Something went wrong. Please try again or call us directly.',
     required: 'Required field', invalidEmail: 'Enter a valid email address', mustConsent: 'You must accept the privacy policy',
   },
@@ -315,7 +315,7 @@ export const en: Dict = {
 };
 
 export const de: Dict = {
-  meta: { title: 'ELLE Residence — Luxuswohnungen in Doglodi, Sarajevo' },
+  meta: { title: 'Ella — Luxuswohnungen in Doglodi, Sarajevo' },
   nav: { home: 'Start', about: 'Projekt', apartments: 'Wohnungen', gallery: 'Galerie', location: 'Lage', contact: 'Kontakt', cta: 'Angebot anfragen' },
   hero: {
     badge: 'Neue Wohnungskollektion · Doglodi, Sarajevo',
@@ -326,8 +326,8 @@ export const de: Dict = {
   },
   about: {
     eyebrow: 'Das Projekt', title: 'Fürs Leben kaufen. Eine Investition gewinnen.',
-    lead: 'ELLE Residence verbindet moderne Architektur, hochwertige Bauweise und langfristigen Wert — eine exklusive Wohnungskollektion für alle, die mehr wollen.',
-    body: 'Im ruhigen Viertel Doglodi, nur wenige Minuten vom Zentrum Sarajevos entfernt, bietet ELLE Residence durchdachte Grundrisse, große Glasflächen und geräumige Balkone. Jedes Detail ist sorgfältig gewählt, damit Ihr Zuhause ebenso schön wie funktional ist.',
+    lead: 'Ella verbindet moderne Architektur, hochwertige Bauweise und langfristigen Wert — eine exklusive Wohnungskollektion für alle, die mehr wollen.',
+    body: 'Im ruhigen Viertel Doglodi, nur wenige Minuten vom Zentrum Sarajevos entfernt, bietet Ella durchdachte Grundrisse, große Glasflächen und geräumige Balkone. Jedes Detail ist sorgfältig gewählt, damit Ihr Zuhause ebenso schön wie funktional ist.',
     features: {
       premium: { title: 'Premium-Bauweise', desc: 'Hochwertige Materialien und geprüfte Auftragnehmer.' },
       energy: { title: 'Energieeffizienz', desc: 'Niedrige Betriebskosten dank moderner Dämmung und Fenster.' },
@@ -341,7 +341,7 @@ export const de: Dict = {
   },
   gallery: {
     eyebrow: 'Galerie', title: 'Wo Ihr neues Leben beginnt.',
-    lead: 'Außen, innen, Renderings und Ausblicke — entdecken Sie jedes Detail von ELLE Residence.',
+    lead: 'Außen, innen, Renderings und Ausblicke — entdecken Sie jedes Detail von Ella.',
     filters: { all: 'Alle', exterior: 'Außen', interior: 'Innen', render: 'Renderings', view: 'Ausblicke', garage: 'Parken', common: 'Gemeinschaft' },
     open: 'Öffnen',
     seeMore: 'Mehr anzeigen',
@@ -363,7 +363,7 @@ export const de: Dict = {
     directions: 'In Google Maps öffnen',
     points: { school: 'Schule', kindergarten: 'Kindergarten', market: 'Supermarkt', pharmacy: 'Apotheke', hospital: 'Krankenhaus', bus: 'Bushaltestelle', center: 'Stadtzentrum', airport: 'Flughafen' },
   },
-  why: { eyebrow: 'Warum ELLE Residence', title: 'Gründe, sich zu verlieben.', lead: 'Mehr als eine Wohnung — ein sorgfältig gestalteter Lebensstandard.' },
+  why: { eyebrow: 'Warum Ella', title: 'Gründe, sich zu verlieben.', lead: 'Mehr als eine Wohnung — ein sorgfältig gestalteter Lebensstandard.' },
   testimonials: {
     eyebrow: 'Erfahrungen', title: 'Vertraut von unseren Käufern.',
     roles: { buyer: 'Wohnungskäufer', investor: 'Investor', family: 'Junge Familie' },
@@ -403,7 +403,7 @@ export const de: Dict = {
     consent: 'Ich stimme der {link} zu.', consentLink: 'Datenschutzerklärung',
     submit: 'Anfrage senden', sending: 'Senden…',
     callUs: 'Rufen Sie uns an', orCall: 'oder rufen Sie an',
-    successTitle: 'Anfrage erfolgreich gesendet!', successBody: 'Vielen Dank für Ihr Interesse an ELLE Residence. Unser Team meldet sich bald.',
+    successTitle: 'Anfrage erfolgreich gesendet!', successBody: 'Vielen Dank für Ihr Interesse an Ella. Unser Team meldet sich bald.',
     successClose: 'Schließen', errorTitle: 'Senden fehlgeschlagen', errorBody: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder rufen Sie uns direkt an.',
     required: 'Pflichtfeld', invalidEmail: 'Geben Sie eine gültige E-Mail-Adresse ein', mustConsent: 'Sie müssen die Datenschutzerklärung akzeptieren',
   },

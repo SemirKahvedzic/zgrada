@@ -89,9 +89,9 @@ await sql`CREATE INDEX IF NOT EXISTS apartment_images_apartment_idx ON apartment
 const galleryCount = await sql`SELECT count(*)::int AS n FROM gallery_images`;
 if (galleryCount[0].n === 0) {
   const seed = [
-    { file: 'public/images/exterior-corner.webp', category: 'exterior', alt: 'ELLE Residence — pogled na ugao zgrade' },
-    { file: 'public/images/exterior-front.webp', category: 'render', alt: 'ELLE Residence — prednja fasada' },
-    { file: 'public/images/exterior-parking.webp', category: 'garage', alt: 'ELLE Residence — privatni parking' },
+    { file: 'public/images/exterior-corner.webp', category: 'exterior', alt: 'Ella — pogled na ugao zgrade' },
+    { file: 'public/images/exterior-front.webp', category: 'render', alt: 'Ella — prednja fasada' },
+    { file: 'public/images/exterior-parking.webp', category: 'garage', alt: 'Ella — privatni parking' },
   ];
   let order = 1;
   for (const s of seed) {

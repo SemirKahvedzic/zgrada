@@ -1,5 +1,5 @@
 /*
-  ELLE Residence — cookie consent configuration.
+  Ella — cookie consent configuration.
 
   Loaded by the "Cookie banner (Silktide)" Custom HTML tag in GTM, right after
   silktide-consent-manager.js. Keeping the config here (instead of inside the
@@ -53,7 +53,7 @@
         marketing: {
           label: 'Marketing',
           description:
-            '<p>Koriste se za prikaz oglasa ELLE Residence na drugim stranicama i mjerenje uspješnosti kampanja.</p>',
+            '<p>Koriste se za prikaz oglasa Ella na drugim stranicama i mjerenje uspješnosti kampanja.</p>',
         },
       },
       prompt: {
@@ -95,7 +95,7 @@
         marketing: {
           label: 'Marketing',
           description:
-            '<p>Used to show ELLE Residence ads on other sites and to measure how those campaigns perform.</p>',
+            '<p>Used to show Ella ads on other sites and to measure how those campaigns perform.</p>',
         },
       },
       prompt: {
@@ -137,7 +137,7 @@
         marketing: {
           label: 'Marketing',
           description:
-            '<p>Werden verwendet, um ELLE Residence Anzeigen auf anderen Websites zu zeigen und den Erfolg der Kampagnen zu messen.</p>',
+            '<p>Werden verwendet, um Ella Anzeigen auf anderen Websites zu zeigen und den Erfolg der Kampagnen zu messen.</p>',
         },
       },
       prompt: {
@@ -221,13 +221,12 @@
   /* --------------------------------------------------------------
      Branding — the vendor injects its own logo into the banner and a
      credit link into the dialog footer. Both are hidden in elle-theme.css
-     and replaced here with the ELLE wordmark, built the same way as
+     and replaced here with the Ella wordmark, built the same way as
      components/layout/Logo.tsx.
      -------------------------------------------------------------- */
   var BRAND_HTML =
     '<div class="elle-brand" aria-hidden="true">' +
-    '<span class="elle-brand-name">ELLE</span>' +
-    '<span class="elle-brand-sub">RESIDENCE</span>' +
+    '<span class="elle-brand-name">ELLA</span>' +
     '</div>';
 
   function brandBanner() {
@@ -383,7 +382,7 @@
   var cmp = window.silktideConsentManager;
 
   if (!cmp || typeof cmp.init !== 'function') {
-    console.error('ELLE consent: silktide-consent-manager.js did not load.');
+    console.error('Ella consent: silktide-consent-manager.js did not load.');
     return;
   }
 

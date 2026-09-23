@@ -25,7 +25,7 @@ export function buildJsonLd() {
       {
         '@type': 'ApartmentComplex',
         '@id': `${url}/#residence`,
-        name: 'ELLE Residence',
+        name: 'Ella',
         description:
           'Luksuzni stanovi u novoizgrađenoj stambenoj zgradi u Doglodima, Sarajevo. Stanovi od 57,49 m² do 63,14 m².',
         url,

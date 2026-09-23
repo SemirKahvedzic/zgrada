@@ -42,7 +42,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
     title: 'Politika privatnosti i kolačića',
     updated: `Zadnja izmjena: ${UPDATED}`,
     intro: [
-      `Ova stranica objašnjava koje podatke ELLE Residence prikuplja kada posjetite našu web stranicu ili pošaljete upit, zašto ih prikupljamo, koliko dugo ih čuvamo i koja su vaša prava.`,
+      `Ova stranica objašnjava koje podatke Ella prikuplja kada posjetite našu web stranicu ili pošaljete upit, zašto ih prikupljamo, koliko dugo ih čuvamo i koja su vaša prava.`,
       `Kontrolor podataka je investitor projekta: ${contact}. Za svako pitanje ili zahtjev u vezi s vašim podacima pišite nam na ${site.email}.`,
     ],
     blocks: [
@@ -146,7 +146,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
     title: 'Privacy and cookie policy',
     updated: `Last updated: ${UPDATED_EN}`,
     intro: [
-      'This page explains what data ELLE Residence collects when you visit our website or send an enquiry, why we collect it, how long we keep it and what your rights are.',
+      'This page explains what data Ella collects when you visit our website or send an enquiry, why we collect it, how long we keep it and what your rights are.',
       `The data controller is the project investor: ${contact}. For any question or request about your data, write to us at ${site.email}.`,
     ],
     blocks: [
@@ -250,7 +250,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
     title: 'Datenschutz- und Cookie-Richtlinie',
     updated: `Letzte Aktualisierung: ${UPDATED_DE}`,
     intro: [
-      'Diese Seite erklärt, welche Daten ELLE Residence erhebt, wenn Sie unsere Website besuchen oder eine Anfrage senden, warum wir sie erheben, wie lange wir sie speichern und welche Rechte Sie haben.',
+      'Diese Seite erklärt, welche Daten Ella erhebt, wenn Sie unsere Website besuchen oder eine Anfrage senden, warum wir sie erheben, wie lange wir sie speichern und welche Rechte Sie haben.',
       `Verantwortlicher ist der Investor des Projekts: ${contact}. Bei Fragen oder Anliegen zu Ihren Daten schreiben Sie uns an ${site.email}.`,
     ],
     blocks: [

@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
       await addInquiry(inquiry);
       stored = true;
     } catch (err) {
-      console.error('[ELLE] Inquiry persistence failed (non-fatal):', err);
+      console.error('[ELLA] Inquiry persistence failed (non-fatal):', err);
     }
 
     let emailResult = { agencyNotified: false, customerNotified: false } as Awaited<
@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
     try {
       emailResult = await sendInquiryEmails(inquiry, lang);
     } catch (err) {
-      console.error('[ELLE] Email send failed:', err);
+      console.error('[ELLA] Email send failed:', err);
     }
 
     return NextResponse.json({
@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
       stored,
     });
   } catch (err) {
-    console.error('[ELLE] Contact route error:', err);
+    console.error('[ELLA] Contact route error:', err);
     return NextResponse.json({ ok: false, error: 'server-error' }, { status: 500 });
   }
 }

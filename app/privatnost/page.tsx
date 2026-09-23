@@ -7,7 +7,7 @@ import { FloatingActions } from '@/components/widgets/FloatingActions';
 export const metadata: Metadata = {
   title: 'Politika privatnosti i kolačića',
   description:
-    'Koje podatke ELLE Residence prikuplja, zašto, koliko dugo ih čuvamo, kome se prenose i koja su vaša prava. Pregled kolačića i upravljanje pristankom.',
+    'Koje podatke Ella prikuplja, zašto, koliko dugo ih čuvamo, kome se prenose i koja su vaša prava. Pregled kolačića i upravljanje pristankom.',
   alternates: { canonical: '/privatnost' },
 };
 

@@ -19,7 +19,7 @@ const sans = Inter({
   display: 'swap',
 });
 
-const title = 'ELLE Residence — Luksuzni stanovi u Doglodima, Sarajevo';
+const title = 'Ella — Luksuzni stanovi u Doglodima, Sarajevo';
 const description =
   'Luksuzni stanovi za novi početak. Moderan život, sigurna investicija i dom koji ćete voljeti. Stanovi od 57,49 do 63,14 m² u mirnom naselju Doglodi, Sarajevo.';
 
@@ -27,11 +27,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: title,
-    template: '%s — ELLE Residence',
+    template: '%s — Ella',
   },
   description,
   keywords: [
-    'stanovi Sarajevo', 'novogradnja Sarajevo', 'ELLE Residence', 'Doglodi stanovi',
+    'stanovi Sarajevo', 'novogradnja Sarajevo', 'Ella', 'Doglodi stanovi',
     'prodaja stanova', 'luksuzni stanovi', 'nekretnine Sarajevo',
   ],
   authors: [{ name: site.agency }],
@@ -41,11 +41,11 @@ export const metadata: Metadata = {
     locale: 'bs_BA',
     alternateLocale: ['en_US', 'de_DE'],
     url: site.url,
-    siteName: 'ELLE Residence',
+    siteName: 'Ella',
     title,
     description,
     images: [
-      { url: '/og.jpg', width: 1200, height: 630, alt: 'ELLE Residence' },
+      { url: '/og.jpg', width: 1200, height: 630, alt: 'Ella' },
     ],
   },
   twitter: {

@@ -21,7 +21,7 @@ export function Location() {
           <Reveal direction="right" className="overflow-hidden rounded-3xl border border-hair shadow-card">
             <div className="relative aspect-[4/3] w-full lg:aspect-auto lg:h-full">
               <iframe
-                title="ELLE Residence — Doglodi, Sarajevo"
+                title="Ella — Doglodi, Sarajevo"
                 src={site.mapsEmbed}
                 className="absolute inset-0 h-full w-full"
                 loading="lazy"

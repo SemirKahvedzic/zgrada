@@ -68,7 +68,7 @@ export function Footer() {
       <div className="border-t border-hair">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-muted sm:flex-row">
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span>© {year} {site.brand} {site.brandSuffix}. {t.footer.rights}</span>
+            <span>© {year} {site.brand}. {t.footer.rights}</span>
             <a href="/privatnost" className="link-underline font-semibold text-current transition hover:text-gold">
               {t.footer.privacy}
             </a>

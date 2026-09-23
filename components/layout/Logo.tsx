@@ -15,13 +15,10 @@ export function Logo({ className = '', onClick }: { className?: string; onClick?
       href={href}
       onClick={onClick}
       className={`group flex flex-col leading-none ${className}`}
-      aria-label={`${site.brand} ${site.brandSuffix}`}
+      aria-label={site.brand}
     >
       <span className="font-display text-2xl font-semibold tracking-[0.2em] text-gold transition-colors sm:text-[1.7rem]">
         {site.brand}
-      </span>
-      <span className="text-[0.55rem] font-medium uppercase tracking-[0.5em] opacity-70">
-        {site.brandSuffix}
       </span>
     </a>
   );

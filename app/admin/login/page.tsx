@@ -38,8 +38,8 @@ export default function AdminLogin() {
     <main className="grid min-h-screen place-items-center bg-[var(--bg)] px-4">
       <form onSubmit={submit} className="surface w-full max-w-sm rounded-3xl border p-8 shadow-card">
         <div className="mb-8 text-center">
-          <div className="font-display text-3xl font-semibold tracking-[0.2em] text-gold">ELLE</div>
-          <div className="text-[0.6rem] uppercase tracking-[0.5em] text-muted">Residence · Admin</div>
+          <div className="font-display text-3xl font-semibold tracking-[0.2em] text-gold">ELLA</div>
+          <div className="text-[0.6rem] uppercase tracking-[0.5em] text-muted">Admin</div>
         </div>
 
         <label className="mb-4 block">

@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
     return new NextResponse(html, {
       headers: {
         'Content-Type': 'application/vnd.ms-excel; charset=utf-8',
-        'Content-Disposition': `attachment; filename="elle-upiti-${date}.xls"`,
+        'Content-Disposition': `attachment; filename="ella-upiti-${date}.xls"`,
       },
     });
   }
@@ -54,7 +54,7 @@ export async function GET(req: NextRequest) {
   return new NextResponse(csv, {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
-      'Content-Disposition': `attachment; filename="elle-upiti-${date}.csv"`,
+      'Content-Disposition': `attachment; filename="ella-upiti-${date}.csv"`,
     },
   });
 }

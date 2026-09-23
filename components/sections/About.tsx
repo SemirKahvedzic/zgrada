@@ -19,7 +19,7 @@ export function About() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-card">
               <Image
                 src="/images/exterior-front.webp"
-                alt="ELLE Residence — moderna arhitektura"
+                alt="Ella — moderna arhitektura"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 className="object-cover"

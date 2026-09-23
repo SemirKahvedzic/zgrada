@@ -13,7 +13,7 @@ export function FloatingActions() {
   const { t } = useI18n();
 
   const waText = encodeURIComponent(
-    'Zdravo! Zainteresovan/a sam za stanove u ELLE Residence.'
+    'Zdravo! Zainteresovan/a sam za stanove u zgradi Ella.'
   );
 
   /** `viber://` has no web fallback (unlike wa.me), so a visitor without the

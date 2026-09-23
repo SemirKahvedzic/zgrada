@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'ELLE Residence',
-    short_name: 'ELLE',
+    name: 'Ella',
+    short_name: 'ELLA',
     description: 'Luksuzni stanovi u Doglodima, Sarajevo.',
     start_url: '/',
     display: 'standalone',

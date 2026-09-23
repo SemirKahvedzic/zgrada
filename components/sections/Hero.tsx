@@ -34,7 +34,7 @@ export function Hero() {
       <motion.div style={{ y, scale }} className="absolute inset-0 will-change-transform">
         <Image
           src="/images/exterior-corner.webp"
-          alt="ELLE Residence — luksuzna stambena zgrada u Doglodima, Sarajevo"
+          alt="Ella — luksuzna stambena zgrada u Doglodima, Sarajevo"
           fill
           priority
           sizes="100vw"

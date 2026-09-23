@@ -1,5 +1,5 @@
 /**
- * Pricing helpers for ELLE Residence.
+ * Pricing helpers for Ella.
  *
  * Apartments are priced by a PDV-inclusive price per m² in KM. The total
  * apartment price is simply: pricePerM2Km × area, shown in both KM and EUR.

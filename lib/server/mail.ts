@@ -2,6 +2,7 @@ import 'server-only';
 import { Resend } from 'resend';
 import type { Inquiry } from './store';
 import type { Locale } from '@/lib/types';
+import { site } from '@/lib/data/site';
 
 const GOLD = '#C2A065';
 const INK = '#16140F';
@@ -15,15 +16,14 @@ function esc(s: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/** Branded shell shared by every email (ink header + ELLE / RESIDENCE mark). */
+/** Branded shell shared by every email (ink header + ELLA mark). */
 function shell(inner: string, footerNote: string): string {
   return `
   <!doctype html>
   <html><body style="margin:0;background:#f6f3ec;font-family:Arial,Helvetica,sans-serif;">
     <div style="max-width:600px;margin:0 auto;padding:24px;">
       <div style="background:${INK};border-radius:16px 16px 0 0;padding:32px;text-align:center;">
-        <div style="font-size:28px;letter-spacing:6px;color:${GOLD};font-weight:bold;">ELLE</div>
-        <div style="font-size:11px;letter-spacing:8px;color:#cfcabb;margin-top:4px;">RESIDENCE</div>
+        <div style="font-size:28px;letter-spacing:6px;color:${GOLD};font-weight:bold;">ELLA</div>
       </div>
       <div style="background:#ffffff;padding:32px;border-radius:0 0 16px 16px;">
         ${inner}
@@ -59,7 +59,7 @@ export function inquiryEmailHtml(inq: Inquiry, dateStr: string, timeStr: string)
       <a href="tel:${esc(inq.phone)}" style="display:inline-block;background:${GOLD};color:${INK};text-decoration:none;font-weight:bold;padding:12px 28px;border-radius:999px;font-size:14px;">Pozovi ${esc(inq.firstName)}</a>
     </div>`;
 
-  return shell(inner, 'ELLE Residence · Doglodi, Sarajevo');
+  return shell(inner, 'Ella · Doglodi, Sarajevo');
 }
 
 // ── Customer auto-reply (localized) ──────────────────────────────────────────
@@ -80,10 +80,10 @@ interface ReplyCopy {
 
 const replyCopy: Record<Locale, ReplyCopy> = {
   bs: {
-    subject: 'Vaš upit je zaprimljen — ELLE Residence',
+    subject: 'Vaš upit je zaprimljen — Ella',
     heading: 'Hvala Vam na interesovanju!',
     intro: (name) =>
-      `Poštovani/a ${name}, hvala što ste poslali upit za ELLE Residence. Vaš zahtjev za ponudu uspješno smo zaprimili.`,
+      `Poštovani/a ${name}, hvala što ste poslali upit za Ellu. Vaš zahtjev za ponudu uspješno smo zaprimili.`,
     body2:
       'Naš tim će Vas kontaktirati u najkraćem mogućem roku s detaljnom ponudom i svim potrebnim informacijama.',
     summaryTitle: 'Sažetak Vašeg upita',
@@ -92,13 +92,13 @@ const replyCopy: Record<Locale, ReplyCopy> = {
     contactLead: 'Imate hitno pitanje? Slobodno nas pozovite:',
     callBtn: 'Pozovite nas',
     regards: 'Srdačan pozdrav,',
-    team: 'ELLE Residence tim',
+    team: 'Tim Ella',
   },
   en: {
-    subject: 'We received your request — ELLE Residence',
+    subject: 'We received your request — Ella',
     heading: 'Thank you for your interest!',
     intro: (name) =>
-      `Dear ${name}, thank you for reaching out to ELLE Residence. We have successfully received your request for an offer.`,
+      `Dear ${name}, thank you for reaching out to Ella. We have successfully received your request for an offer.`,
     body2:
       'Our team will get back to you as soon as possible with a detailed offer and all the information you need.',
     summaryTitle: 'Summary of your request',
@@ -107,13 +107,13 @@ const replyCopy: Record<Locale, ReplyCopy> = {
     contactLead: 'Have an urgent question? Feel free to call us:',
     callBtn: 'Call us',
     regards: 'Best regards,',
-    team: 'The ELLE Residence team',
+    team: 'The Ella team',
   },
   de: {
-    subject: 'Wir haben Ihre Anfrage erhalten — ELLE Residence',
+    subject: 'Wir haben Ihre Anfrage erhalten — Ella',
     heading: 'Vielen Dank für Ihr Interesse!',
     intro: (name) =>
-      `Sehr geehrte/r ${name}, vielen Dank für Ihre Anfrage an ELLE Residence. Wir haben Ihre Angebotsanfrage erfolgreich erhalten.`,
+      `Sehr geehrte/r ${name}, vielen Dank für Ihre Anfrage an Ella. Wir haben Ihre Angebotsanfrage erfolgreich erhalten.`,
     body2:
       'Unser Team wird sich so schnell wie möglich mit einem detaillierten Angebot und allen Informationen bei Ihnen melden.',
     summaryTitle: 'Zusammenfassung Ihrer Anfrage',
@@ -122,7 +122,7 @@ const replyCopy: Record<Locale, ReplyCopy> = {
     contactLead: 'Haben Sie eine dringende Frage? Rufen Sie uns gerne an:',
     callBtn: 'Rufen Sie uns an',
     regards: 'Mit freundlichen Grüßen,',
-    team: 'Ihr ELLE Residence Team',
+    team: 'Ihr Ella Team',
   },
 };
 
@@ -161,12 +161,12 @@ export function customerEmailHtml(inq: Inquiry, locale: Locale): string {
 
     <p style="margin:28px 0 0;color:${INK};font-size:14px;line-height:1.6;">${c.regards}<br><strong>${c.team}</strong></p>`;
 
-  return shell(inner, 'ELLE Residence · Doglodi, Sarajevo · elle-residence.com');
+  return shell(inner, `Ella · Doglodi, Sarajevo · ${new URL(site.url).hostname}`);
 }
 
 // ── Resend client + sending ──────────────────────────────────────────────────
 
-const FROM = process.env.EMAIL_FROM || 'ELLE Residence <info@elle-residence.com>';
+const FROM = process.env.EMAIL_FROM || 'Ella <info@elle-residence.com>';
 const TO_AGENCY = process.env.INQUIRY_TO || 'info@elle-residence.com';
 
 let client: Resend | null = null;
@@ -187,8 +187,8 @@ export interface SendResult {
 export async function sendInquiryEmails(inq: Inquiry, locale: Locale = 'bs'): Promise<SendResult> {
   const resend = getResend();
   if (!resend) {
-    console.warn('[ELLE] RESEND_API_KEY not set — inquiry saved but no email sent.');
-    console.info('[ELLE] Inquiry:', JSON.stringify(inq, null, 2));
+    console.warn('[ELLA] RESEND_API_KEY not set — inquiry saved but no email sent.');
+    console.info('[ELLA] Inquiry:', JSON.stringify(inq, null, 2));
     return { agencyNotified: false, customerNotified: false, reason: 'resend-not-configured' };
   }
 
@@ -207,9 +207,9 @@ export async function sendInquiryEmails(inq: Inquiry, locale: Locale = 'bs'): Pr
       html: inquiryEmailHtml(inq, dateStr, timeStr),
     });
     agencyNotified = !error;
-    if (error) console.error('[ELLE] Resend agency email error:', error);
+    if (error) console.error('[ELLA] Resend agency email error:', error);
   } catch (err) {
-    console.error('[ELLE] Resend agency email threw:', err);
+    console.error('[ELLA] Resend agency email threw:', err);
   }
 
   // 2) Auto-reply to the customer who submitted the form.
@@ -224,9 +224,9 @@ export async function sendInquiryEmails(inq: Inquiry, locale: Locale = 'bs'): Pr
       html: customerEmailHtml(inq, locale),
     });
     customerNotified = !error;
-    if (error) console.error('[ELLE] Resend customer email error:', error);
+    if (error) console.error('[ELLA] Resend customer email error:', error);
   } catch (err) {
-    console.error('[ELLE] Resend customer email threw:', err);
+    console.error('[ELLA] Resend customer email threw:', err);
   }
 
   return { agencyNotified, customerNotified };

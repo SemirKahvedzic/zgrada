@@ -8,7 +8,7 @@ site serves from its own domain:
 | --- | --- |
 | `public/cookie-consent/silktide-consent-manager.js` | vendor library, v2.0.1 — do not edit |
 | `public/cookie-consent/silktide-consent-manager.css` | vendor stylesheet — do not edit |
-| `public/cookie-consent/elle-theme.css` | ELLE look (gold/cream/ink, light + dark, pill buttons) |
+| `public/cookie-consent/elle-theme.css` | Ella look (gold/cream/ink, light + dark, pill buttons) |
 | `public/cookie-consent/elle-consent.js` | consent categories + copy in BS/EN/DE, `gtag` wiring |
 
 Copy and styling therefore change with a deploy — no container edit needed.
@@ -57,7 +57,7 @@ race with this one.
     head.appendChild(link);
   }
 
-  // Order matters — the ELLE theme overrides the vendor stylesheet.
+  // Order matters — the Ella theme overrides the vendor stylesheet.
   stylesheet('silktide-consent-manager.css');
   stylesheet('elle-theme.css');
 
@@ -155,7 +155,7 @@ deploy.
   variables and keys dark mode off `html.dark`, so no JS wiring is needed.
 - The banner sits bottom-left because the bottom-right corner holds the
   Viber/WhatsApp floating buttons.
-- Layout: ELLE wordmark, headline, copy, then *Prihvati sve* and *Samo
+- Layout: Ella wordmark, headline, copy, then *Prihvati sve* and *Samo
   neophodni* side by side with *Postavke* on its own line underneath. The three
   controls do not fit on one line in a 420px banner.
 - *Prihvati sve* and *Samo neophodni* are the same size — the reject option must
@@ -173,7 +173,7 @@ deploy.
   only valid if it is informed, so the policy has to be reachable *before* the
   visitor chooses.
 - Silktide's own logo and its "get this banner for free" credit link are
-  removed and replaced with the ELLE wordmark (`brandBanner` / `brandModal` in
+  removed and replaced with the Ella wordmark (`brandBanner` / `brandModal` in
   `elle-consent.js`, plus a `display:none` safety net in the stylesheet so
   neither can flash). Worth confirming this is allowed under the licence the
   banner was downloaded with.

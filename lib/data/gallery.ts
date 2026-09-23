@@ -11,20 +11,20 @@ export const galleryImages: GalleryImage[] = [
     width: 1600,
     height: 900,
     category: 'exterior',
-    alt: 'ELLE Residence — pogled na ugao zgrade',
+    alt: 'Ella — pogled na ugao zgrade',
   },
   {
     src: '/images/exterior-front.webp',
     width: 1600,
     height: 900,
     category: 'render',
-    alt: 'ELLE Residence — prednja fasada',
+    alt: 'Ella — prednja fasada',
   },
   {
     src: '/images/exterior-parking.webp',
     width: 1600,
     height: 1067,
     category: 'garage',
-    alt: 'ELLE Residence — privatni parking',
+    alt: 'Ella — privatni parking',
   },
 ];

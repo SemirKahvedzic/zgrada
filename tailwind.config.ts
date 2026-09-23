@@ -10,7 +10,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand palette derived from ELLE Residence posters
+        // Brand palette derived from Ella posters
         gold: {
           DEFAULT: '#C2A065',
           light: '#D8BD8A',

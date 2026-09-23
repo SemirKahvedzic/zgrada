@@ -1,7 +1,7 @@
-# ELLE Residence — web stranica za prodaju stanova
+# Ella — web stranica za prodaju stanova
 
 Moderna, luksuzna i brza web stranica za prodaju stanova u stambenoj zgradi
-**ELLE Residence** (Doglodi, Sarajevo).
+**Ella** (Doglodi, Sarajevo).
 
 Dizajn inspirisan Apple / Tesla estetikom: puno bijelog prostora, velike
 fotografije, elegantna tipografija (Cormorant Garamond + Inter), zlatno-grafitna
@@ -38,7 +38,7 @@ npm run start
 | Varijabla | Opis |
 |---|---|
 | `RESEND_API_KEY` | API ključ za [Resend](https://resend.com) (slanje emaila) |
-| `EMAIL_FROM` | Pošiljalac, npr. `ELLE Residence <info@elle-residence.com>` (domena mora biti verifikovana u Resendu) |
+| `EMAIL_FROM` | Pošiljalac, npr. `Ella <info@elle-residence.com>` (domena mora biti verifikovana u Resendu) |
 | `INQUIRY_TO` | Mailbox na koji stižu upiti (npr. `info@elle-residence.com`) |
 | `NEXT_PUBLIC_SITE_URL` | Javni URL (za SEO/canonical/sitemap), npr. `https://www.elle-residence.com` |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Pristup admin panelu |
@@ -52,7 +52,7 @@ npm run start
 ## Sekcije stranice
 
 Hero (parallax) · O projektu · Stanovi (status: zelena/narandžasta/crvena, detalji u modalu) ·
-Galerija (masonry + fullscreen lightbox) · Zašto ELLE · Lokacija (Google Maps + udaljenosti) ·
+Galerija (masonry + fullscreen lightbox) · Zašto Ella · Lokacija (Google Maps + udaljenosti) ·
 Iskustva kupaca · FAQ · Uskoro / Newsletter · Kontakt forma (+ success modal).
 
 Dodatno: sticky navbar, hamburger meni, dark/light mode, 3 jezika, WhatsApp dugme,
@@ -146,4 +146,4 @@ npx lighthouse http://localhost:3000 --view
 
 ---
 
-© 2026 ELLE Residence · Doglodi, Sarajevo
+© 2026 Ella · Doglodi, Sarajevo

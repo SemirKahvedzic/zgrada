@@ -10,7 +10,7 @@ const galleryB = [
 ];
 
 /**
- * ELLE Residence — 8 units across 4 levels.
+ * Ella — 8 units across 4 levels.
  * Type A: 57.49 m² (1 bedroom) · Type B: 63.14 m² (open-space).
  * Edit statuses / prices from the admin panel.
  */
