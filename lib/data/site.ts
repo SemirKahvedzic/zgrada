@@ -12,7 +12,7 @@ function normalizeUrl(raw?: string): string {
 }
 
 export const site = {
-  brand: 'ELLA',
+  brand: 'Ella',
   agency: 'Ella',
   agencyTagline: 'Agencija za nekretnine',
   investor: 'Adis Šabotić',

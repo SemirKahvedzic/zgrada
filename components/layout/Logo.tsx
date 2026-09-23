@@ -17,7 +17,7 @@ export function Logo({ className = '', onClick }: { className?: string; onClick?
       className={`group flex flex-col leading-none ${className}`}
       aria-label={site.brand}
     >
-      <span className="font-display text-2xl font-semibold tracking-[0.2em] text-gold transition-colors sm:text-[1.7rem]">
+      <span className="font-logo text-[2.25rem] font-normal leading-none text-gold transition-colors sm:text-[2.6rem]">
         {site.brand}
       </span>
     </a>

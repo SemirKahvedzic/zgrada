@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { Cormorant_Garamond, Great_Vibes, Inter } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import { Providers } from '@/components/providers/Providers';
@@ -10,6 +10,15 @@ const display = Cormorant_Garamond({
   subsets: ['latin', 'latin-ext'],
   weight: ['500', '600', '700'],
   variable: '--font-display',
+  display: 'swap',
+});
+
+// Logo-only face. The brand wordmark must not be set in the display font, so
+// it gets its own family that nothing else on the site uses.
+const logo = Great_Vibes({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400'],
+  variable: '--font-logo',
   display: 'swap',
 });
 
@@ -102,7 +111,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bs" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="bs" className={`${display.variable} ${logo.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preload" as="image" href="/images/exterior-corner.webp" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
