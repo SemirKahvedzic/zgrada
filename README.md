@@ -38,9 +38,9 @@ npm run start
 | Varijabla | Opis |
 |---|---|
 | `RESEND_API_KEY` | API ključ za [Resend](https://resend.com) (slanje emaila) |
-| `EMAIL_FROM` | Pošiljalac, npr. `Ella <info@elle-residence.com>` (domena mora biti verifikovana u Resendu) |
-| `INQUIRY_TO` | Mailbox na koji stižu upiti (npr. `info@elle-residence.com`) |
-| `NEXT_PUBLIC_SITE_URL` | Javni URL (za SEO/canonical/sitemap), npr. `https://www.elle-residence.com` |
+| `EMAIL_FROM` | Pošiljalac, npr. `Ella <contact@ellasarajevo.com>` (domena mora biti verifikovana u Resendu) |
+| `INQUIRY_TO` | Mailbox na koji stižu upiti (npr. `contact@ellasarajevo.com`) |
+| `NEXT_PUBLIC_SITE_URL` | Javni URL (za SEO/canonical/sitemap), npr. `https://www.ellasarajevo.com` |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Pristup admin panelu |
 | `ADMIN_SESSION_SECRET` | Tajni ključ za potpis sesije (dug, nasumičan string) |
 

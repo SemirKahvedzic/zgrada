@@ -166,8 +166,8 @@ export function customerEmailHtml(inq: Inquiry, locale: Locale): string {
 
 // ── Resend client + sending ──────────────────────────────────────────────────
 
-const FROM = process.env.EMAIL_FROM || 'Ella <info@elle-residence.com>';
-const TO_AGENCY = process.env.INQUIRY_TO || 'info@elle-residence.com';
+const FROM = process.env.EMAIL_FROM || 'Ella <contact@ellasarajevo.com>';
+const TO_AGENCY = process.env.INQUIRY_TO || 'contact@ellasarajevo.com';
 
 let client: Resend | null = null;
 function getResend(): Resend | null {
