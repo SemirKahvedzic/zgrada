@@ -16,9 +16,10 @@ export function WhyUs() {
       <Image
         src="/images/exterior-parking.webp"
         alt=""
-        fill
+        width={1600}
+        height={900}
         sizes="100vw"
-        className="object-cover"
+        className="absolute inset-0 h-full w-full object-cover"
         loading="lazy"
       />
       <div className="absolute inset-0 bg-ink/85" />

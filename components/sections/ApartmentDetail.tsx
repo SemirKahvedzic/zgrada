@@ -57,9 +57,10 @@ export function ApartmentDetail({
           <Image
             src={a.images[active]}
             alt={`${t.apartments.number} ${a.number}`}
-            fill
+            width={1600}
+            height={1000}
             sizes="(max-width: 768px) 100vw, 56rem"
-            className="object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
             unoptimized={a.images[active]?.startsWith('/api/')}
           />
         ) : (
@@ -67,9 +68,10 @@ export function ApartmentDetail({
             <Image
               src={a.planImage}
               alt={`${t.apartments.floorplan} — ${t.apartments.number} ${a.number}`}
-              fill
+              width={1600}
+              height={1000}
               sizes="(max-width: 768px) 100vw, 56rem"
-              className="object-contain p-3 transition group-hover:scale-[1.02]"
+              className="absolute inset-0 h-full w-full object-contain p-3 transition group-hover:scale-[1.02]"
             />
           </a>
         )}

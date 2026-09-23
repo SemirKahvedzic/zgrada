@@ -83,9 +83,10 @@ export function Apartments() {
                 <Image
                   src={a.images[0]}
                   alt={`${t.apartments.number} ${a.number}`}
-                  fill
+                  width={1600}
+                  height={1100}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition duration-700 group-hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
                   loading="lazy"
                   unoptimized={a.images[0]?.startsWith('/api/')}
                 />

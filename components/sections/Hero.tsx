@@ -35,10 +35,11 @@ export function Hero() {
         <Image
           src="/images/exterior-corner.webp"
           alt="Ella — luksuzna stambena zgrada u Doglodima, Sarajevo"
-          fill
+          width={1600}
+          height={900}
           priority
           sizes="100vw"
-          className="object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
         />
       </motion.div>
       <motion.div

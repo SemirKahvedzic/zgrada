@@ -20,9 +20,10 @@ export function About() {
               <Image
                 src="/images/exterior-front.webp"
                 alt="Ella — moderna arhitektura"
-                fill
+                width={1600}
+                height={900}
                 sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover"
+                className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
             <motion.div

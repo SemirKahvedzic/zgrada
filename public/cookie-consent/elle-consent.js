@@ -248,7 +248,25 @@
     });
   }
 
+  /* The vendor titles the preferences dialog with an <h1>, and builds the
+     dialog (hidden) at init() — so every page carried two h1s. A dialog
+     title is not the page heading; swap it for an <h2> and keep the id
+     that aria-labelledby points at. */
+  function demoteHeading() {
+    var modal = document.getElementById('stcm-modal');
+    var h1 = modal && modal.querySelector('h1');
+    if (!h1) return;
+    var h2 = document.createElement('h2');
+    for (var i = 0; i < h1.attributes.length; i++) {
+      h2.setAttribute(h1.attributes[i].name, h1.attributes[i].value);
+    }
+    if (!h2.id) h2.id = 'stcm-modal-title';
+    while (h1.firstChild) h2.appendChild(h1.firstChild);
+    h1.parentNode.replaceChild(h2, h1);
+  }
+
   function brandModal() {
+    demoteHeading();
     var modal = document.getElementById('stcm-modal');
     if (!modal) return;
 
@@ -269,7 +287,7 @@
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('tabindex', '-1');
 
-    var heading = modal.querySelector('h1');
+    var heading = modal.querySelector('h2, h1');
     if (heading) {
       if (!heading.id) heading.id = 'stcm-modal-title';
       modal.setAttribute('aria-labelledby', heading.id);
@@ -398,11 +416,13 @@
     var locale = event && event.detail;
     if (!TEXT[locale]) return;
     cmp.update(buildConfig(locale));
+    demoteHeading();
     decorateIcon();
   });
 
   whenThemeReady(function () {
     cmp.init(buildConfig(detectLocale()));
+    demoteHeading();
 
     if (patchInstance()) {
       hideBannerBackdrop();
