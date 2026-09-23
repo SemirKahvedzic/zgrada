@@ -80,10 +80,10 @@ export const privacy: Record<Locale, PrivacyContent> = {
         table: {
           head: ['Naziv', 'Vrsta', 'Svrha', 'Trajanje'],
           rows: [
-            ['elle-theme', 'lokalna memorija', 'pamti svijetlu ili tamnu temu', 'do brisanja'],
-            ['elle-locale', 'lokalna memorija', 'pamti odabrani jezik', 'do brisanja'],
+            ['ella-theme', 'lokalna memorija', 'pamti svijetlu ili tamnu temu', 'do brisanja'],
+            ['ella-locale', 'lokalna memorija', 'pamti odabrani jezik', 'do brisanja'],
             ['silktideCookieBanner_*, silktideCookieChoice_*', 'lokalna memorija', 'pamti vaš izbor pristanka na kolačiće', 'do brisanja'],
-            ['elle_admin', 'kolačić', 'prijava u administratorski panel — postavlja se samo osoblju', 'trajanje sesije'],
+            ['ella_admin', 'kolačić', 'prijava u administratorski panel — postavlja se samo osoblju', 'trajanje sesije'],
             ['_ga, _ga_FRJDB64BZ3', 'kolačić', 'Google Analytics 4 — zbirna statistika posjeta', 'do 2 godine, samo uz vaš pristanak'],
           ],
         },
@@ -184,10 +184,10 @@ export const privacy: Record<Locale, PrivacyContent> = {
         table: {
           head: ['Name', 'Type', 'Purpose', 'Duration'],
           rows: [
-            ['elle-theme', 'local storage', 'remembers light or dark theme', 'until you clear it'],
-            ['elle-locale', 'local storage', 'remembers your chosen language', 'until you clear it'],
+            ['ella-theme', 'local storage', 'remembers light or dark theme', 'until you clear it'],
+            ['ella-locale', 'local storage', 'remembers your chosen language', 'until you clear it'],
             ['silktideCookieBanner_*, silktideCookieChoice_*', 'local storage', 'remembers your cookie consent choice', 'until you clear it'],
-            ['elle_admin', 'cookie', 'admin panel sign-in — set for staff only', 'session'],
+            ['ella_admin', 'cookie', 'admin panel sign-in — set for staff only', 'session'],
             ['_ga, _ga_FRJDB64BZ3', 'cookie', 'Google Analytics 4 — aggregate visit statistics', 'up to 2 years, only with your consent'],
           ],
         },
@@ -288,10 +288,10 @@ export const privacy: Record<Locale, PrivacyContent> = {
         table: {
           head: ['Name', 'Art', 'Zweck', 'Dauer'],
           rows: [
-            ['elle-theme', 'lokaler Speicher', 'merkt sich hellen oder dunklen Modus', 'bis Sie ihn löschen'],
-            ['elle-locale', 'lokaler Speicher', 'merkt sich die gewählte Sprache', 'bis Sie ihn löschen'],
+            ['ella-theme', 'lokaler Speicher', 'merkt sich hellen oder dunklen Modus', 'bis Sie ihn löschen'],
+            ['ella-locale', 'lokaler Speicher', 'merkt sich die gewählte Sprache', 'bis Sie ihn löschen'],
             ['silktideCookieBanner_*, silktideCookieChoice_*', 'lokaler Speicher', 'merkt sich Ihre Cookie-Entscheidung', 'bis Sie ihn löschen'],
-            ['elle_admin', 'Cookie', 'Anmeldung im Admin-Bereich — nur für Mitarbeiter', 'Sitzung'],
+            ['ella_admin', 'Cookie', 'Anmeldung im Admin-Bereich — nur für Mitarbeiter', 'Sitzung'],
             ['_ga, _ga_FRJDB64BZ3', 'Cookie', 'Google Analytics 4 — aggregierte Besuchsstatistik', 'bis zu 2 Jahre, nur mit Ihrer Einwilligung'],
           ],
         },

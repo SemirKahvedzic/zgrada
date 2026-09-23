@@ -151,7 +151,7 @@ deploy.
 ## 7. Design notes
 
 - Palette, radii, fonts and the light/dark switch all come from
-  `elle-theme.css`; it reads the site's own `--font-sans` / `--font-display`
+  `elle-theme.css`; it reads the site's own `--font-sans` / `--font-logo`
   variables and keys dark mode off `html.dark`, so no JS wiring is needed.
 - The banner sits bottom-left because the bottom-right corner holds the
   Viber/WhatsApp floating buttons.

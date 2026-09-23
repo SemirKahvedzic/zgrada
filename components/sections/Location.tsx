@@ -12,7 +12,7 @@ export function Location() {
   const { t } = useI18n();
 
   return (
-    <section id="location" className="scroll-mt-24 bg-[var(--bg-soft)] py-24 sm:py-32">
+    <section id="location" className="bg-[var(--bg-soft)] py-24 sm:py-32">
       <div className="container-x">
         <SectionHeading eyebrow={t.location.eyebrow} title={t.location.title} lead={t.location.lead} />
 

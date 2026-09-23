@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { SESSION_COOKIE } from '@/lib/server/auth';
+import { LEGACY_SESSION_COOKIE, SESSION_COOKIE } from '@/lib/server/auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -7,5 +7,6 @@ export const dynamic = 'force-dynamic';
 export async function POST() {
   const res = NextResponse.json({ ok: true });
   res.cookies.set(SESSION_COOKIE, '', { path: '/', maxAge: 0 });
+  res.cookies.set(LEGACY_SESSION_COOKIE, '', { path: '/', maxAge: 0 });
   return res;
 }

@@ -17,13 +17,15 @@
   'use strict';
 
   var DEFAULT_LOCALE = 'bs';
-  var LOCALE_KEY = 'elle-locale'; // written by lib/i18n/context.tsx
+  var LOCALE_KEY = 'ella-locale'; // written by lib/i18n/context.tsx
+  var LEGACY_LOCALE_KEY = 'elle-locale'; // pre-rebrand key, migrated by context.tsx
 
   /* Matches the site's own detection: stored choice wins, then browser
      language, with the regional languages folded into Bosnian. */
   function detectLocale() {
     try {
-      var stored = window.localStorage.getItem(LOCALE_KEY);
+      var stored =
+        window.localStorage.getItem(LOCALE_KEY) || window.localStorage.getItem(LEGACY_LOCALE_KEY);
       if (stored && TEXT[stored]) return stored;
     } catch (e) {
       /* localStorage blocked — fall through to the browser language. */
@@ -226,7 +228,7 @@
      -------------------------------------------------------------- */
   var BRAND_HTML =
     '<div class="elle-brand" aria-hidden="true">' +
-    '<span class="elle-brand-name">ELLA</span>' +
+    '<span class="elle-brand-name">Ella</span>' +
     '</div>';
 
   function brandBanner() {

@@ -89,7 +89,7 @@ export function Contact() {
     }`;
 
   return (
-    <section id="contact" className="container-x scroll-mt-24 py-24 sm:py-32">
+    <section id="contact" className="container-x py-24 sm:py-32">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         {/* Left: copy + contact methods */}
         <div className="flex flex-col gap-8">

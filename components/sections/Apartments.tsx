@@ -50,7 +50,7 @@ export function Apartments() {
   const filterLabel = (f: Filter) => (f === 'all' ? t.apartments.filterAll : t.apartments[f]);
 
   return (
-    <section id="apartments" className="container-x scroll-mt-24 py-24 sm:py-32">
+    <section id="apartments" className="container-x py-24 sm:py-32">
       <SectionHeading eyebrow={t.apartments.eyebrow} title={t.apartments.title} lead={t.apartments.lead} />
 
       <Reveal direction="fade" className="mt-10 flex justify-center">

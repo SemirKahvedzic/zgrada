@@ -80,7 +80,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const themeScript = `(function(){try{if(localStorage.getItem('elle-theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();`;
+// Reads the new key and falls back to the pre-rebrand one; ThemeProvider
+// migrates the stored value on hydration.
+const themeScript = `(function(){try{var t=localStorage.getItem('ella-theme')||localStorage.getItem('elle-theme');if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();`;
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-PZ7RS7CN';
 

@@ -2,7 +2,9 @@ import 'server-only';
 import crypto from 'crypto';
 import { cookies } from 'next/headers';
 
-export const SESSION_COOKIE = 'elle_admin';
+export const SESSION_COOKIE = 'ella_admin';
+/** Pre-rebrand cookie name — cleared on login/logout so it does not linger. */
+export const LEGACY_SESSION_COOKIE = 'elle_admin';
 
 function secret(): string {
   return process.env.ADMIN_SESSION_SECRET || 'dev-insecure-secret-change-me';

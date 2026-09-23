@@ -152,10 +152,10 @@
 }
 
 #stcm-wrapper .elle-brand-name {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  font-family: var(--font-logo), 'Brush Script MT', cursive;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
   color: #c2a065;
 }
 

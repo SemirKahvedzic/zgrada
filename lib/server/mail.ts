@@ -16,14 +16,14 @@ function esc(s: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/** Branded shell shared by every email (ink header + ELLA mark). */
+/** Branded shell shared by every email (ink header + Ella mark). */
 function shell(inner: string, footerNote: string): string {
   return `
   <!doctype html>
   <html><body style="margin:0;background:#f6f3ec;font-family:Arial,Helvetica,sans-serif;">
     <div style="max-width:600px;margin:0 auto;padding:24px;">
       <div style="background:${INK};border-radius:16px 16px 0 0;padding:32px;text-align:center;">
-        <div style="font-size:28px;letter-spacing:6px;color:${GOLD};font-weight:bold;">ELLA</div>
+        <div style="font-size:32px;color:${GOLD};font-family:'Brush Script MT','Segoe Script','Snell Roundhand',cursive;">Ella</div>
       </div>
       <div style="background:#ffffff;padding:32px;border-radius:0 0 16px 16px;">
         ${inner}

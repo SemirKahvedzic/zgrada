@@ -13,7 +13,7 @@ export function FAQ() {
   const [open, setOpen] = useState<string | null>(faqKeys[0]);
 
   return (
-    <section className="scroll-mt-24 bg-[var(--bg-soft)] py-24 sm:py-32">
+    <section className="bg-[var(--bg-soft)] py-24 sm:py-32">
       <div className="container-x max-w-3xl">
         <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} />
 

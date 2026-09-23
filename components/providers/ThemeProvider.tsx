@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { readStored } from '@/lib/storage';
 
 type Theme = 'light' | 'dark';
 
@@ -11,14 +12,15 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
-const STORAGE_KEY = 'elle-theme';
+const STORAGE_KEY = 'ella-theme';
+const LEGACY_KEY = 'elle-theme';
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('light');
 
   useEffect(() => {
     // Light is the default; only honor an explicit prior choice of dark.
-    const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
+    const stored = readStored(STORAGE_KEY, LEGACY_KEY) as Theme | null;
     const initial: Theme = stored ?? 'light';
     setThemeState(initial);
     document.documentElement.classList.toggle('dark', initial === 'dark');

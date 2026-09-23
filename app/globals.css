@@ -29,7 +29,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    /* Anchor offset under the fixed header. Sections carry their own top
+       padding (py-24 / sm:py-32), so the header may overlap that padding —
+       this only keeps the section's top edge off the very top of the
+       viewport. scroll-padding here and scroll-margin on the target ADD UP,
+       so sections must not set scroll-mt as well. */
+    scroll-padding-top: 12px;
     -webkit-text-size-adjust: 100%;
     overflow-x: hidden; /* guard against accidental horizontal scroll on mobile */
   }

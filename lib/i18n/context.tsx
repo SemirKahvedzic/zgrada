@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { Locale } from '@/lib/types';
 import { getDictionary, locales } from './dictionaries';
+import { readStored } from '@/lib/storage';
 
 type Dict = ReturnType<typeof getDictionary>;
 
@@ -20,14 +21,15 @@ interface I18nContextValue {
 }
 
 const I18nContext = createContext<I18nContextValue | null>(null);
-const STORAGE_KEY = 'elle-locale';
+const STORAGE_KEY = 'ella-locale';
+const LEGACY_KEY = 'elle-locale';
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>('bs');
 
   useEffect(() => {
     const stored = (typeof window !== 'undefined'
-      ? (localStorage.getItem(STORAGE_KEY) as Locale | null)
+      ? (readStored(STORAGE_KEY, LEGACY_KEY) as Locale | null)
       : null);
     if (stored && locales.includes(stored)) {
       setLocaleState(stored);

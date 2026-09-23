@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { checkCredentials, createSessionToken, SESSION_COOKIE } from '@/lib/server/auth';
+import { checkCredentials, createSessionToken, LEGACY_SESSION_COOKIE, SESSION_COOKIE } from '@/lib/server/auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -17,5 +17,6 @@ export async function POST(req: NextRequest) {
     path: '/',
     maxAge: 60 * 60 * 8, // 8h
   });
+  res.cookies.set(LEGACY_SESSION_COOKIE, '', { path: '/', maxAge: 0 });
   return res;
 }

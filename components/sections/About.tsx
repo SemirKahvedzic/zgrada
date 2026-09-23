@@ -11,7 +11,7 @@ export function About() {
   const { t } = useI18n();
 
   return (
-    <section id="about" className="container-x scroll-mt-24 py-24 sm:py-32">
+    <section id="about" className="container-x py-24 sm:py-32">
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         {/* Image collage */}
         <Reveal direction="right" className="order-2 lg:order-1">

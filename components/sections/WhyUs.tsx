@@ -12,7 +12,7 @@ export function WhyUs() {
   const { t } = useI18n();
 
   return (
-    <section className="relative scroll-mt-24 overflow-hidden py-24 text-cream sm:py-32">
+    <section className="relative overflow-hidden py-24 text-cream sm:py-32">
       <Image
         src="/images/exterior-parking.webp"
         alt=""

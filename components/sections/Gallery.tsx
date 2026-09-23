@@ -71,7 +71,7 @@ export function Gallery() {
   const active: GalleryImage | null = index !== null ? images[index] : null;
 
   return (
-    <section id="gallery" className="scroll-mt-24 bg-[var(--bg-soft)] py-24 sm:py-32">
+    <section id="gallery" className="bg-[var(--bg-soft)] py-24 sm:py-32">
       <div className="container-x">
         <SectionHeading eyebrow={t.gallery.eyebrow} title={t.gallery.title} lead={t.gallery.lead} />
 

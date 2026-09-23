@@ -11,7 +11,7 @@ export function Testimonials() {
   const { t } = useI18n();
 
   return (
-    <section className="container-x scroll-mt-24 py-24 sm:py-32">
+    <section className="container-x py-24 sm:py-32">
       <SectionHeading eyebrow={t.testimonials.eyebrow} title={t.testimonials.title} />
 
       <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-3">
