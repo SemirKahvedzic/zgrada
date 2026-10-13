@@ -75,17 +75,6 @@ export function Footer() {
             <CookieSettingsLink />
           </p>
           <p>{t.footer.builtBy} <span className="font-semibold text-current">{site.investor}</span></p>
-          <p>
-            Developed by:{' '}
-            <a
-              href="https://portfoliosemir.com/"
-              target="_blank"
-              rel="noreferrer"
-              className="link-underline font-semibold text-current transition hover:text-gold"
-            >
-              Semir Kahvedžić
-            </a>
-          </p>
         </div>
       </div>
     </footer>
